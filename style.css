@@ -351,3 +351,5 @@ section[id]{scroll-margin-top:84px}
 @keyframes mf-f3{from{opacity:0;transform:translate(-90px,-30px) rotate(-16deg) scale(.6)}to{opacity:1;transform:none}}
 
 body.bot-open .to-top,body.bot-open .wa-float{opacity:0 !important;pointer-events:none !important}
+
+.marquee-track span{color:#d8c9a8;-webkit-text-stroke:0}

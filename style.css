@@ -338,3 +338,14 @@ section[id]{scroll-margin-top:84px}
 .marquee{transform:translateZ(0);backface-visibility:hidden}
 .marquee-track{will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
 @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+.preloader-logo svg{overflow:visible}
+.preloader-logo path{transform-box:fill-box;transform-origin:center;animation:mf-assemble .9s cubic-bezier(.2,.9,.25,1.2) both}
+.preloader-logo path:nth-child(1){animation-name:mf-m}
+.preloader-logo path:nth-child(2){animation-delay:.15s;animation-name:mf-f1}
+.preloader-logo path:nth-child(3){animation-delay:.3s;animation-name:mf-f2}
+.preloader-logo path:nth-child(4){animation-delay:.45s;animation-name:mf-f3}
+@keyframes mf-m{from{opacity:0;transform:translate(90px,-40px) rotate(14deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes mf-f1{from{opacity:0;transform:translate(-70px,50px) rotate(-12deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes mf-f2{from{opacity:0;transform:translate(110px,-60px) rotate(10deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes mf-f3{from{opacity:0;transform:translate(-90px,-30px) rotate(-16deg) scale(.6)}to{opacity:1;transform:none}}

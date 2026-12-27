@@ -100,6 +100,23 @@
     });
   }
 
+  // CV download (blob, works on iOS Safari)
+  document.querySelectorAll('[data-cv-download]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      fetch('cv-data.txt').then(function (r) { return r.text(); }).then(function (b64) {
+        var bin = atob(b64.trim());
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+        var a = document.createElement('a');
+        a.href = url; a.download = 'Mohamed-Farid-CV.pdf';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      });
+    });
+  });
+
   // Footer year
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

@@ -119,34 +119,56 @@
 
 
 
-  // Build-in animation: cursors assemble the hero
+  // Build-in animation: cursors assemble every section like a live team
   (function(){
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var hero=document.querySelector('.hero');if(!hero)return;
-    var targets=hero.querySelectorAll('.badge,.hero-name,.hero-portrait,.signature,.hero-role,.hero-lead,.hero-actions,.socials');
-    targets.forEach(function(el,i){
-      el.style.opacity='0';
-      el.style.transform='translateY(46px) scale(.94) rotate('+(i%2?2:-2)+'deg)';
-      el.style.transition='opacity .7s ease,transform .7s cubic-bezier(.2,.9,.25,1.2)';
-    });
-    var colors=['#e85d26','#0f766e','#d97706','#2563eb','#db2777','#7c3aed'];
+    var colors=['#e85d26','#0f766e','#d97706','#2563eb','#db2777','#7c3aed','#0891b2','#65a30d'];
+    var names=['MF','Dev','UI','Code','Design','AI','Web','Pro'];
     var cursors=[];
-    for(var c=0;c<6;c++){
+    for(var c=0;c<8;c++){
       var cur=document.createElement('div');cur.className='build-cursor';
-      cur.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="'+colors[c]+'" stroke="#fff" stroke-width="1.6"/></svg>';
-      cur.style.left=(8+c*16)+'vw';cur.style.top=(78-(c%3)*9)+'vh';
+      cur.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="'+colors[c]+'" stroke="#fff" stroke-width="1.6"/></svg><span style="background:'+colors[c]+'">'+names[c]+'</span>';
+      cur.style.left=(5+c*12)+'vw';cur.style.top=(70+(c%3)*8)+'vh';
       document.body.appendChild(cur);cursors.push(cur);
     }
-    setTimeout(function(){
-      targets.forEach(function(el,i){
+    var ci=0;
+    function assemble(els){
+      els.forEach(function(el,i){
         var r=el.getBoundingClientRect();
-        var cur=cursors[i%cursors.length];
-        cur.style.left=(r.left+r.width/2-8)+'px';
-        cur.style.top=(window.scrollY+r.top+r.height/2-8)+'px';
-        setTimeout(function(){el.style.opacity='1';el.style.transform='none';},650+i*380);
+        var cur=cursors[ci++%cursors.length];
+        cur.style.opacity='1';
+        cur.style.left=(r.left+r.width/2-10)+'px';
+        cur.style.top=(window.scrollY+r.top+Math.min(r.height/2,120)-10)+'px';
+        setTimeout(function(){el.classList.add('built');},500+i*240);
       });
-      setTimeout(function(){cursors.forEach(function(cur){cur.style.opacity='0';setTimeout(function(){cur.remove();},600);});},650+targets.length*380+900);
-    },1500);
+    }
+    var hero=document.querySelector('.hero');
+    if(hero){
+      var ht=hero.querySelectorAll('.badge,.hero-name,.hero-portrait,.signature,.hero-role,.hero-lead,.hero-actions,.socials');
+      ht.forEach(function(el){el.classList.add('build-item');});
+      setTimeout(function(){assemble([].slice.call(ht));},1450);
+    }
+    var sections=document.querySelectorAll('section:not(.hero)');
+    sections.forEach(function(sec){
+      var items=sec.querySelectorAll('.section-head,.project,.row-static,.rows li,.about-portrait,.about-body,.fact,.contact-row,.service,.skill');
+      if(!items.length)items=sec.children;
+      [].slice.call(items).slice(0,10).forEach(function(el){el.classList.add('build-item');});
+    });
+    if('IntersectionObserver' in window){
+      var obs=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            var items=en.target.querySelectorAll('.build-item:not(.built)');
+            assemble([].slice.call(items).slice(0,10));
+            obs.unobserve(en.target);
+          }
+        });
+      },{threshold:.12});
+      sections.forEach(function(s){obs.observe(s);});
+    }else{
+      document.querySelectorAll('.build-item').forEach(function(el){el.classList.add('built');});
+    }
+    setTimeout(function(){cursors.forEach(function(cur){cur.style.opacity='0';});},26000);
   })();
 
   // Chatbot assistant

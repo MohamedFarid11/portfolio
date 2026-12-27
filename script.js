@@ -184,7 +184,7 @@
   function botAsk(q){botSay(q,true);botAnswer(q);}
   if(botFab){
     botFab.addEventListener('click',function(){
-      botPanel.hidden=!botPanel.hidden;
+      botPanel.hidden=!botPanel.hidden;document.body.classList.toggle('bot-open',!botPanel.hidden);
       if(!botPanel.hidden&&!botStarted){
         botStarted=true;
         botSay('أهلًا بيك 👋 أنا مساعدك الشخصي هنا في موقع مهندس محمد فريد الحمراوي.\nأقدر أساعدك إزاي؟ تحب نبني أول موقع ليك، ولا تعرف أكتر عن مشاريع محمد وإنجازاته؟');
@@ -196,7 +196,7 @@
       }
       if(!botPanel.hidden)botInput.focus();
     });
-    document.getElementById('botClose').addEventListener('click',function(){botPanel.hidden=true;});
+    document.getElementById('botClose').addEventListener('click',function(){botPanel.hidden=true;document.body.classList.remove('bot-open');});
     botForm.addEventListener('submit',function(e){
       e.preventDefault();var q=botInput.value.trim();if(!q)return;
       botInput.value='';botAsk(q);

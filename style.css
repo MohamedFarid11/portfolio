@@ -349,3 +349,5 @@ section[id]{scroll-margin-top:84px}
 @keyframes mf-f1{from{opacity:0;transform:translate(-70px,50px) rotate(-12deg) scale(.6)}to{opacity:1;transform:none}}
 @keyframes mf-f2{from{opacity:0;transform:translate(110px,-60px) rotate(10deg) scale(.6)}to{opacity:1;transform:none}}
 @keyframes mf-f3{from{opacity:0;transform:translate(-90px,-30px) rotate(-16deg) scale(.6)}to{opacity:1;transform:none}}
+
+body.bot-open .to-top,body.bot-open .wa-float{opacity:0 !important;pointer-events:none !important}

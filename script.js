@@ -118,27 +118,70 @@
   });
 
 
+
+  // Build-in animation: cursors assemble the hero
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var hero=document.querySelector('.hero');if(!hero)return;
+    var targets=hero.querySelectorAll('.badge,.hero-name,.hero-portrait,.signature,.hero-role,.hero-lead,.hero-actions,.socials');
+    targets.forEach(function(el,i){
+      el.style.opacity='0';
+      el.style.transform='translateY(46px) scale(.94) rotate('+(i%2?2:-2)+'deg)';
+      el.style.transition='opacity .7s ease,transform .7s cubic-bezier(.2,.9,.25,1.2)';
+    });
+    var colors=['#e85d26','#0f766e','#d97706','#2563eb','#db2777','#7c3aed'];
+    var cursors=[];
+    for(var c=0;c<6;c++){
+      var cur=document.createElement('div');cur.className='build-cursor';
+      cur.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="'+colors[c]+'" stroke="#fff" stroke-width="1.6"/></svg>';
+      cur.style.left=(8+c*16)+'vw';cur.style.top=(78-(c%3)*9)+'vh';
+      document.body.appendChild(cur);cursors.push(cur);
+    }
+    setTimeout(function(){
+      targets.forEach(function(el,i){
+        var r=el.getBoundingClientRect();
+        var cur=cursors[i%cursors.length];
+        cur.style.left=(r.left+r.width/2-8)+'px';
+        cur.style.top=(window.scrollY+r.top+r.height/2-8)+'px';
+        setTimeout(function(){el.style.opacity='1';el.style.transform='none';},420+i*260);
+      });
+      setTimeout(function(){cursors.forEach(function(cur){cur.style.opacity='0';setTimeout(function(){cur.remove();},600);});},420+targets.length*260+700);
+    },350);
+  })();
+
   // Chatbot assistant
   var botFab=document.getElementById('botFab'),botPanel=document.getElementById('botPanel'),
       botMsgs=document.getElementById('botMsgs'),botQuick=document.getElementById('botQuick'),
       botForm=document.getElementById('botForm'),botInput=document.getElementById('botInput'),botStarted=false;
   var WA='https://wa.me/201023226761';
+  var JOKES=[
+    'مرة مبرمج راح يشتري خضار، مراته قالتله هات كيلو بطاطس ولو لقيت بيض هات ستة. رجع بستة كيلو بطاطس 😂 محمد بقى بيكتب الكود صح من أول مرة، متقلقش.',
+    'ليه المبرمجين بيحبوا الضلمة؟ عشان النور بيجيب bugs 🐛 بس محمد بيصطادهم قبل ما يوصلوا للعميل.',
+    'أنا روبوت صغير بس قلبي كبير... خصوصًا لما حد يسألني عن إنجازات محمد 😄',
+    'محمد بيقول إن الكود النضيف زي القهوة المظبوطة: من غير سكر زيادة ولا تعقيد ☕'
+  ];
   var QA=[
-    [/مشروع|مشاريع|اعمال|أعمال|شغل|project|work/i,'مشاريع محمد الأساسية 3:\n\n1) طبق زيادة — منصة بتربط المطاعم والفنادق والمخابز بالجمعيات الأهلية عشان الأكل الفائض يوصل للي محتاجه.\nhttps://tabakzeyada.vercel.app\n\n2) سكينة — رفيق يومي لذكر الله: أذكار وورد يومي.\nhttps://sakinamuslim.github.io/\n\n3) Edu with AI — رفيق دراسي بالذكاء الاصطناعي بيشرح المحاضرات وبيعمل أسئلة وفلاش كاردز.\nhttps://eduwithai.vercel.app'],
-    [/طبق|tabak/i,'طبق زيادة منصة مجتمعية من كفر الشيخ بتربط المطاعم والفنادق والمخابز بالجمعيات الأهلية الموثقة والمتطوعين، عشان الطعام الآمن الفائض يوصل لمن يحتاجه بدل ما يهدر، مع فحص سلامة لكل إعلان وكود تسليم بيأكد الوصول.\nhttps://tabakzeyada.vercel.app'],
-    [/سكينة|sakina|اذكار|أذكار/i,'سكينة رفيقك اليومي لذكر الله: أذكار وورد يومي في واجهة هادية وبسيطة.\nhttps://sakinamuslim.github.io/'],
-    [/edu|تعليم|دراس/i,'Edu with AI رفيق دراسي لطلاب الجامعة والدراسات العليا: مساعد ذكاء اصطناعي بيشرح بأنماط متعددة، بيحلل ملفات PDF وWord وصور وصوت، وبيعمل بنوك أسئلة وفلاش كاردز وخطة مذاكرة.\nhttps://eduwithai.vercel.app'],
-    [/مهار|skill|تقني|react|جافا|javascript/i,'مهارات محمد: HTML5 وCSS وJavaScript وReact وNext.js وTailwind CSS، وتصميم واجهات بـ Figma، وإدارة الكود بـ Git وGitHub.'],
-    [/خدم|service|تعمل ايه|بتعمل/i,'محمد بيقدم: تطوير واجهات أمامية، تصميم UI/UX، ومواقع متجاوبة بتشتغل على الموبايل والكمبيوتر. لو عندك فكرة مشروع كلمه واتساب: '+WA],
-    [/تواصل|اتصال|رقم|واتس|whatsapp|ايميل|إيميل|email|contact/i,'تقدر تتواصل مع محمد:\nواتساب: '+WA+'\nالإيميل: mohamedfworks@gmail.com\nGitHub: https://github.com/MohamedFarid11'],
-    [/سعر|تكلف|بكام|price|cost/i,'السعر بيختلف حسب حجم المشروع ومتطلباته. ابعت تفاصيل مشروعك لمحمد على واتساب وهيرد عليك بعرض مناسب: '+WA],
-    [/سيرة|cv|resume/i,'تقدر تحمل السيرة الذاتية من زرار «حمّل السيرة الذاتية» في الموقع، أو اطلبها من محمد على واتساب: '+WA],
-    [/خبرة|شهاد|experience|certificate/i,'محمد اتدرب تطوير واجهات أمامية في CodeAlpha، وخد تدريب أساسيات برمجة من ITI، وتدريب ذكاء اصطناعي من Huawei ومعاه شهادة HCIA-Security، وتدريب عمل حر من ITIDA، ووصل لنهائي هاكاثون AI for All وحقق المركز الثالث على مستوى أفريقيا.'],
-    [/مين|من هو|who|عن محمد|نبذة/i,'مهندس محمد فريد الحمراوي، مطور واجهات أمامية من سيدي سالم، كفر الشيخ، مصر. بيبني مواقع وتطبيقات ويب عصرية وسريعة ومتجاوبة، وشغوف بالذكاء الاصطناعي.'],
-    [/مكان|عنوان|منين|location|where/i,'محمد من سيدي سالم، كفر الشيخ، مصر، وبيشتغل عن بعد مع عملاء من أي مكان.'],
-    [/متاح|شغل حر|freelance|وظيفة|hire/i,'أيوه، محمد متاح لفرص ومشاريع مناسبة. كلمه واتساب على طول: '+WA],
-    [/سلام|اهلا|أهلا|هاي|hello|hi\b/i,'أهلًا بيك 👋 أنا مساعد محمد. اسألني عن مشاريعه أو مهاراته أو إزاي تتواصل معاه.'],
-    [/شكرا|thanks/i,'العفو! لو احتجت أي حاجة تانية أنا موجود، أو كلم محمد مباشرة على واتساب: '+WA]
+    [/نكتة|ضحك|هزر|joke|funny/i,'JOKE'],
+    [/انجاز|إنجاز|جايزة|جائزة|هاكاثون|hackathon|مركز|افريقيا|أفريقيا|قارة/i,'دي بقى الحتة اللي بحب أحكيها 😎\n\n🏆 محمد وصل لنهائي هاكاثون AI for All وحقق المركز الثالث على مستوى قارة أفريقيا كلها في الذكاء الاصطناعي!\n\nوكمان:\n• شهادة HCIA-Security من أكاديمية Huawei ICT\n• تدريب ذكاء اصطناعي من Huawei\n• تدريب أساسيات برمجة من ITI\n• تدريب تطوير واجهات في CodeAlpha\n• تدريب عمل حر من ITIDA\n• شهادة IBM SkillsBuild في بناء الشات بوت\n\nيعني مش بس بيكتب كود، ده بينافس على مستوى قارة وبيكسب 💪'],
+    [/ليه اختار|ليه محمد|مميز|افضل|أفضل|why/i,'سؤال في محله 👌 محمد مش مطور عادي:\n\n🏆 مركز ثالث على أفريقيا في هاكاثون ذكاء اصطناعي\n🚀 مشاريع حقيقية شغالة لايف: طبق زيادة وسكينة وEdu with AI\n🎨 بيجمع بين الكود النضيف والتصميم الشيك UI/UX\n⚡ مواقع سريعة ومتجاوبة على كل الشاشات\n\nجرب بنفسك وكلمه واتساب: '+WA],
+    [/مشروع|مشاريع|اعمال|أعمال|شغل|project|work/i,'مشاريع محمد الأساسية 3، وكلها شغالة لايف 🚀\n\n1) طبق زيادة — منصة بتربط المطاعم والفنادق والمخابز بالجمعيات الأهلية عشان الأكل الفائض يوصل للي محتاجه.\nhttps://tabakzeyada.vercel.app\n\n2) سكينة — رفيق يومي لذكر الله.\nhttps://sakinamuslim.github.io/\n\n3) Edu with AI — رفيق دراسي بالذكاء الاصطناعي.\nhttps://eduwithai.vercel.app\n\nمشاريع بتحل مشاكل حقيقية، مش مجرد تمارين 😉'],
+    [/طبق|tabak/i,'طبق زيادة مشروع إنساني قبل ما يكون تقني ❤️ منصة بتربط المطاعم والفنادق والمخابز بالجمعيات الأهلية الموثقة والمتطوعين، عشان الطعام الآمن الفائض يوصل لمن يحتاجه بدل ما يهدر، مع فحص سلامة وكود تسليم بيأكد الوصول.\nhttps://tabakzeyada.vercel.app'],
+    [/سكينة|sakina|اذكار|أذكار/i,'سكينة رفيقك اليومي لذكر الله: أذكار وورد يومي في واجهة هادية تريح القلب 🌿\nhttps://sakinamuslim.github.io/'],
+    [/edu|تعليم|دراس/i,'Edu with AI رفيق دراسي ذكي: بيشرح المحاضرات بأنماط متعددة، بيحلل ملفات PDF وWord وصور وصوت، وبيعمل بنوك أسئلة وفلاش كاردز وخطة مذاكرة. محمد بنى ذكاء اصطناعي بيساعد الطلاب، وهو نفسه مركز ثالث على أفريقيا في الذكاء الاصطناعي 😎\nhttps://eduwithai.vercel.app'],
+    [/مهار|skill|تقني|react|جافا|javascript/i,'ترسانة محمد 💻 HTML5 وCSS وJavaScript وReact وNext.js وTailwind CSS، تصميم واجهات بـ Figma، وإدارة كود بـ Git وGitHub. يعني من الفكرة لحد النشر، كله تحت إيده.'],
+    [/خدم|service|تعمل ايه|بتعمل/i,'محمد بيقدم تطوير واجهات أمامية، تصميم UI/UX، ومواقع متجاوبة سريعة. عندك فكرة؟ متخليهاش فكرة، كلمه واتساب: '+WA],
+    [/تواصل|اتصال|رقم|واتس|whatsapp|ايميل|إيميل|email|contact/i,'محمد قريب منك على طول 📲\nواتساب: '+WA+'\nالإيميل: mohamedfworks@gmail.com\nGitHub: https://github.com/MohamedFarid11'],
+    [/سعر|تكلف|بكام|price|cost/i,'السعر على حسب المشروع، بس أقولك سر: محمد بيقدم قيمة أعلى من سعره 😉 ابعت تفاصيل مشروعك واتساب وهيرد بعرض مناسب: '+WA],
+    [/سيرة|cv|resume/i,'السيرة الذاتية جاهزة من زرار «حمّل السيرة الذاتية» في الموقع. مليانة إنجازات على فكرة، مش ورقة فاضية 😄'],
+    [/خبرة|شهاد|experience|certificate/i,'خبرة محمد: تدريب واجهات أمامية في CodeAlpha، أساسيات برمجة من ITI، ذكاء اصطناعي وشهادة HCIA-Security من Huawei، عمل حر من ITIDA، وشهادة IBM SkillsBuild. وفوق كل ده مركز ثالث على أفريقيا في هاكاثون AI for All 🏆'],
+    [/مين|من هو|who|عن محمد|نبذة/i,'مهندس محمد فريد الحمراوي، مطور واجهات أمامية من سيدي سالم، كفر الشيخ. بيبني مواقع عصرية سريعة، ومركز ثالث على قارة أفريقيا في الذكاء الاصطناعي. يعني بتتعامل مع بطل قاري مش أي حد 😎🏆'],
+    [/مكان|عنوان|منين|location|where/i,'محمد من سيدي سالم، كفر الشيخ، مصر، وبيشتغل عن بعد مع عملاء من أي مكان في العالم 🌍'],
+    [/متاح|شغل حر|freelance|وظيفة|hire/i,'أيوه متاح، بس الأماكن بتخلص بسرعة 😉 احجز مكانك وكلمه واتساب: '+WA],
+    [/سلام|اهلا|أهلا|هاي|hello|hi\b|صباح|مساء/i,'أهلًا وسهلًا بيك 👋 نورت موقع البشمهندس محمد. اسألني عن إنجازاته أو مشاريعه، أو اطلب نكتة لو عاوز تضحك 😄'],
+    [/ازيك|عامل ايه|اخبارك/i,'أنا تمام وزي الفل، شغال مساعد عند بطل أفريقيا في الذكاء الاصطناعي، فالحياة حلوة 😄 انت عامل ايه؟'],
+    [/حلو|جميل|رائع|ممتاز|برافو|عاش/i,'تسلم يا ذوق ❤️ ده من ذوقك. محمد بيحب الشغل يطلع شيك كده دايمًا. تحب تعرف إنجازاته؟'],
+    [/شكرا|thanks/i,'العفو يا صديقي ❤️ لو احتجت حاجة تانية أنا هنا، أو كلم محمد مباشرة: '+WA],
+    [/باي|سلام عليكم|مع السلامة|bye/i,'مع السلامة 👋 متنساش: لو عندك مشروع، محمد هو الراجل المناسب. واتسابه: '+WA]
   ];
   function botSay(text,me){
     var d=document.createElement('div');d.className='bot-msg '+(me?'me':'bot');
@@ -149,7 +192,7 @@
     var typing=botSay('<span class="bot-typing"><i></i><i></i><i></i></span>');
     setTimeout(function(){
       typing.remove();
-      for(var i=0;i<QA.length;i++){if(QA[i][0].test(q)){botSay(QA[i][1]);return;}}
+      for(var i=0;i<QA.length;i++){if(QA[i][0].test(q)){botSay(QA[i][1]==='JOKE'?JOKES[Math.floor(Math.random()*JOKES.length)]:QA[i][1]);return;}}
       botSay('سؤال حلو! دي حاجة محمد نفسه يقدر يجاوبك عليها أدق. كلمه واتساب على طول: '+WA+'\nأو اسألني عن مشاريعه ومهاراته وخدماته.');
     },750);
   }
@@ -159,8 +202,8 @@
       botPanel.hidden=!botPanel.hidden;
       if(!botPanel.hidden&&!botStarted){
         botStarted=true;
-        botSay('أهلًا بيك في موقع مهندس محمد فريد الحمراوي 👋\nأنا مساعده الذكي، اسألني عن مشاريعه أو مهاراته أو إزاي تتواصل معاه.');
-        ['ايه مشاريع محمد؟','ايه مهاراته؟','إزاي أتواصل معاه؟'].forEach(function(q){
+        botSay('أهلًا بيك 👋 أنا مساعد مهندس محمد فريد الحمراوي الذكي.\nصاحبي ده مركز ثالث على أفريقيا في الذكاء الاصطناعي 🏆 اسألني عن إنجازاته ومشاريعه، أو اطلب نكتة 😄');
+        ['ايه إنجازات محمد؟','ايه مشاريعه؟','قولي نكتة 😄','إزاي أتواصل معاه؟'].forEach(function(q){
           var b=document.createElement('button');b.type='button';b.textContent=q;
           b.addEventListener('click',function(){botAsk(q);});
           botQuick.appendChild(b);

@@ -143,10 +143,10 @@
         var cur=cursors[i%cursors.length];
         cur.style.left=(r.left+r.width/2-8)+'px';
         cur.style.top=(window.scrollY+r.top+r.height/2-8)+'px';
-        setTimeout(function(){el.style.opacity='1';el.style.transform='none';},420+i*260);
+        setTimeout(function(){el.style.opacity='1';el.style.transform='none';},650+i*380);
       });
-      setTimeout(function(){cursors.forEach(function(cur){cur.style.opacity='0';setTimeout(function(){cur.remove();},600);});},420+targets.length*260+700);
-    },350);
+      setTimeout(function(){cursors.forEach(function(cur){cur.style.opacity='0';setTimeout(function(){cur.remove();},600);});},650+targets.length*380+900);
+    },1500);
   })();
 
   // Chatbot assistant

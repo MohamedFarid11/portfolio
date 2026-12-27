@@ -331,3 +331,5 @@ section[id]{scroll-margin-top:84px}
 .bot-fab .mf-mark path:first-child,.bot-avatar .mf-mark path:first-child{fill:#fff7ed}
 
 .to-top{bottom:96px !important;inset-inline-end:26px !important;inset-inline-start:auto !important}
+
+.build-cursor{width:38px;height:38px;z-index:95}

@@ -329,3 +329,5 @@ section[id]{scroll-margin-top:84px}
 .bot-fab .mf-mark{width:38px;height:auto}
 .bot-avatar .mf-mark{width:30px;height:auto}
 .bot-fab .mf-mark path:first-child,.bot-avatar .mf-mark path:first-child{fill:#fff7ed}
+
+.to-top{bottom:96px !important;inset-inline-end:26px !important;inset-inline-start:auto !important}

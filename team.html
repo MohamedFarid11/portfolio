@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحّال Rahhal — انضم لفريق الهاكاثون</title>
+<meta name="description" content="رحّال: مرشد سياحي ذكي يجعل مصر متاحة للجميع ويصمم رحلتك على مقاسك. انضم لفريقنا في هاكاثون السياحة الذكية والتراث الثقافي 2027 — جامعة بنها.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #f5eedd; line-height: 1.8; min-height: 100vh;
+    background:
+      radial-gradient(600px 420px at 85% -5%, rgba(212,175,55,.28), transparent 60%),
+      radial-gradient(560px 520px at 0% 105%, rgba(13,92,77,.5), transparent 62%),
+      radial-gradient(420px 320px at 50% 34%, rgba(212,175,55,.12), transparent 65%),
+      linear-gradient(165deg, #060d22 0%, #0a1a3f 45%, #0d2b4a 75%, #07231f 120%);
+    background-attachment: fixed;
+  }
+  .kufi { font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 56px; position: relative; z-index: 2; }
+
+  /* ---------- pattern overlay ---------- */
+  .pattern { position: fixed; inset: 0; opacity: .07; pointer-events: none; z-index: 1; }
+
+  /* ---------- hero ---------- */
+  header { text-align: center; padding: 52px 6px 8px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; color: #e8c96a; font-weight: 700; font-size: 13px; }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 42px; height: 1px; background: linear-gradient(90deg, transparent, #d4af37); }
+  .eyebrow::after { background: linear-gradient(90deg, #d4af37, transparent); }
+  .emblem { margin: 20px auto 2px; width: 96px; height: 96px; filter: drop-shadow(0 0 18px rgba(212,175,55,.5)); }
+  h1 { font-size: clamp(64px, 18vw, 96px); font-weight: 800; line-height: 1.35; color: #fdf6df;
+       text-shadow: 0 0 30px rgba(212,175,55,.55), 0 4px 0 rgba(166,127,31,.3); }
+  .latin { font-size: 17px; letter-spacing: 12px; font-weight: 700; color: #e8c96a; direction: ltr; text-indent: 12px; margin-bottom: 16px; }
+  .slogan { font-size: clamp(19px, 5.4vw, 25px); font-weight: 700; color: #fff; }
+  .slogan-en { font-size: 12.5px; color: #cdbd8f; direction: ltr; margin-top: 2px; }
+  .pyramids { display: block; margin: 26px auto 0; width: min(430px, 92vw); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+  .meta .chip {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(212,175,55,.4);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 700; color: #f0e3bb;
+  }
+  .meta .chip b { color: #e8c96a; }
+
+  /* ---------- sections / glass cards ---------- */
+  section { margin-top: 34px; }
+  .sec-title { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .sec-title .num {
+    width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%;
+    border: 1.5px solid #d4af37; color: #e8c96a; font-weight: 800; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(212,175,55,.08); box-shadow: 0 0 16px rgba(212,175,55,.25);
+  }
+  .sec-title h2 { font-size: 22px; font-weight: 800; color: #fdf6df; }
+  .sec-title .en { font-size: 10.5px; letter-spacing: 2.5px; color: #b9a86e; direction: ltr; text-align: right; }
+  .card {
+    background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.03));
+    border: 1px solid rgba(212,175,55,.32); border-radius: 20px;
+    padding: 24px 22px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 18px 44px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.09);
+  }
+  .card p { font-size: 15.5px; color: #eee4c8; }
+  .card p + p { margin-top: 12px; }
+  .card .hl { color: #e8c96a; font-weight: 800; }
+  .points { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
+  .points li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #eee4c8; }
+  .points .dot { flex: 0 0 auto; margin-top: 9px; width: 8px; height: 8px; transform: rotate(45deg);
+                 background: #d4af37; box-shadow: 0 0 8px rgba(212,175,55,.8); }
+
+  /* ---------- roles ---------- */
+  .roles { display: grid; gap: 14px; }
+  .role {
+    display: flex; gap: 16px; align-items: center; padding: 18px;
+    background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.03));
+    border: 1px solid rgba(212,175,55,.32); border-radius: 18px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 34px rgba(0,0,0,.34);
+  }
+  .role .icon {
+    flex: 0 0 56px; width: 56px; height: 56px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 30%, rgba(212,175,55,.32), rgba(212,175,55,.07));
+    border: 1px solid rgba(212,175,55,.5);
+  }
+  .role h3 { font-size: 17.5px; font-weight: 800; color: #fdf6df; line-height: 1.5; }
+  .role p { font-size: 13.5px; color: #d8cba4; line-height: 1.75; }
+  .role .tag { margin-inline-start: auto; flex: 0 0 auto; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .tag.open { background: rgba(46,204,143,.16); color: #5ee6b0; border: 1px solid rgba(46,204,143,.5); }
+  .tag.filled { background: rgba(212,175,55,.14); color: #e8c96a; border: 1px solid rgba(212,175,55,.5); }
+
+  /* ---------- deadline ---------- */
+  .deadline {
+    margin-top: 30px; text-align: center; padding: 18px;
+    border: 1px dashed rgba(232,201,106,.65); border-radius: 18px;
+    background: rgba(212,175,55,.07); font-size: 15.5px; font-weight: 700; color: #f0e3bb;
+  }
+  .deadline b { color: #e8c96a; }
+
+  /* ---------- form ---------- */
+  form { display: grid; gap: 16px; }
+  .field label { display: block; font-size: 14px; font-weight: 800; color: #f0e3bb; margin-bottom: 7px; }
+  .field label .opt { font-weight: 400; font-size: 12px; color: #b9a86e; }
+  .field input, .field select, .field textarea {
+    width: 100%; font: inherit; font-size: 16px; color: #fff;
+    background: rgba(6,13,34,.55); border: 1px solid rgba(212,175,55,.38);
+    border-radius: 14px; padding: 13px 15px; outline: none;
+    transition: border-color .2s, box-shadow .2s; -webkit-appearance: none; appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e8c96a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: left 16px center; padding-inline-end: 15px; padding-inline-start: 40px;
+  }
+  .field select option { color: #0a1a3f; }
+  .field textarea { resize: vertical; min-height: 92px; }
+  .field input::placeholder, .field textarea::placeholder { color: #8d94ad; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: #e8c96a; box-shadow: 0 0 0 3px rgba(212,175,55,.22), 0 0 18px rgba(212,175,55,.18);
+  }
+  .field.invalid input, .field.invalid select, .field.invalid textarea {
+    border-color: #ff7a6b; box-shadow: 0 0 0 3px rgba(255,122,107,.18);
+  }
+  .err { display: none; font-size: 12.5px; color: #ff9a8c; margin-top: 6px; font-weight: 700; }
+  .field.invalid .err { display: block; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .submit {
+    margin-top: 6px; width: 100%; border: 0; cursor: pointer; font: inherit;
+    font-size: 18px; font-weight: 800; color: #12260f; padding: 17px;
+    border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 11px;
+    background: linear-gradient(160deg, #3ee08d, #1faa59);
+    box-shadow: 0 16px 36px rgba(31,170,89,.4), inset 0 1px 0 rgba(255,255,255,.45);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .submit:active { transform: scale(.98); box-shadow: 0 8px 20px rgba(31,170,89,.4); }
+  .form-note { text-align: center; font-size: 13px; color: #cdbd8f; }
+
+  footer { text-align: center; margin-top: 46px; color: #b9a86e; font-size: 13px; }
+  footer .fl { font-size: 22px; font-weight: 800; color: #e8c96a; }
+</style>
+</head>
+<body>
+
+<!-- زخرفة هندسية خفيفة -->
+<svg class="pattern" aria-hidden="true" width="100%" height="100%">
+  <defs>
+    <pattern id="geo" width="72" height="72" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#d4af37" stroke-width="1">
+        <rect x="18" y="18" width="36" height="36"/>
+        <rect x="18" y="18" width="36" height="36" transform="rotate(45 36 36)"/>
+        <circle cx="36" cy="36" r="6"/>
+        <circle cx="0" cy="0" r="5"/><circle cx="72" cy="0" r="5"/>
+        <circle cx="0" cy="72" r="5"/><circle cx="72" cy="72" r="5"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#geo)"/>
+</svg>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">هاكاثون السياحة الذكية والتراث الثقافي 2027</div>
+
+    <!-- شعار: هرم دهبي داخل دايرة -->
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="55" fill="none" stroke="#d4af37" stroke-width="2"/>
+      <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(212,175,55,.45)" stroke-width="1"/>
+      <circle cx="60" cy="34" r="7" fill="#e8c96a"/>
+      <path d="M60 44 L92 88 L28 88 Z" fill="rgba(212,175,55,.14)" stroke="#e8c96a" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M60 44 L92 88 L60 88 Z" fill="rgba(212,175,55,.34)"/>
+      <path d="M18 96 Q60 88 102 96" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <h1 class="kufi">رحّال</h1>
+    <div class="latin">RAHHAL</div>
+    <div class="slogan kufi">مصر على مقاسك… ومتاحة للجميع</div>
+    <div class="slogan-en">Egypt, tailored to you — and accessible to everyone.</div>
+
+    <!-- أهرامات وشمس -->
+    <svg class="pyramids" viewBox="0 0 430 110" aria-hidden="true">
+      <circle cx="330" cy="34" r="20" fill="rgba(232,201,106,.9)"/>
+      <circle cx="330" cy="34" r="30" fill="none" stroke="rgba(232,201,106,.4)" stroke-width="1.5"/>
+      <path d="M150 18 L268 104 L32 104 Z" fill="rgba(212,175,55,.10)" stroke="#d4af37" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M150 18 L268 104 L150 104 Z" fill="rgba(212,175,55,.26)"/>
+      <path d="M292 48 L368 104 L216 104 Z" fill="rgba(212,175,55,.08)" stroke="rgba(212,175,55,.75)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M292 48 L368 104 L292 104 Z" fill="rgba(212,175,55,.2)"/>
+      <path d="M66 66 L118 104 L14 104 Z" fill="rgba(212,175,55,.06)" stroke="rgba(212,175,55,.55)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M4 106 H426" stroke="rgba(212,175,55,.6)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="meta">
+      <span class="chip">جامعة <b>بنها</b></span>
+      <span class="chip">مسار <b>تخصيص تجربة السائح</b></span>
+      <span class="chip">فريق <b>Rahhal Team</b></span>
+    </div>
+  </header>
+
+  <!-- الفكرة -->
+  <section>
+    <div class="sec-title">
+      <span class="num">١</span>
+      <div><h2 class="kufi">الفكرة</h2><div class="en">THE IDEA</div></div>
+    </div>
+    <div class="card">
+      <p><span class="hl">رحّال</span> مرشد سياحي ذكي يحل مشكلة حقيقية: سائح يضيع وقته وماله في برامج جاهزة لا تناسب ميزانيته ولا قدرته على الحركة، وأماكن تراثية عظيمة مهجورة لأن الجميع متكدسون في المواقع المشهورة نفسها.</p>
+      <p>في دقيقة واحدة يبني رحّال <span class="hl">«بصمة رحلة»</span> لكل زائر — اهتماماته وميزانيته ووقته ولغته وقدرته على الحركة — ثم يولّد برنامج يوم واقعيًا يراعي المسافات والمواعيد والازدحام، ويوزّع السياحة على مواقع أقل شهرة فيصل الدخل لأهل المكان.</p>
+      <ul class="points">
+        <li><span class="dot"></span>مسارات ميسّرة لكبار السن وذوي الاحتياجات، وشرح صوتي لضعاف البصر، ووضع خاص للأطفال</li>
+        <li><span class="dot"></span>شرح صوتي ونصي بالعربية والإنجليزية لكل موقع تراثي، وبدائل فورية عند الزحمة أو الإغلاق</li>
+        <li><span class="dot"></span>ترشيح حرفيين ومطاعم محلية موثقة، وجواز سفر رقمي بأختام الأماكن</li>
+        <li><span class="dot"></span>السائح المصري يكتشف بلده بميزانية تناسبه</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- الأدوار -->
+  <section>
+    <div class="sec-title">
+      <span class="num">٢</span>
+      <div><h2 class="kufi">الأدوار المطلوبة</h2><div class="en">OPEN ROLES</div></div>
+    </div>
+    <div class="roles">
+      <div class="role">
+        <div class="icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c96a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/>
+            <circle cx="7" cy="7.5" r="1" fill="#e8c96a"/><circle cx="7" cy="16.5" r="1" fill="#e8c96a"/>
+          </svg>
+        </div>
+        <div>
+          <h3>باك إند</h3>
+          <p>بناء الـAPI وقاعدة البيانات ومنطق توليد البرامج</p>
+        </div>
+        <span class="tag open">مطلوب</span>
+      </div>
+
+      <div class="role">
+        <div class="icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c96a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
+          </svg>
+        </div>
+        <div>
+          <h3>جرافيك ديزاينر</h3>
+          <p>الهوية البصرية والعرض التقديمي وتصميم الواجهات</p>
+        </div>
+        <span class="tag open">مطلوب</span>
+      </div>
+
+      <div class="role">
+        <div class="icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c96a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div>
+          <h3>فرونت إند — محمد فريد</h3>
+          <p>قائد الفريق، مركز ثالث على أفريقيا في هاكاثون ذكاء اصطناعي</p>
+        </div>
+        <span class="tag filled">موجود</span>
+      </div>
+    </div>
+
+    <div class="deadline">⏳ التسجيل بيقفل <b>31 ديسمبر 2026</b> — سجّل دلوقتي وكن جزء من الرحلة</div>
+  </section>
+
+  <!-- فورم التسجيل -->
+  <section>
+    <div class="sec-title">
+      <span class="num">٣</span>
+      <div><h2 class="kufi">سجّل انضمامك</h2><div class="en">JOIN THE TEAM</div></div>
+    </div>
+    <div class="card">
+      <form id="joinForm" novalidate>
+        <div class="field">
+          <label for="name">الاسم بالكامل</label>
+          <input id="name" type="text" placeholder="مثال: أحمد محمد علي" autocomplete="name">
+          <div class="err">اكتب اسمك بالكامل</div>
+        </div>
+
+        <div class="field">
+          <label for="university">الجامعة / الكلية</label>
+          <input id="university" type="text" placeholder="مثال: جامعة بنها — كلية الحاسبات والمعلومات">
+          <div class="err">اكتب الجامعة والكلية</div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="year">السنة الدراسية</label>
+            <select id="year">
+              <option value="">اختر السنة</option>
+              <option>الأولى</option>
+              <option>الثانية</option>
+              <option>الثالثة</option>
+              <option>الرابعة</option>
+              <option>الخامسة</option>
+              <option>دراسات عليا</option>
+            </select>
+            <div class="err">اختر السنة الدراسية</div>
+          </div>
+
+          <div class="field">
+            <label for="role">التخصص / الدور</label>
+            <select id="role">
+              <option value="">اختر الدور</option>
+              <option>باك إند</option>
+              <option>جرافيك ديزاينر</option>
+              <option>فرونت إند</option>
+              <option>موبايل</option>
+              <option>ذكاء اصطناعي / بيانات</option>
+              <option>أخرى</option>
+            </select>
+            <div class="err">اختر تخصصك أو الدور اللي هتقدم عليه</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="phone">رقم الموبايل (واتساب)</label>
+            <input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right">
+            <div class="err">اكتب رقم موبايل صحيح من 11 رقم يبدأ بـ01</div>
+          </div>
+
+          <div class="field">
+            <label for="email">الإيميل</label>
+            <input id="email" type="email" placeholder="example@mail.com" autocomplete="email" dir="ltr" style="text-align:right">
+            <div class="err">اكتب إيميل صحيح</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="portfolio">لينك أعمالك <span class="opt">(اختياري — GitHub / Behance / بورتفوليو)</span></label>
+          <input id="portfolio" type="url" placeholder="https://…" dir="ltr" style="text-align:right">
+        </div>
+
+        <div class="field">
+          <label for="message">رسالة قصيرة <span class="opt">(اختياري — مهاراتك وليه حابب تنضم)</span></label>
+          <textarea id="message" placeholder="اكتب نبذة سريعة عن مهاراتك وخبرتك…"></textarea>
+        </div>
+
+        <button class="submit" type="submit">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#12260f" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+          </svg>
+          ابعت طلب الانضمام على واتساب
+        </button>
+        <div class="form-note">الزرار هيفتح واتساب برسالة جاهزة فيها بياناتك، راجعها واضغط إرسال.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fl kufi">رحّال</div>
+    <div>مصر على مقاسك… ومتاحة للجميع</div>
+    <div>Rahhal Team — هاكاثون السياحة الذكية والتراث الثقافي 2027، جامعة بنها</div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var WHATSAPP = "201023226761";
+  var form = document.getElementById("joinForm");
+
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function mark(id, ok) {
+    document.getElementById(id).closest(".field").classList.toggle("invalid", !ok);
+    return ok;
+  }
+
+  // شيل علامة الخطأ أول ما المستخدم يعدّل
+  ["name","university","year","role","phone","email"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", function () { el.closest(".field").classList.remove("invalid"); });
+    el.addEventListener("change", function () { el.closest(".field").classList.remove("invalid"); });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    var name = val("name"), university = val("university"), year = val("year"),
+        role = val("role"), phone = val("phone").replace(/[\s-]/g, ""),
+        email = val("email"), portfolio = val("portfolio"), message = val("message");
+
+    var checks = [
+      mark("name", name.length >= 3),
+      mark("university", university.length >= 3),
+      mark("year", year !== ""),
+      mark("role", role !== ""),
+      mark("phone", /^01[0125][0-9]{8}$/.test(phone)),
+      mark("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    ];
+
+    if (checks.indexOf(false) !== -1) {
+      var firstBad = form.querySelector(".field.invalid input, .field.invalid select");
+      if (firstBad) { firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); firstBad.focus({ preventScroll: true }); }
+      return;
+    }
+
+    var lines = [
+      "أهلًا محمد 👋",
+      "أنا حابب أنضم لفريق رحّال في هاكاثون السياحة الذكية والتراث الثقافي 2027 — جامعة بنها.",
+      "",
+      "الاسم: " + name,
+      "الجامعة/الكلية: " + university,
+      "السنة الدراسية: " + year,
+      "التخصص/الدور: " + role,
+      "رقم الموبايل (واتساب): " + phone,
+      "الإيميل: " + email
+    ];
+    if (portfolio) lines.push("لينك أعمالي: " + portfolio);
+    if (message) lines.push("", "رسالة قصيرة:", message);
+
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank");
+  });
+})();
+</script>
+</body>
+</html>

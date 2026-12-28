@@ -39,7 +39,7 @@ h2{font-size:23px;font-weight:800;color:#fdf6df}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;color:var(--cream);background:rgba(6,13,34,.55);border:1px solid var(--line);border-radius:999px;padding:9px 17px;transition:all .15s}
 .chip.sel{background:linear-gradient(135deg,#f0d47a,#d4af37);color:#241a02;border-color:var(--gold);box-shadow:0 6px 18px rgba(212,175,55,.4)}
-input[type=text],input[type=email],input[type=password],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(6,13,34,.55);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;margin-top:6px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=time],textarea,select{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(6,13,34,.55);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;margin-top:6px}
 textarea{resize:vertical;min-height:76px}
 select option{color:#0a1a3f}
 input:focus,textarea:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
@@ -138,6 +138,12 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:30px 0 6px}
 .pick-row .avatar{width:46px;height:46px;font-size:19px;margin:0;border-width:2px}
 .pick-row b{display:block;font-size:15.5px;color:#fdf6df}
 .pick-row span{font-size:12.5px;color:var(--mut);direction:ltr;display:block;text-align:right}
+.custom-row{display:flex;gap:10px;align-items:center;margin-top:12px}
+.custom-row .grow{flex:1}
+.custom-row input[type=number],.custom-row input[type=time]{margin-top:0;text-align:center;font-weight:800}
+.custom-row .unit{color:var(--gold2);font-weight:800;white-space:nowrap}
+input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28px;cursor:pointer}
+.custom-note{color:var(--mut);font-size:12.5px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -393,7 +399,7 @@ let editPhoto=null;                        // temp photo while editing profile
 let passportOrient="horizontal";
 let authMode="signup";
 let plan=null;                             // current generated plan
-let draft={city:"القاهرة",interests:["تاريخ","تصوير"],budget:600,hours:8,mobility:"normal",kids:false,lang:settings.lang||"ar"};
+let draft={city:"القاهرة",interests:["تاريخ","تصوير"],budget:600,hours:8,startTime:"09:00",mobility:"normal",kids:false,lang:settings.lang||"ar"};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -536,11 +542,27 @@ function pick(id,el,multi){
   const v=el.dataset.v;
   if(multi){el.classList.toggle("sel")}
   else{el.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.remove("sel"));el.classList.add("sel")}
+  if(id==="q-budget")setCustom("budget",parseInt(v));
+  if(id==="q-hours")setCustom("hours",parseFloat(v));
   readDraft();
 }
 function picked(id,multi){
   const els=[...document.querySelectorAll("#"+id+" .chip.sel")].map(c=>c.dataset.v);
   return multi?els:(els[0]||null);
+}
+function setCustom(kind,val){
+  if(kind==="budget"){const n=$("q-budget-num"),r=$("q-budget-range");if(n)n.value=val;if(r)r.value=Math.min(5000,Math.max(100,val));}
+  if(kind==="hours"){const n=$("q-hours-num"),r=$("q-hours-range");if(n)n.value=val;if(r)r.value=val;}
+}
+function customInput(kind,el){
+  let val=parseFloat(el.value);
+  if(isNaN(val))return;
+  if(kind==="budget")val=Math.min(20000,Math.max(50,Math.round(val)));
+  if(kind==="hours")val=Math.min(12,Math.max(1,val));
+  setCustom(kind,val);
+  const group=kind==="budget"?"q-budget":"q-hours";
+  document.querySelectorAll("#"+group+" .chip").forEach(c=>c.classList.toggle("sel",parseFloat(c.dataset.v)===val));
+  readDraft();
 }
 function renderPrint(){
   if(fingerprint)draft=Object.assign({},draft,fingerprint);
@@ -548,8 +570,14 @@ function renderPrint(){
   $("print-card").innerHTML=
     '<div class="q" style="margin-top:0"><h3>📍 هتزور مدينة إيه؟</h3>'+chipGroup("q-city",CITIES_LIST,draft.city,false)+"</div>"+
     '<div class="q"><h3>❤️ اهتماماتك <span class="hint">(اختار اللي يعجبك)</span></h3>'+chipGroup("q-int",INTERESTS,draft.interests,true)+"</div>"+
-    '<div class="q"><h3>💰 ميزانيتك لليوم</h3>'+chipGroup("q-budget",[["300","اقتصادية · 300 ج"],["600","متوسطة · 600 ج"],["1200","مريحة · 1200 ج"],["3000","فاخرة · 3000 ج"]],String(draft.budget),false)+"</div>"+
-    '<div class="q"><h3>⏰ وقتك المتاح</h3>'+chipGroup("q-hours",[["4","4 ساعات"],["6","6 ساعات"],["8","يوم كامل · 8 ساعات"],["10","10 ساعات"]],String(draft.hours),false)+"</div>"+
+    '<div class="q"><h3>💰 ميزانيتك لليوم</h3>'+chipGroup("q-budget",[["300","اقتصادية · 300 ج"],["600","متوسطة · 600 ج"],["1200","مريحة · 1200 ج"],["3000","فاخرة · 3000 ج"]],String(draft.budget),false)+
+    '<div class="custom-row"><span class="unit">أو حددها بنفسك:</span><input class="grow" type="number" id="q-budget-num" min="50" max="20000" step="10" inputmode="numeric" value="'+draft.budget+'" oninput="customInput(\'budget\',this)" aria-label="الميزانية بالجنيه"><span class="unit">جنيه</span></div>'+
+    '<input type="range" id="q-budget-range" min="100" max="5000" step="50" value="'+Math.min(5000,Math.max(100,draft.budget))+'" oninput="customInput(\'budget\',this)" aria-label="سلايدر الميزانية"></div>'+
+    '<div class="q"><h3>⏰ وقتك المتاح</h3>'+chipGroup("q-hours",[["4","4 ساعات"],["6","6 ساعات"],["8","يوم كامل · 8 ساعات"],["10","10 ساعات"]],String(draft.hours),false)+
+    '<div class="custom-row"><span class="unit">أو حدده بنفسك:</span><input class="grow" type="number" id="q-hours-num" min="1" max="12" step="0.5" inputmode="decimal" value="'+draft.hours+'" oninput="customInput(\'hours\',this)" aria-label="عدد الساعات"><span class="unit">ساعة</span></div>'+
+    '<input type="range" id="q-hours-range" min="1" max="12" step="0.5" value="'+draft.hours+'" oninput="customInput(\'hours\',this)" aria-label="سلايدر عدد الساعات">'+
+    '<div class="custom-row"><span class="unit">🌅 بداية اليوم:</span><input class="grow" type="time" id="q-start" value="'+(draft.startTime||"09:00")+'" onchange="readDraft()" aria-label="وقت بداية اليوم"></div>'+
+    '<p class="custom-note">البرنامج هيبدأ من الوقت ده ويلتزم بعدد الساعات والميزانية اللي حددتهم.</p></div>'+
     '<div class="q"><h3>🚶 قدرة الحركة</h3>'+chipGroup("q-mob",[["normal","حركة طبيعية"],["easy","مشي قليل وراحات أكتر"],["access","مسار ميسّر ♿"]],draft.mobility,false)+"</div>"+
     '<div class="q"><h3>👨‍👩‍👧 معاك أطفال؟</h3>'+chipGroup("q-kids",[["no","لأ"],["yes","أيوه، معايا أطفال"]],draft.kids?"yes":"no",false)+"</div>"+
     '<div class="q"><h3>🌐 لغة الشرح</h3>'+chipGroup("q-lang",[["ar","العربية"],["en","English"]],draft.lang,false)+"</div>";
@@ -557,8 +585,10 @@ function renderPrint(){
 function readDraft(){
   draft.city=picked("q-city")||draft.city;
   draft.interests=picked("q-int",true);
-  draft.budget=parseInt(picked("q-budget")||draft.budget);
-  draft.hours=parseInt(picked("q-hours")||draft.hours);
+  const bn=$("q-budget-num"),hn=$("q-hours-num"),st=$("q-start");
+  draft.budget=bn&&bn.value!==""?Math.min(20000,Math.max(50,Math.round(parseFloat(bn.value)||draft.budget))):parseInt(picked("q-budget")||draft.budget);
+  draft.hours=hn&&hn.value!==""?Math.min(12,Math.max(1,parseFloat(hn.value)||draft.hours)):parseFloat(picked("q-hours")||draft.hours);
+  draft.startTime=st&&st.value?st.value:(draft.startTime||"09:00");
   draft.mobility=picked("q-mob")||draft.mobility;
   draft.kids=picked("q-kids")==="yes";
   draft.lang=picked("q-lang")||"ar";
@@ -592,7 +622,7 @@ function buildPlan(d,exclude){
   exclude=exclude||[];
   const pool=CITIES[d.city].filter(p=>!exclude.includes(p[0]))
     .map(p=>({p,score:scorePlace(p,d)})).sort((a,b)=>b.score-a.score);
-  const start=9*60, end=start+d.hours*60;
+  const sp=String(d.startTime||"09:00").split(":");const start=(parseInt(sp[0])||9)*60+(parseInt(sp[1])||0), end=start+d.hours*60;
   const rest=d.mobility==="normal"?10:(d.mobility==="easy"?20:30);
   let stops=[],t=start,cost=0,last=null,lunchDone=false;
   for(const {p} of pool){
@@ -604,7 +634,7 @@ function buildPlan(d,exclude){
     let leave=arrive+dur;
     if(leave>p[5]*60)continue;                           // would close
     if(leave>end)continue;                               // exceeds day
-    if(cost+p[3]>d.budget&&stops.length>=2)continue;     // budget guard
+    if(cost+p[3]>d.budget)continue;     // strict budget guard
     if(!lunchDone&&arrive>=12.5*60&&arrive<14*60&&stops.length>=1){   // lunch break before this stop
       stops.push({break:true,from:t,to:t+45});t+=45;lunchDone=true;
       travel=last?travelMin(last,p,d):15;arrive=t+travel;
@@ -764,7 +794,7 @@ function renderPassport(){
 function fpSummary(){
   if(!fingerprint)return "لسه ما حفظتش بصمة رحلة";
   const mob={normal:"حركة طبيعية",easy:"مشي قليل",access:"مسار ميسّر ♿"}[fingerprint.mobility];
-  return fingerprint.city+" · "+(fingerprint.interests.join("، ")||"من غير اهتمامات محددة")+" · "+fingerprint.budget+" ج · "+fingerprint.hours+" ساعات · "+mob+(fingerprint.kids?" · مع أطفال":"")+" · "+(fingerprint.lang==="en"?"English":"العربية");
+  return fingerprint.city+" · "+(fingerprint.interests.join("، ")||"من غير اهتمامات محددة")+" · "+fingerprint.budget+" ج · "+fingerprint.hours+" ساعات من "+(fingerprint.startTime||"09:00")+" · "+mob+(fingerprint.kids?" · مع أطفال":"")+" · "+(fingerprint.lang==="en"?"English":"العربية");
 }
 function renderProfile(){
   if(!user){go("auth");return}

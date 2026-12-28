@@ -414,22 +414,18 @@
       return;
     }
 
-    var lines = [
-      "أهلًا محمد 👋",
-      "أنا حابب أنضم لفريق رحّال في هاكاثون السياحة الذكية والتراث الثقافي 2027 — جامعة بنها.",
-      "",
-      "الاسم: " + name,
-      "الجامعة/الكلية: " + university,
-      "السنة الدراسية: " + year,
-      "التخصص/الدور: " + role,
-      "رقم الموبايل (واتساب): " + phone,
-      "الإيميل: " + email
-    ];
-    if (portfolio) lines.push("لينك أعمالي: " + portfolio);
-    if (message) lines.push("", "رسالة قصيرة:", message);
-
-    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
-    window.open(url, "_blank");
+    var btn = form.querySelector(".submit");
+    btn.disabled = true; btn.textContent = "جاري الإرسال...";
+    fetch("https://script.google.com/macros/s/AKfycbyrUkxngQ3ZSrrkcFTjB5gsE0dp-D9htKrMrdnKpc2MtPwD39U57CHFCYozu81AjX4/exec", {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ name: name, university: university, faculty: "", year: year, role: role, mobile: phone, email: email, portfolio: portfolio, message: message })
+    }).then(function () {
+      form.innerHTML = '<div style="text-align:center;padding:30px 10px"><div style="font-size:52px">🎉</div><h3 style="margin:12px 0 8px">تم التسجيل بنجاح!</h3><p>أهلًا بيك في رحلة رحّال، هنتواصل معاك قريب إن شاء الله.</p></div>';
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "إرسال التسجيل";
+      alert("حصلت مشكلة في الإرسال، حاول تاني.");
+    });
   });
 })();
 </script>

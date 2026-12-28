@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحّال Rahhal — مرشدك السياحي الذكي</title>
+<meta name="description" content="رحّال: مرشد سياحي ذكي يصمم رحلتك في مصر على مقاسك ويجعلها متاحة للجميع.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--gold:#d4af37;--gold2:#e8c96a;--cream:#f5eedd;--mut:#cdbd8f;--card:rgba(255,255,255,.065);--line:rgba(212,175,55,.34);--green:#2ecc8f}
+body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;color:var(--cream);line-height:1.75;min-height:100vh;
+background:radial-gradient(600px 420px at 85% -5%,rgba(212,175,55,.28),transparent 60%),radial-gradient(560px 520px at 0% 105%,rgba(13,92,77,.5),transparent 62%),linear-gradient(165deg,#060d22,#0a1a3f 45%,#0d2b4a 78%,#07231f 125%);background-attachment:fixed;padding-bottom:92px}
+.kufi{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.pattern{position:fixed;inset:0;opacity:.06;pointer-events:none;z-index:0}
+main{position:relative;z-index:2}
+.screen{display:none;animation:fade .35s ease}.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+header{text-align:center;padding:44px 6px 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold2);font-weight:700;font-size:13px}
+.eyebrow::before,.eyebrow::after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.emblem{margin:16px auto 0;width:92px;height:92px;filter:drop-shadow(0 0 18px rgba(212,175,55,.55))}
+h1{font-size:clamp(60px,17vw,92px);font-weight:800;line-height:1.35;color:#fdf6df;text-shadow:0 0 30px rgba(212,175,55,.55)}
+.latin{font-size:16px;letter-spacing:12px;font-weight:700;color:var(--gold2);direction:ltr;text-indent:12px}
+.slogan{font-size:clamp(18px,5.2vw,24px);font-weight:700;color:#fff;margin-top:10px}
+.sub{color:var(--mut);font-size:15px;max-width:480px;margin:8px auto 0}
+.pyramids{display:block;margin:20px auto 0;width:min(430px,92vw)}
+.btn{display:block;width:100%;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:17px;border-radius:16px;padding:16px;margin-top:14px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,#f0d47a,#d4af37 55%,#b8912a);color:#241a02;box-shadow:0 12px 30px rgba(212,175,55,.35)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+.btn-green{background:linear-gradient(135deg,#3ddc97,#1faa68);color:#06281a}
+.btn-danger{background:rgba(231,76,60,.14);color:#ff9d8f;border:1px solid rgba(231,76,60,.5)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.38);margin-top:18px}
+h2{font-size:23px;font-weight:800;color:#fdf6df}
+.q{margin-top:20px}.q h3{font-size:16.5px;font-weight:800;color:#f0e3bb;margin-bottom:10px}
+.q .hint{font-size:12.5px;color:var(--mut);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;color:var(--cream);background:rgba(6,13,34,.55);border:1px solid var(--line);border-radius:999px;padding:9px 17px;transition:all .15s}
+.chip.sel{background:linear-gradient(135deg,#f0d47a,#d4af37);color:#241a02;border-color:var(--gold);box-shadow:0 6px 18px rgba(212,175,55,.4)}
+input[type=text],input[type=email],input[type=password],input[type=tel]{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(6,13,34,.55);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;margin-top:6px}
+input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+label{font-size:14px;font-weight:800;color:#f0e3bb;display:block;margin-top:16px}
+.err{color:#ff9d8f;font-size:13px;margin-top:8px;display:none}
+.topbar{display:flex;align-items:center;gap:12px;padding:22px 0 4px}
+.topbar .back{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--gold2);width:42px;height:42px;border-radius:50%;font-size:19px;cursor:pointer;flex:0 0 42px}
+.topbar h2{flex:1}
+.avatar{width:86px;height:86px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#241a02;background:radial-gradient(circle at 35% 30%,#f6e19a,#d4af37 65%,#a67f1f);box-shadow:0 0 28px rgba(212,175,55,.5);border:3px solid rgba(232,201,106,.7)}
+.center{text-align:center}.mut{color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:rgba(6,13,34,.5);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center}
+.stat b{display:block;font-size:23px;color:var(--gold2)}.stat span{font-size:12px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid rgba(212,175,55,.16);cursor:pointer}
+.row:last-child{border-bottom:0}.row .ic{font-size:21px;width:34px;text-align:center}.row .tx{flex:1}.row .tx b{display:block;font-size:15.5px;color:#fdf6df}.row .tx span{font-size:12.5px;color:var(--mut)}
+.switch{width:52px;height:30px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid var(--line);position:relative;cursor:pointer;flex:0 0 52px;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch.on{background:var(--green)}.switch.on::after{transform:translateX(-22px)}
+/* timeline */
+.tl{position:relative;margin-top:8px;padding-inline-start:26px}
+.tl::before{content:"";position:absolute;inset-inline-start:8px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(212,175,55,.15))}
+.stop{position:relative;margin-bottom:16px}
+.stop::before{content:"";position:absolute;inset-inline-start:-24px;top:22px;width:14px;height:14px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 12px rgba(212,175,55,.9)}
+.stop .card{margin-top:0;padding:18px}
+.stop .time{color:var(--gold2);font-weight:800;font-size:14px;direction:ltr;text-align:right}
+.stop h3{font-size:19px;color:#fdf6df}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(212,175,55,.13);color:var(--gold2);border:1px solid rgba(212,175,55,.4)}
+.tag.acc{background:rgba(46,204,143,.13);color:#5ee6b0;border-color:rgba(46,204,143,.45)}
+.tag.hidden{background:rgba(155,89,182,.16);color:#d2a6e8;border-color:rgba(155,89,182,.5)}
+.story{font-size:14.5px;color:#eee4c8}
+.local{margin-top:10px;font-size:13.5px;background:rgba(13,92,77,.35);border:1px solid rgba(46,204,143,.35);border-radius:12px;padding:10px 13px;color:#c9f2df}
+.actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.mini{cursor:pointer;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:8px 15px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--cream)}
+.mini.gold{background:rgba(212,175,55,.16);color:var(--gold2)}
+.travel{text-align:center;color:var(--mut);font-size:13px;margin:2px 0 14px}
+.break{text-align:center;background:rgba(212,175,55,.09);border:1px dashed rgba(232,201,106,.55);border-radius:16px;padding:13px;margin-bottom:16px;font-weight:700;color:#f0e3bb;font-size:14.5px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.summary .stat b{font-size:18px}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(212,175,55,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;color:var(--mut);font-size:11.5px;font-weight:700;background:rgba(6,13,34,.4)}
+.stamp.got{border:2px solid var(--gold);color:#241a02;background:radial-gradient(circle at 35% 30%,#f6e19a,#d4af37 70%);transform:rotate(-6deg);box-shadow:0 8px 22px rgba(212,175,55,.4)}
+.stamp .big{font-size:24px}
+.trip{cursor:pointer}.trip h3{color:#fdf6df;font-size:17px}
+.toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%) translateY(20px);background:#0d2b4a;border:1px solid var(--gold);color:#fdf6df;font-weight:700;font-size:14.5px;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s;z-index:60;box-shadow:0 14px 34px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(6,13,34,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;cursor:pointer;font:inherit;color:var(--mut);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;border-radius:14px}
+nav button .nic{font-size:21px}
+nav button.on{color:var(--gold2);background:rgba(212,175,55,.12)}
+.mapbox{margin-top:14px}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:30px 0 6px}
+@media(max-width:420px){.summary{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<svg class="pattern" aria-hidden="true"><defs><pattern id="geo" width="90" height="90" patternUnits="userSpaceOnUse"><g fill="none" stroke="#d4af37" stroke-width="1"><rect x="25" y="25" width="40" height="40"/><rect x="25" y="25" width="40" height="40" transform="rotate(45 45 45)"/><circle cx="45" cy="45" r="7"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#geo)"/></svg>
+<main class="wrap">
+
+<!-- ======= HOME ======= -->
+<section class="screen on" id="scr-home">
+  <header>
+    <div class="eyebrow">هاكاثون السياحة الذكية والتراث الثقافي 2027</div>
+    <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="rgba(212,175,55,.08)" stroke="rgba(212,175,55,.4)"/><path d="M50 24 L78 72 L22 72 Z" fill="none" stroke="#e8c96a" stroke-width="3" stroke-linejoin="round"/><path d="M50 24 L50 72 L78 72" fill="rgba(212,175,55,.35)"/><circle cx="50" cy="17" r="4" fill="#e8c96a"/></svg>
+    <h1 class="kufi">رحّال</h1>
+    <div class="latin">RAHHAL</div>
+    <div class="slogan">مصر على مقاسك… ومتاحة للجميع</div>
+    <p class="sub">مرشدك السياحي الذكي: جاوب أسئلة سريعة، وهنبني لك برنامج يوم كامل على مقاس اهتماماتك وميزانيتك وقدرتك على الحركة — في أقل من دقيقة.</p>
+    <svg class="pyramids" viewBox="0 0 430 90" aria-hidden="true"><circle cx="340" cy="26" r="17" fill="#e8c96a" opacity=".9"/><path d="M60 88 L150 18 L240 88 Z" fill="#12295c" stroke="#d4af37" stroke-width="1.5"/><path d="M150 18 L240 88 L150 88 Z" fill="rgba(212,175,55,.28)"/><path d="M190 88 L262 34 L334 88 Z" fill="#0d2049" stroke="#d4af37" stroke-width="1.5"/><path d="M262 34 L334 88 L262 88 Z" fill="rgba(212,175,55,.2)"/><path d="M0 88 H430" stroke="#d4af37" stroke-width="1.5"/></svg>
+  </header>
+  <div id="home-cta"></div>
+  <div class="card">
+    <h2 class="kufi">ليه رحّال؟</h2>
+    <div class="row" style="cursor:default"><div class="ic">🧬</div><div class="tx"><b>بصمة رحلة شخصية</b><span>برنامجك بيتغير جذريًا حسب اهتماماتك وميزانيتك ووقتك وقدرتك على الحركة</span></div></div>
+    <div class="row" style="cursor:default"><div class="ic">♿</div><div class="tx"><b>متاح للجميع</b><span>مسارات ميسّرة لكبار السن وذوي الاحتياجات، وشرح صوتي لضعاف البصر، ووضع أطفال</span></div></div>
+    <div class="row" style="cursor:default"><div class="ic">🏺</div><div class="tx"><b>تراث أقل شهرة ودخل لأهل المكان</b><span>جواز رقمي بأختام يشجعك تزور أماكن مهجورة، وترشيحات حرفيين ومطاعم محلية</span></div></div>
+  </div>
+  <footer>Rahhal Team — جامعة بنها · نموذج أولي للعرض</footer>
+</section>
+
+<!-- ======= AUTH ======= -->
+<section class="screen" id="scr-auth">
+  <div class="topbar"><button class="back" onclick="go('home')">→</button><h2 class="kufi" id="auth-title">إنشاء حساب</h2></div>
+  <div class="card">
+    <div class="center"><div class="avatar">🧭</div><p class="mut">حسابك بيتحفظ على جهازك، ورحلاتك وأختامك تفضل معاك</p></div>
+    <div id="auth-name-wrap"><label>الاسم بالكامل</label><input type="text" id="auth-name" placeholder="مثال: محمد فريد" autocomplete="name"></div>
+    <label>الإيميل</label><input type="email" id="auth-email" placeholder="example@mail.com" autocomplete="email" dir="ltr" style="text-align:right">
+    <label>كلمة المرور</label><input type="password" id="auth-pass" placeholder="6 أحرف على الأقل" autocomplete="current-password">
+    <div class="err" id="auth-err"></div>
+    <button class="btn btn-gold" id="auth-submit" onclick="submitAuth()">إنشاء الحساب 🚀</button>
+    <button class="btn btn-ghost" id="auth-toggle" onclick="toggleAuth()">عندي حساب بالفعل — تسجيل دخول</button>
+  </div>
+</section>
+
+<!-- ======= FINGERPRINT ======= -->
+<section class="screen" id="scr-print">
+  <div class="topbar"><button class="back" onclick="go('home')">→</button><h2 class="kufi">بصمة رحلتك 🧬</h2></div>
+  <p class="mut">جاوب بسرعة، وسيب الباقي على رحّال. <span id="print-saved" style="color:#5ee6b0;font-weight:700"></span></p>
+  <div class="card" id="print-card"></div>
+  <button class="btn btn-gold" onclick="generate()">ابني رحلتي ✨</button>
+  <button class="btn btn-ghost" onclick="saveFingerprint(true)">حفظ البصمة في ملفي 💾</button>
+</section>
+
+<!-- ======= PLAN ======= -->
+<section class="screen" id="scr-plan">
+  <div class="topbar"><button class="back" onclick="go('print')">→</button><h2 class="kufi" id="plan-title">برنامج يومك</h2></div>
+  <div id="plan-body"></div>
+</section>
+
+<!-- ======= TRIPS ======= -->
+<section class="screen" id="scr-trips">
+  <div class="topbar"><h2 class="kufi">رحلاتي 🗺️</h2></div>
+  <div id="trips-body"></div>
+</section>
+
+<!-- ======= PASSPORT ======= -->
+<section class="screen" id="scr-passport">
+  <div class="topbar"><h2 class="kufi">جوازي الرقمي 🏺</h2></div>
+  <div id="passport-body"></div>
+</section>
+
+<!-- ======= PROFILE ======= -->
+<section class="screen" id="scr-profile">
+  <div class="topbar"><h2 class="kufi">ملفي الشخصي 👤</h2></div>
+  <div id="profile-body"></div>
+</section>
+
+</main>
+<div class="toast" id="toast"></div>
+<nav id="bottomnav"></nav>
+<script>
+"use strict";
+/* ============ DATA: 5 cities x 10 places ============
+   [name, en, tags, priceEGP, openH, closeH, durMin, walkKm, access(0-2), kids, hidden, crowd(1-3), x, y, storyAr, storyEn, localTip] */
+const CITIES = {
+"القاهرة":[
+["المتحف المصري بالتحرير","Egyptian Museum",["تاريخ","آثار","فن"],200,9,17,120,0.8,2,1,3,50,42,"بيت كنوز الفراعنة من أكتر من قرن: قناع توت عنخ آمون الذهبي وآلاف القطع اللي بتحكي 5 آلاف سنة في جولة واحدة.","Home of pharaonic treasures for over a century, including Tutankhamun's golden mask.", "كافيهات وسط البلد التاريخية على بعد خطوات — جرّب قهوة على الطريقة القديمة."],
+["قلعة صلاح الدين","Saladin Citadel",["تاريخ","آثار","تصوير"],180,9,17,105,1.2,1,1,2,72,58,"حصن صلاح الدين الأيوبي من القرن الـ12، وجامع محمد علي بقبابه ومآذنه بيطل على القاهرة كلها من فوق.","Saladin's 12th-century fortress crowned by Muhammad Ali's mosque overlooking all of Cairo.","ورش النحاس والخيامية في الدرب الأحمر تحت القلعة."],
+["خان الخليلي","Khan el-Khalili",["تسوق","أكل","تصوير"],0,9,23,75,0.6,1,1,3,66,38,"سوق عمره أكتر من 600 سنة: فضة ونحاس وعطور وقهوة الفيشاوي اللي قعد عليها نجيب محفوظ.","A 600-year-old bazaar of silver, copper and spices, home to the famous El Fishawy cafe.","اشتري من الحرفيين نفسهم في الحارات الجانبية، السعر أحلى والحكاية أجمل."],
+["شارع المعز لدين الله","Al-Muizz Street",["تاريخ","تصوير","فن"],60,9,17,90,1.0,1,0,2,63,30,"أكبر متحف مفتوح للعمارة الإسلامية في العالم: مآذن وقباب وبيوت أثرية على طول شارع واحد.","The world's largest open-air museum of Islamic architecture, street after street of minarets and domes.","عصير قصب وكنافة من محلات الحسين القديمة."],
+["مسجد ابن طولون","Ibn Tulun Mosque",["تاريخ","هدوء","تصوير"],40,8,17,60,0.5,1,0,1,58,66,"أقدم مسجد باقي في مصر على حاله من القرن التاسع، بمئذنته الحلزونية الشهيرة وساحته الهادية الواسعة.","Egypt's oldest surviving mosque in original form, famed for its spiral minaret.","حي السيدة زينب القريب مليان مطاعم شعبية أصيلة."],
+["قصر عابدين","Abdeen Palace",["تاريخ","فن"],100,9,15,75,0.4,2,1,1,54,50,"قصر الحكم الملكي: قاعات مذهبة ومتاحف أسلحة وهدايا ملوك العالم، وحديقة هادية في قلب المدينة.","The royal palace of government with gilded halls and museums of royal gifts.","مطاعم وسط البلد الكلاسيكية حوالين القصر."],
+["برج القاهرة","Cairo Tower",["تصوير","أطفال"],150,8,24,60,0.2,2,1,2,38,52,"من ارتفاع 187 متر هتشوف القاهرة والنيل والأهرامات في يوم صافي من نقطة واحدة.","From 187 meters you can see Cairo, the Nile and even the pyramids on a clear day.","تمشية على كورنيش الجزيرة وكوبري قصر النيل بأسوده الشهيرة."],
+["حديقة الأزهر","Al-Azhar Park",["طبيعة","هدوء","أطفال","تصوير"],50,9,22,90,0.9,2,1,1,76,44,"رئة خضراء فوق القاهرة التاريخية، ومنها أجمل غروب على المآذن والقلعة.","A green lung above historic Cairo with the finest sunset over minarets and the Citadel.","مطعم الحديقة بيقدم أكل مصري بإطلالة ما تتنسيش."],
+["المتحف القبطي","Coptic Museum",["تاريخ","فن","هدوء"],120,9,17,75,0.5,2,0,1,70,78,"كنوز الفن القبطي في مصر القديمة بجوار الكنيسة المعلقة وحصن بابليون الروماني.","Treasures of Coptic art beside the Hanging Church and Roman Babylon Fortress.","حي مصر القديمة ومطاعمه الشعبية على الكورنيش."],
+["كورنيش النيل والزمالك","Nile Corniche & Zamalek",["طبيعة","هدوء","أكل","تصوير"],0,0,24,60,0.7,2,1,1,34,40,"تمشية على النيل بين كباري القاهرة التاريخية وحي الزمالك الراقي بمعارضه وكافيهاته.","A Nile-side stroll between historic bridges and elegant Zamalek galleries and cafes.","فلوكة وقت الغروب من مرسى الزمالك بسعر بسيط."]],
+"الجيزة":[
+["أهرامات الجيزة","Giza Pyramids",["آثار","تاريخ","تصوير","مغامرة"],240,8,17,150,1.8,1,1,3,30,40,"آخر عجائب الدنيا السبع الباقية: خوفو وخفرع ومنقرع واقفين من 4500 سنة بيتحدوا الزمن.","The last surviving wonder of the ancient world, standing for 4,500 years.","بيوت الضيافة والمطاعم المحلية في نزلة السمان بإطلالة مباشرة على الهرم."],
+["أبو الهول","Great Sphinx",["آثار","تصوير","تاريخ"],0,8,17,45,0.6,1,1,3,38,48,"جسم أسد ووش إنسان، حارس الهضبة الصامت من آلاف السنين ولسه لغز أنفه محيّر العلماء.","Lion body, human face: the plateau's silent guardian for millennia.","عروض الصوت والضوء بالليل من منطقة البانوراما."],
+["المتحف المصري الكبير","Grand Egyptian Museum",["آثار","فن","أطفال"],350,9,18,150,0.7,2,1,2,24,32,"أكبر متحف أثري في العالم على أعتاب الأهرامات، وبيت مجموعة توت عنخ آمون الكاملة لأول مرة.","The world's largest archaeological museum, home to Tutankhamun's complete collection.","كافيهات طريق الفيوم القريبة بأكل ريفي بسيط."],
+["سقارة وهرم زوسر","Saqqara & Step Pyramid",["آثار","تاريخ","هدوء"],180,8,17,120,1.4,1,0,1,44,82,"أقدم هرم حجري في التاريخ، صممه إمحوتب العبقري قبل أهرامات الجيزة بقرون.","History's oldest stone pyramid, designed by the genius Imhotep centuries before Giza.","قرية سقارة ومطاعمها الريفية وسط النخيل."],
+["ممفيس وتمثال رمسيس","Memphis & Ramesses II",["آثار","تاريخ"],100,8,17,60,0.4,1,0,1,52,88,"عاصمة مصر الأولى، وفيها تمثال رمسيس الثاني العملاق نايم في مكانه من آلاف السنين.","Egypt's first capital, with the colossal statue of Ramesses II.","سوق ميت رهينة المحلي للمنتجات الريفية."],
+["قرية الحرانية","Harrania Village",["فن","تسوق","أطفال"],50,9,17,75,0.5,2,1,1,36,70,"قرية الفنانين: نسيج يدوي وسجاد وفخار بيتصنع قدام عينك على إيد أهل القرية.","The artists' village: hand-woven carpets and pottery made before your eyes.","اشتري سجادة صغيرة من صانعها مباشرة وادعم أسرته."],
+["حديقة الحيوان بالجيزة","Giza Zoo",["أطفال","طبيعة"],30,9,16,90,1.1,2,1,2,58,34,"من أقدم حدائق الحيوان في أفريقيا، بكوبري إيفل المعلق وبيت الزواحف التاريخي.","One of Africa's oldest zoos, with Eiffel's suspension bridge.","عصير وذرة مشوية من باعة الحديقة التقليديين."],
+["فلوكة النيل بالمنيل","Manial Felucca Ride",["طبيعة","هدوء","تصوير"],100,9,20,60,0.2,1,1,1,66,42,"ساعة إبحار هادية بشراع أبيض على النيل بعيد عن دوشة المدينة.","A peaceful hour sailing the Nile under a white sail.","كورنيش المنيل وكافيهاته الشعبية."],
+["متحف مراكب الشمس","Solar Boat Museum",["آثار","تاريخ"],120,8,17,60,0.4,2,0,1,33,36,"مركب خوفو الجنائزية الخشبية كاملة بعد ما اتفككت 4500 سنة واتجمعت قطعة قطعة.","Khufu's wooden funerary boat, reassembled piece by piece after 4,500 years.","استراحة شاي في نزلة السمان بعد الجولة."],
+["بانوراما الأهرامات","Pyramids Panorama",["تصوير","مغامرة"],0,8,17,40,0.3,1,1,2,20,52,"النقطة اللي بتجمع الأهرامات التلاتة في كادر واحد، أحلى صورة في مصر كلها.","The spot framing all three pyramids in one shot — Egypt's best photo.","ركوب جمل أو حصان من الأهالي بأسعار متفاوض عليها."]],
+"الأقصر":[
+["معبد الكرنك","Karnak Temple",["آثار","تاريخ","تصوير"],300,6,17,150,1.5,1,1,3,58,26,"أكبر مجمع ديني في العالم القديم: قاعة أعمدة عملاقة بناها ملوك مصر على مدى ألف سنة.","The largest religious complex of the ancient world, built over a thousand years.","سوق الأقصر السياحي وحرف الألباستر اليدوية."],
+["معبد الأقصر","Luxor Temple",["آثار","تصوير","تاريخ"],200,6,20,90,0.8,2,1,2,54,52,"معبد بيضوي بالليل على الكورنيش، ومسلته التوأم واقفة في باريس لحد النهاردة.","A floodlit temple on the Corniche; its twin obelisk stands in Paris today.","كافيهات الكورنيش وإطلالة النيل وقت الغروب."],
+["وادي الملوك","Valley of the Kings",["آثار","مغامرة","تاريخ"],400,6,17,150,1.6,0,0,3,30,44,"مقابر الفراعنة المنحوتة في الجبل، ومنها مقبرة توت عنخ آمون اللي اكتشفها هوارد كارتر 1922.","Pharaohs' tombs carved in the mountain, including Tutankhamun's.","ورش الألباستر في القرنة على إيد حرفيين محليين."],
+["معبد حتشبسوت","Hatshepsut Temple",["آثار","تصوير","تاريخ"],240,6,17,90,1.0,1,0,2,26,58,"معبد الملكة اللي حكمت مصر، مدرجاته منحوتة في حضن الجبل بشكل يخطف العقل.","The temple of the queen who ruled Egypt, terraced into the cliff face.","بيوت القرنة النوبية الملونة ومطاعمها البيتية."],
+["مدينة هابو","Medinet Habu",["آثار","هدوء","تاريخ"],160,6,17,90,0.9,1,0,1,22,72,"معبد رمسيس الثالث بنقوشه الملونة الأصلية، أهدى بكتير من الزحمة ولسه ألوانه عايشة.","Ramesses III's temple with original colors, far from the crowds.","مزارع البر الغربي وتمشية بين النخيل."],
+["متحف الأقصر","Luxor Museum",["فن","آثار","هدوء"],180,9,21,75,0.4,2,1,1,56,44,"متحف أنيق على الكورنيش فيه مومياوات ملكية وقطع مختارة بعناية، تجربة هادية ومكيفة.","An elegant Corniche museum with royal mummies and hand-picked masterpieces.","مكتبة وكافيه على الكورنيش بعد الجولة."],
+["طريق الكباش","Avenue of Sphinxes",["تصوير","تاريخ"],0,0,24,45,0.8,2,1,2,55,40,"طريق عمره 3400 سنة بيربط الكرنك بمعبد الأقصر، صفين كباش بيحرسوا مواكب الفراعنة.","A 3,400-year-old avenue of sphinxes linking Karnak and Luxor temples.","عربية حنطور على الكورنيش وقت العصر."],
+["جزيرة الموز","Banana Island",["طبيعة","أطفال","أكل"],120,8,18,90,0.6,1,1,1,44,74,"جزيرة خضراء وسط النيل، موز وجوافة وشاي صعيدي وحيوانات صغيرة للأطفال.","A green Nile island of bananas, guava and Upper Egyptian tea.","أكل بيتي صعيدي من أهل الجزيرة."],
+["مقابر النبلاء","Tombs of the Nobles",["آثار","فن","هدوء"],140,6,17,90,1.2,0,0,1,28,64,"مقابر ملونة بتحكي حياة المصريين اليومية: زراعة وموسيقى وولائم، مش بس ملوك وآلهة.","Colorful tombs of daily Egyptian life: farming, music and feasts.","ورش الحرفيين في القرنة القديمة."],
+["كورنيش الأقصر والفلوكة","Luxor Corniche Felucca",["طبيعة","هدوء","تصوير"],100,7,20,60,0.3,1,1,1,50,60,"غروب النيل في الأقصر من فلوكة شراعية، والبر الغربي بيتلون دهبي قدامك.","Luxor's Nile sunset from a felucca, the west bank turning gold.","عشاء سمك نيلي في مطاعم الكورنيش المحلية."]],
+"أسوان":[
+["معبد فيلة","Philae Temple",["آثار","تصوير","تاريخ"],300,7,17,120,0.9,1,1,2,40,66,"معبد إيزيس على جزيرة وسط النيل، اتنقل حجر حجر لإنقاذه من الغرق بعد السد العالي.","Isis temple on a Nile island, moved stone by stone to save it from flooding.","مراكبية النوبة المحليين للوصول للجزيرة."],
+["القرية النوبية","Nubian Village",["فن","تسوق","أكل","تصوير"],80,8,20,105,0.7,1,1,2,34,52,"بيوت ملونة على النيل، شاي نوبي وحنة وتماسيح صغيرة، وكرم ضيافة ما يتنسيش.","Colorful riverside houses, Nubian tea, henna and unforgettable hospitality.","منتجات يدوية نوبية من بيوت الأهالي مباشرة."],
+["جزيرة النباتات","Botanical Island",["طبيعة","هدوء","أطفال"],60,8,17,90,1.0,1,1,1,46,44,"حديقة استوائية على جزيرة: أشجار نادرة من كل العالم وممرات ظل على النيل.","A tropical island garden of rare trees and shaded Nile paths.","فلوكة رايح جاي مع مراكبي محلي."],
+["متحف النوبة","Nubia Museum",["تاريخ","فن","هدوء"],150,9,17,90,0.5,2,1,1,52,58,"حكاية النوبة من عصور ما قبل التاريخ لحد النهاردة، بتصميم معماري حائز على جوائز.","The story of Nubia from prehistory to today in an award-winning building.","سوق أسوان السياحي للتوابل والعطور."],
+["السد العالي","Aswan High Dam",["تاريخ","تصوير"],100,8,16,60,0.4,2,1,1,56,84,"أعظم مشروع هندسي مصري حديث، وبحيرة ناصر وراه بحجم بحر صغير.","Egypt's greatest modern engineering feat, with Lake Nasser behind it.","رمز الصداقة المصرية السوفيتية القريب."],
+["جزيرة إلفنتين","Elephantine Island",["تاريخ","هدوء","طبيعة"],100,8,17,90,1.1,1,0,1,44,50,"أقدم مستوطنة في أسوان: معابد ومقياس نيل وقرى نوبية هادية من غير عربيات.","Aswan's oldest settlement: temples, a Nilometer and car-free Nubian villages.","أكل نوبي بيتي في بيوت ضيافة الجزيرة."],
+["مقابر النبلاء بأسوان","Tombs of the Nobles Aswan",["آثار","تصوير","مغامرة"],120,7,17,90,1.3,0,0,1,38,42,"مقابر منحوتة في جبل البر الغربي بإطلالة خرافية على النيل والجزر.","Rock tombs on the west bank with a stunning Nile panorama.","شاي على الرمال عند أهل المنطقة."],
+["معبد كلابشة","Kalabsha Temple",["آثار","هدوء","تاريخ"],180,7,16,90,0.8,1,0,1,62,78,"أكبر معبد نوبي اتنقل بعد السد، نقوشه محفوظة بشكل مدهش وزيارته هادية جدًا.","The largest relocated Nubian temple, remarkably preserved and peaceful.","جولة مركب في بحيرة ناصر حوالين المعبد."],
+["السوق السياحي بأسوان","Aswan Souk",["تسوق","أكل"],0,9,23,60,0.6,2,1,2,54,52,"توابل ملونة وكركديه وفول سوداني وعطور، أجمل سوق شعبي في صعيد مصر.","Colorful spices, hibiscus and perfumes — Upper Egypt's finest souk.","اشتري كركديه وتوابل من تجار السوق الأصليين."],
+["فلوكة غروب أسوان","Aswan Sunset Felucca",["طبيعة","هدوء","تصوير"],120,15,19,75,0.2,1,1,1,47,47,"إبحار بين جزر الجرانيت وقت الغروب، أسوان من المية حكاية تانية خالص.","Sailing between granite islands at sunset — Aswan from the water.","شاي نوبي على المركب من المراكبي."]],
+"الإسكندرية":[
+["مكتبة الإسكندرية","Bibliotheca Alexandrina",["تاريخ","فن","هدوء","أطفال"],70,10,19,120,0.6,2,1,2,58,34,"مكتبة عصرية على موقع مكتبة الإسكندرية القديمة، قاعة قراءة عملاقة ومتاحف وقبة سماوية.","A modern library on the ancient site, with a vast reading hall and planetarium.","كافيهات الشاطبي على البحر قدام المكتبة."],
+["قلعة قايتباي","Qaitbay Citadel",["تاريخ","تصوير","آثار"],100,9,17,90,0.7,1,1,3,30,30,"حصن مملوكي على أنقاض فنار الإسكندرية، أحد عجائب الدنيا السبع، وإطلالة بحر مفتوحة.","A Mamluk fortress on the ruins of the ancient Lighthouse wonder.","سمك طازج في مطاعم بحري الشعبية."],
+["عمود السواري","Pompey's Pillar",["آثار","تاريخ"],80,9,17,60,0.6,1,0,1,42,62,"عمود جرانيت عملاق من العصر الروماني واقف في قلب الإسكندرية من 1700 سنة.","A giant Roman granite column standing for 1,700 years.","حي كرموز ومطاعمه الشعبية القديمة."],
+["المسرح الروماني","Roman Amphitheatre",["آثار","فن","تاريخ"],100,9,17,60,0.5,1,1,1,50,46,"مسرح روماني بمدرجات رخامية في كوم الدكة، وفسيفساء وبيوت رومانية حواليه.","A Roman theatre with marble tiers and mosaic villas around it.","قهاوي محطة الرمل التاريخية."],
+["مقابر كوم الشقافة","Catacombs of Kom el Shoqafa",["آثار","مغامرة","تاريخ"],120,9,17,75,0.8,0,0,1,40,68,"مقابر تحت الأرض بتمزج الفن المصري واليوناني والروماني، نزولها مغامرة حقيقية.","Underground tombs blending Egyptian, Greek and Roman art.","سوق كرموز الشعبي القريب."],
+["قصر وحدائق المنتزه","Montaza Palace Gardens",["طبيعة","تصوير","أطفال","هدوء"],50,8,23,105,1.2,2,1,2,82,22,"قصر الملك فاروق وحدائق ملكية على البحر، أجمل مكان لتمشية العصر في إسكندرية.","King Farouk's palace and royal seaside gardens.","كوبري ستانلي للصور وقت الغروب."],
+["متحف المجوهرات الملكية","Royal Jewelry Museum",["فن","تاريخ"],100,9,17,75,0.4,2,0,1,68,30,"مجوهرات أسرة محمد علي في قصر زينب فهمي بزيزينيا، قطع تخطف العقل.","Royal jewelry of Muhammad Ali's dynasty in a Zizinia palace.","كافيهات جليم وستانلي على الكورنيش."],
+["كورنيش الإسكندرية","Alexandria Corniche",["طبيعة","تصوير","أكل"],0,0,24,60,0.9,2,1,2,52,28,"تمشية البحر من المنتزه لبحري، هوا يرد الروح وذرة مشوية وترمس على الكورنيش.","The seafront promenade from Montaza to Bahary, sea breeze all the way.","آيس كريم وكبدة إسكندراني من المحلات الشهيرة."],
+["حدائق الشلالات","Shallalat Gardens",["طبيعة","هدوء","أطفال"],20,8,20,60,0.8,2,1,1,46,52,"حدائق تاريخية فيها بقايا أسوار الإسكندرية القديمة وأبراجها وسط الخضرة.","Historic gardens holding remains of Alexandria's ancient walls.","حي باب شرقي ومخابزه القديمة."],
+["سوق العطارين وزنقة الستات","Attarine Souk",["تسوق","أكل","تصوير"],0,9,22,60,0.6,1,1,2,48,42,"أسواق إسكندرية الشعبية الأصيلة: عطارة وأقمشة وأكلات بحرية في قلب المدينة القديمة.","Alexandria's authentic popular markets in the old city heart.","فول وفلافل إسكندراني من محلات عمرها عقود."]]
+};
+const INTERESTS=["تاريخ","آثار","تصوير","طبيعة","تسوق","أكل","فن","هدوء","مغامرة","أطفال"];
+const CITIES_LIST=Object.keys(CITIES);
+
+/* ============ STATE & STORAGE ============ */
+const LS={get(k,d){try{const v=localStorage.getItem("rahhal_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("rahhal_"+k,JSON.stringify(v))}catch(e){}}};
+let user=LS.get("user",null);              // {name,email,pass}
+let settings=LS.get("settings",{lang:"ar",access:false,notify:true});
+let fingerprint=LS.get("fingerprint",null);
+let trips=LS.get("trips",[]);              // saved plans
+let stamps=LS.get("stamps",[]);            // place names stamped
+let authMode="signup";
+let plan=null;                             // current generated plan
+let draft={city:"القاهرة",interests:["تاريخ","تصوير"],budget:600,hours:8,mobility:"normal",kids:false,lang:settings.lang||"ar"};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function fmtTime(min){let h=Math.floor(min/60)%24,m=min%60;const ap=h<12?"صباحًا":"مساءً";let h12=h%12;if(h12===0)h12=12;return h12+":"+(m<10?"0":"")+m+" "+ap}
+function fmtTimeEn(min){let h=Math.floor(min/60)%24,m=min%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m}
+
+/* ============ NAVIGATION ============ */
+const NAV=[["home","🏠","الرئيسية"],["print","🧬","بصمتي"],["trips","🗺️","رحلاتي"],["passport","🏺","جوازي"],["profile","👤","حسابي"]];
+let cur="home";
+function go(scr){
+  if((scr==="trips"||scr==="passport"||scr==="profile")&&!user){authMode="signup";renderAuth();scr="auth";toast("سجّل حسابك الأول عشان رحلاتك وأختامك تتحفظ 👤")}
+  cur=scr;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+  $("scr-"+scr).classList.add("on");
+  if(scr==="home")renderHome();
+  if(scr==="print")renderPrint();
+  if(scr==="trips")renderTrips();
+  if(scr==="passport")renderPassport();
+  if(scr==="profile")renderProfile();
+  renderNav();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderNav(){
+  $("bottomnav").innerHTML=NAV.map(n=>'<button class="'+(cur===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')"><span class="nic">'+n[1]+'</span>'+n[2]+"</button>").join("");
+}
+function renderHome(){
+  $("home-cta").innerHTML = user
+    ? '<button class="btn btn-gold" onclick="go(\'print\')">ابني رحلتي دلوقتي ✨</button><p class="center mut" style="margin-top:10px">أهلًا بيك يا '+esc(user.name.split(" ")[0])+' 👋 رحلاتك المحفوظة: '+trips.length+' · أختامك: '+stamps.length+'</p>'
+    : '<button class="btn btn-gold" onclick="go(\'print\')">جرّب من غير حساب ✨</button><button class="btn btn-ghost" onclick="authMode=\'signup\';renderAuth();go(\'auth\')">إنشاء حساب مجاني 👤</button>';
+}
+
+/* ============ AUTH ============ */
+function renderAuth(){
+  const su=authMode==="signup";
+  $("auth-title").textContent=su?"إنشاء حساب":"تسجيل دخول";
+  $("auth-name-wrap").style.display=su?"block":"none";
+  $("auth-submit").textContent=su?"إنشاء الحساب 🚀":"دخول 👋";
+  $("auth-toggle").textContent=su?"عندي حساب بالفعل — تسجيل دخول":"لسه معنديش حساب — إنشاء حساب";
+  $("auth-err").style.display="none";
+}
+function toggleAuth(){authMode=authMode==="signup"?"login":"signup";renderAuth()}
+function submitAuth(){
+  const name=$("auth-name").value.trim(),email=$("auth-email").value.trim().toLowerCase(),pass=$("auth-pass").value;
+  const err=m=>{const e=$("auth-err");e.textContent=m;e.style.display="block"};
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err("اكتب إيميل صحيح");
+  if(pass.length<6)return err("كلمة المرور 6 أحرف على الأقل");
+  const accounts=LS.get("accounts",{});
+  if(authMode==="signup"){
+    if(name.length<3)return err("اكتب اسمك بالكامل");
+    if(accounts[email])return err("الإيميل ده مسجل قبل كده — سجّل دخول");
+    accounts[email]={name,email,pass};LS.set("accounts",accounts);
+    user={name,email};LS.set("user",user);
+    toast("أهلًا بيك في رحّال يا "+name.split(" ")[0]+" 🎉");
+  }else{
+    const a=accounts[email];
+    if(!a)return err("مفيش حساب بالإيميل ده — أنشئ حساب جديد");
+    if(a.pass!==pass)return err("كلمة المرور غلط، حاول تاني");
+    user={name:a.name,email};LS.set("user",user);
+    toast("نوّرت يا "+a.name.split(" ")[0]+" 👋");
+  }
+  go("home");
+}
+function logout(){user=null;LS.set("user",null);toast("تم تسجيل الخروج، نشوفك قريب 👋");go("home")}
+
+/* ============ FINGERPRINT ============ */
+function chipGroup(id,options,selected,multi){
+  return '<div class="chips" id="'+id+'">'+options.map(o=>{
+    const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;
+    const sel=multi?selected.includes(v):selected===v;
+    return '<button type="button" class="chip'+(sel?" sel":"")+'" data-v="'+esc(v)+'" onclick="pick(\''+id+'\',this,'+(multi?"true":"false")+')">'+esc(l)+"</button>";
+  }).join("")+"</div>";
+}
+function pick(id,el,multi){
+  const v=el.dataset.v;
+  if(multi){el.classList.toggle("sel")}
+  else{el.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.remove("sel"));el.classList.add("sel")}
+  readDraft();
+}
+function picked(id,multi){
+  const els=[...document.querySelectorAll("#"+id+" .chip.sel")].map(c=>c.dataset.v);
+  return multi?els:(els[0]||null);
+}
+function renderPrint(){
+  if(fingerprint)draft=Object.assign({},draft,fingerprint);
+  $("print-saved").textContent=fingerprint?"(بصمتك المحفوظة محمّلة ✓)":"";
+  $("print-card").innerHTML=
+    '<div class="q" style="margin-top:0"><h3>📍 هتزور مدينة إيه؟</h3>'+chipGroup("q-city",CITIES_LIST,draft.city,false)+"</div>"+
+    '<div class="q"><h3>❤️ اهتماماتك <span class="hint">(اختار اللي يعجبك)</span></h3>'+chipGroup("q-int",INTERESTS,draft.interests,true)+"</div>"+
+    '<div class="q"><h3>💰 ميزانيتك لليوم</h3>'+chipGroup("q-budget",[["300","اقتصادية · 300 ج"],["600","متوسطة · 600 ج"],["1200","مريحة · 1200 ج"],["3000","فاخرة · 3000 ج"]],String(draft.budget),false)+"</div>"+
+    '<div class="q"><h3>⏰ وقتك المتاح</h3>'+chipGroup("q-hours",[["4","4 ساعات"],["6","6 ساعات"],["8","يوم كامل · 8 ساعات"],["10","10 ساعات"]],String(draft.hours),false)+"</div>"+
+    '<div class="q"><h3>🚶 قدرة الحركة</h3>'+chipGroup("q-mob",[["normal","حركة طبيعية"],["easy","مشي قليل وراحات أكتر"],["access","مسار ميسّر ♿"]],draft.mobility,false)+"</div>"+
+    '<div class="q"><h3>👨‍👩‍👧 معاك أطفال؟</h3>'+chipGroup("q-kids",[["no","لأ"],["yes","أيوه، معايا أطفال"]],draft.kids?"yes":"no",false)+"</div>"+
+    '<div class="q"><h3>🌐 لغة الشرح</h3>'+chipGroup("q-lang",[["ar","العربية"],["en","English"]],draft.lang,false)+"</div>";
+}
+function readDraft(){
+  draft.city=picked("q-city")||draft.city;
+  draft.interests=picked("q-int",true);
+  draft.budget=parseInt(picked("q-budget")||draft.budget);
+  draft.hours=parseInt(picked("q-hours")||draft.hours);
+  draft.mobility=picked("q-mob")||draft.mobility;
+  draft.kids=picked("q-kids")==="yes";
+  draft.lang=picked("q-lang")||"ar";
+}
+function saveFingerprint(notify){
+  readDraft();fingerprint=Object.assign({},draft);LS.set("fingerprint",fingerprint);
+  if(notify)toast(user?"اتحفظت بصمتك في ملفك 💾":"اتحفظت بصمتك على الجهاز 💾");
+}
+
+/* ============ SCHEDULER ============ */
+function scorePlace(p,d){
+  let s=0;
+  p[2].forEach(t=>{if(d.interests.includes(t))s+=22});
+  if(d.kids&&p[9])s+=18; if(d.kids&&!p[9])s-=6;
+  if(d.mobility==="access"){s+=p[8]*26; if(p[8]===0)s-=70; s-=p[7]*14}
+  else if(d.mobility==="easy"){s+=p[8]*10; s-=p[7]*8}
+  if(p[10]===1)s+=9;                       // hidden gem bonus: spread tourism
+  s-=p[10]*3;                          // crowding penalty
+  const budgetShare=p[3]/Math.max(d.budget,1);
+  if(budgetShare>0.45)s-=30; else if(budgetShare>0.3)s-=12;
+  return s;
+}
+function travelMin(a,b,d){
+  const dist=Math.hypot(a[11]-b[11],a[12]-b[12]);       // map units ~ km-ish
+  let t=Math.round(6+dist*0.45);
+  if(d.mobility!=="normal")t=Math.round(t*1.35);
+  return Math.max(10,Math.min(t,42));
+}
+function buildPlan(d,exclude){
+  exclude=exclude||[];
+  const pool=CITIES[d.city].filter(p=>!exclude.includes(p[0]))
+    .map(p=>({p,score:scorePlace(p,d)})).sort((a,b)=>b.score-a.score);
+  const start=9*60, end=start+d.hours*60;
+  const rest=d.mobility==="normal"?10:(d.mobility==="easy"?20:30);
+  let stops=[],t=start,cost=0,last=null,lunchDone=false;
+  for(const {p} of pool){
+    if(stops.length>=(d.mobility==="access"?4:6))break;
+    let travel=last?travelMin(last,p,d):15;
+    let arrive=t+travel;
+    if(arrive<p[4]*60)arrive=p[4]*60;                    // wait for opening
+    let dur=p[6]; if(d.kids)dur=Math.round(dur*0.85);
+    let leave=arrive+dur;
+    if(leave>p[5]*60)continue;                           // would close
+    if(leave>end)continue;                               // exceeds day
+    if(cost+p[3]>d.budget&&stops.length>=2)continue;     // budget guard
+    if(!lunchDone&&arrive>=12.5*60&&arrive<14*60&&stops.length>=1){   // lunch break before this stop
+      stops.push({break:true,from:t,to:t+45});t+=45;lunchDone=true;
+      travel=last?travelMin(last,p,d):15;arrive=t+travel;
+      if(arrive<p[4]*60)arrive=p[4]*60;leave=arrive+dur;
+      if(leave>p[5]*60||leave>end){stops.pop();t-=45;lunchDone=false;continue}
+    }
+    stops.push({p,arrive,leave,travel});
+    cost+=p[3];t=leave+rest;last=p;
+  }
+  if(!lunchDone&&stops.filter(s=>!s.break).length>=3){
+    const mid=Math.floor(stops.length/2);
+    stops.splice(mid,0,{break:true,from:stops[mid-1].leave,to:stops[mid-1].leave+45});
+  }
+  const real=stops.filter(s=>!s.break);
+  return {city:d.city,fp:Object.assign({},d),stops,cost,
+    walk:Math.round(real.reduce((a,s)=>a+s.p[7],0)*10)/10,
+    hidden:real.filter(s=>s.p[10]===1).length,
+    accessible:real.filter(s=>s.p[8]===2).length,
+    createdAt:Date.now()};
+}
+function alternativeFor(stopIdx){
+  const used=plan.stops.filter(s=>!s.break).map(s=>s.p[0]);
+  const cur=plan.stops[stopIdx].p;
+  const cands=CITIES[plan.city].filter(p=>!used.includes(p[0]))
+    .sort((a,b)=>scorePlace(b,plan.fp)-scorePlace(a,plan.fp));
+  if(!cands.length){toast("مفيش بدائل تانية في المدينة دي دلوقتي");return}
+  const alt=cands[0];
+  const dur=plan.fp.kids?Math.round(alt[6]*0.85):alt[6];
+  plan.stops[stopIdx]={p:alt,arrive:plan.stops[stopIdx].arrive,leave:plan.stops[stopIdx].arrive+dur,travel:plan.stops[stopIdx].travel};
+  plan.cost=plan.stops.filter(s=>!s.break).reduce((a,s)=>a+s.p[3],0);
+  plan.hidden=plan.stops.filter(s=>!s.break&&s.p[10]===1).length;
+  renderPlan();toast("بدّلنا «"+cur[0]+"» بـ«"+alt[0]+"» 🔄");
+}
+function speak(text,lang){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=lang==="en"?"en-US":"ar-EG";u.rate=0.95;
+    speechSynthesis.speak(u);
+  }catch(e){toast("الشرح الصوتي مش متاح على الجهاز ده")}
+}
+function generate(){
+  readDraft();saveFingerprint(false);
+  plan=buildPlan(draft);
+  if(!plan.stops.some(s=>!s.break)){toast("مفيش أماكن مناسبة للاختيارات دي، جرّب تزود الوقت أو الميزانية");return}
+  renderPlan();go("plan");
+}
+function saveTrip(){
+  if(!user){authMode="signup";renderAuth();go("auth");toast("اعمل حساب عشان رحلتك تتحفظ 👤");return}
+  trips.unshift(JSON.parse(JSON.stringify(plan)));LS.set("trips",trips);
+  toast("اتحفظت رحلتك في «رحلاتي» 🗺️");
+}
+function stampPlace(name){
+  if(stamps.includes(name)){toast("الختم ده معاك بالفعل 🏺");return}
+  stamps.push(name);LS.set("stamps",stamps);
+  toast("ختم جديد في جوازك: "+name+" 🏺");renderPlan();
+}
+
+/* ============ RENDER PLAN ============ */
+function mapSVG(stops){
+  const real=stops.filter(s=>!s.break);
+  const pts=real.map(s=>s.p[11]+","+s.p[12]).join(" ");
+  let circles=real.map((s,i)=>'<circle cx="'+s.p[11]+'" cy="'+s.p[12]+'" r="4.2" fill="#d4af37" stroke="#060d22" stroke-width="1.4"/><text x="'+s.p[11]+'" y="'+(s.p[12]+1.6)+'" text-anchor="middle" font-size="5.2" font-weight="bold" fill="#241a02">'+(i+1)+"</text>").join("");
+  return '<svg viewBox="0 0 100 100" style="width:100%;border-radius:16px;background:linear-gradient(160deg,rgba(13,92,77,.35),rgba(6,13,34,.65));border:1px solid var(--line)">'+
+    '<path d="M0 78 C 30 62, 55 84, 100 60" fill="none" stroke="rgba(94,230,176,.35)" stroke-width="5" stroke-linecap="round"/>'+
+    '<polyline points="'+pts+'" fill="none" stroke="#e8c96a" stroke-width="1.6" stroke-dasharray="3.5 2.5"/>'+circles+"</svg>";
+}
+function renderPlan(){
+  if(!plan)return;
+  const d=plan.fp, en=d.lang==="en";
+  $("plan-title").textContent="برنامج يومك في "+plan.city+" 🗺️";
+  const real=plan.stops.filter(s=>!s.break);
+  let html='<div class="summary">'+
+    '<div class="stat"><b>'+real.length+'</b><span>محطة</span></div>'+
+    '<div class="stat"><b>'+plan.cost+' ج</b><span>تكلفة تقديرية</span></div>'+
+    '<div class="stat"><b>'+plan.walk+' كم</b><span>مشي تقريبي</span></div>'+
+    '<div class="stat"><b>'+plan.hidden+' 🏺</b><span>أماكن أقل شهرة</span></div></div>';
+  if(d.mobility==="access")html+='<div class="break">♿ وضع الإتاحة مفعّل: محطات ميسّرة ('+plan.accessible+' ميسّرة بالكامل)، مشي أقل، وراحات أطول بين المحطات</div>';
+  if(d.kids)html+='<div class="break">👨‍👩‍👧 وضع الأطفال: محطات مناسبة للصغار ومدد زيارة أقصر</div>';
+  html+='<div class="mapbox">'+mapSVG(plan.stops)+'<p class="center mut" style="font-size:12px">خريطة المسار التوضيحية — الأرقام بترتيب الزيارة</p></div>';
+  html+='<div class="tl">';
+  plan.stops.forEach((s,i)=>{
+    if(s.break){html+='<div class="break">🍽️ استراحة غداء وراحة · '+fmtTime(s.from)+' – '+fmtTime(s.to)+'<br><span style="font-weight:400;font-size:13px">جرّب مطعم محلي قريب وادعم أهل المكان</span></div>';return}
+    const p=s.p, got=stamps.includes(p[0]);
+    html+='<div class="travel">🚕 تنقّل حوالي '+s.travel+' دقيقة</div>'+
+    '<div class="stop"><div class="card">'+
+      '<div class="time">'+fmtTimeEn(s.arrive)+" – "+fmtTimeEn(s.leave)+'</div>'+
+      '<h3 class="kufi">'+esc(en?p[1]:p[0])+(en?' <span style="font-size:13px;color:var(--mut)">'+esc(p[0])+"</span>":"")+"</h3>"+
+      '<div class="tags">'+p[2].map(t=>'<span class="tag">'+esc(t)+"</span>").join("")+
+        (p[8]===2?'<span class="tag acc">♿ ميسّر بالكامل</span>':p[8]===1?'<span class="tag acc">♿ ميسّر جزئيًا</span>':"")+
+        (p[10]===1?'<span class="tag hidden">🏺 كنز أقل شهرة</span>':"")+
+        '<span class="tag">🎟️ '+(p[3]===0?"مجانًا":p[3]+" ج تقريبًا")+"</span>"+
+        '<span class="tag">🕐 '+p[4]+":00 – "+p[5]+":00</span></div>"+
+      '<p class="story">'+esc(en?p[14]:p[13])+"</p>"+
+      '<div class="local">🤝 <b>من أهل المكان:</b> '+esc(p[15])+"</div>"+
+      '<div class="actions">'+
+        '<button class="mini gold" onclick="speakStop('+i+')">🔊 اسمع الحكاية</button>'+
+        '<button class="mini" onclick="alternativeFor('+i+')">🔄 بديل فوري</button>'+
+        '<button class="mini" onclick="stampPlace(\''+esc(p[0]).replace(/'/g,"\\'")+'\')">'+(got?"🏺 الختم معاك ✓":"🏺 اختم جوازك")+"</button>"+
+      "</div></div></div>";
+  });
+  html+="</div>";
+  html+='<button class="btn btn-green" onclick="saveTrip()">حفظ الرحلة في رحلاتي 💾</button>'+
+        '<button class="btn btn-ghost" onclick="go(\'print\')">عدّل بصمتي وولّد من جديد 🧬</button>'+
+        '<p class="center mut" style="margin-top:12px;font-size:12px">الأسعار والمواعيد تقديرية للنموذج الأولي وقابلة للتحديث من مصادر رسمية</p>';
+  $("plan-body").innerHTML=html;
+}
+function speakStop(i){
+  const s=plan.stops[i];if(!s||s.break)return;
+  const en=plan.fp.lang==="en";
+  speak((en?s.p[1]+". "+s.p[14]:s.p[0]+". "+s.p[13]),plan.fp.lang);
+}
+
+/* ============ TRIPS / PASSPORT / PROFILE ============ */
+function renderTrips(){
+  if(!trips.length){
+    $("trips-body").innerHTML='<div class="card center"><div style="font-size:52px">🗺️</div><h2 class="kufi">لسه مفيش رحلات محفوظة</h2><p class="mut">ابني أول رحلة واحفظها هنا عشان ترجعلها في أي وقت</p><button class="btn btn-gold" onclick="go(\'print\')">ابني رحلتي ✨</button></div>';
+    return;
+  }
+  $("trips-body").innerHTML=trips.map((t,i)=>{
+    const real=t.stops.filter(s=>!s.break);
+    return '<div class="card trip" onclick="openTrip('+i+')"><h3 class="kufi">رحلة '+esc(t.city)+' · '+real.length+' محطات</h3>'+
+      '<p class="mut">'+real.map(s=>esc(s.p[0])).join(" ← ")+'</p>'+
+      '<p class="mut">💰 '+t.cost+' ج تقديريًا · '+new Date(t.createdAt).toLocaleDateString("ar-EG")+'</p>'+
+      '<div class="actions"><button class="mini gold" onclick="event.stopPropagation();openTrip('+i+')">افتح الرحلة</button>'+
+      '<button class="mini" onclick="event.stopPropagation();deleteTrip('+i+')">🗑️ حذف</button></div></div>';
+  }).join("");
+}
+function openTrip(i){plan=JSON.parse(JSON.stringify(trips[i]));renderPlan();go("plan")}
+function deleteTrip(i){trips.splice(i,1);LS.set("trips",trips);renderTrips();toast("اتحذفت الرحلة")}
+function renderPassport(){
+  const all=[];CITIES_LIST.forEach(c=>CITIES[c].forEach(p=>all.push({city:c,p})));
+  const got=all.filter(x=>stamps.includes(x.p[0]));
+  const level=got.length>=10?"رحّالة أسطوري 🏆":got.length>=5?"مستكشف تراث 🌟":got.length>=1?"بداية الرحلة 🌱":"لسه ما بدأتش";
+  let html='<div class="card center"><div class="avatar">🏺</div><h2 class="kufi">جواز سفر التراث</h2>'+
+    '<p class="mut">'+esc(user?user.name:"")+' · '+level+'</p>'+
+    '<div class="stats"><div class="stat"><b>'+got.length+'</b><span>ختم</span></div>'+
+    '<div class="stat"><b>'+(got.length*50)+'</b><span>نقطة</span></div>'+
+    '<div class="stat"><b>'+all.length+'</b><span>مكان للاكتشاف</span></div></div>'+
+    '<p class="mut" style="margin-top:12px">كل زيارة لمكان أقل شهرة بتقربك من لقب أعلى وبتوزع السياحة بعيد عن الزحمة</p></div>';
+  CITIES_LIST.forEach(c=>{
+    html+='<div class="card"><h2 class="kufi" style="font-size:19px">'+c+'</h2><div class="stamps">'+
+      CITIES[c].map(p=>{
+        const g=stamps.includes(p[0]);
+        return '<div class="stamp'+(g?" got":"")+'"><span class="big">'+(g?"🏺":"🔒")+"</span>"+esc(p[0])+"</div>";
+      }).join("")+"</div></div>";
+  });
+  $("passport-body").innerHTML=html;
+}
+function fpSummary(){
+  if(!fingerprint)return "لسه ما حفظتش بصمة رحلة";
+  const mob={normal:"حركة طبيعية",easy:"مشي قليل",access:"مسار ميسّر ♿"}[fingerprint.mobility];
+  return fingerprint.city+" · "+(fingerprint.interests.join("، ")||"من غير اهتمامات محددة")+" · "+fingerprint.budget+" ج · "+fingerprint.hours+" ساعات · "+mob+(fingerprint.kids?" · مع أطفال":"")+" · "+(fingerprint.lang==="en"?"English":"العربية");
+}
+function renderProfile(){
+  if(!user){go("auth");return}
+  const initial=esc(user.name.trim().charAt(0));
+  $("profile-body").innerHTML=
+    '<div class="card center"><div class="avatar">'+initial+'</div><h2 class="kufi">'+esc(user.name)+'</h2><p class="mut" dir="ltr">'+esc(user.email)+'</p>'+
+    '<div class="stats"><div class="stat"><b>'+trips.length+'</b><span>رحلة محفوظة</span></div>'+
+    '<div class="stat"><b>'+stamps.length+'</b><span>ختم تراثي</span></div>'+
+    '<div class="stat"><b>'+(stamps.length*50)+'</b><span>نقطة</span></div></div></div>'+
+    '<div class="card"><h2 class="kufi" style="font-size:19px">🧬 بصمة رحلتي</h2><p class="mut" style="margin-top:6px">'+esc(fpSummary())+'</p>'+
+    '<button class="btn btn-ghost" onclick="go(\'print\')">تعديل البصمة</button></div>'+
+    '<div class="card"><h2 class="kufi" style="font-size:19px">⚙️ الإعدادات</h2>'+
+    '<div class="row" onclick="toggleSetting(\'lang\')"><div class="ic">🌐</div><div class="tx"><b>لغة الشرح الافتراضية</b><span>'+(settings.lang==="en"?"English":"العربية")+'</span></div><span style="color:var(--gold2);font-weight:800">تغيير</span></div>'+
+    '<div class="row"><div class="ic">♿</div><div class="tx"><b>وضع الإتاحة دايمًا</b><span>مسارات ميسّرة ومشي أقل في كل رحلة</span></div><div class="switch'+(settings.access?" on":"")+'" onclick="toggleSetting(\'access\')"></div></div>'+
+    '<div class="row"><div class="ic">🔔</div><div class="tx"><b>الإشعارات</b><span>تنبيهات الرحلات والأختام الجديدة</span></div><div class="switch'+(settings.notify?" on":"")+'" onclick="toggleSetting(\'notify\')"></div></div>'+
+    '</div>'+
+    '<button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>'+
+    '<p class="center mut" style="margin-top:14px;font-size:12px">بياناتك محفوظة على جهازك في النموذج الأولي</p>';
+}
+function toggleSetting(k){
+  if(k==="lang"){settings.lang=settings.lang==="en"?"ar":"en";draft.lang=settings.lang}
+  else settings[k]=!settings[k];
+  if(k==="access"&&settings.access)draft.mobility="access";
+  LS.set("settings",settings);renderProfile();
+  toast("اتحفظ الإعداد ✓");
+}
+
+/* init */
+if(settings.access)draft.mobility="access";
+renderHome();renderNav();
+</script>
+</body>
+</html>

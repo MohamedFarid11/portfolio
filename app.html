@@ -162,7 +162,6 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:30px 0 6px}
     <div class="row" style="cursor:default"><div class="ic">♿</div><div class="tx"><b>متاح للجميع</b><span>مسارات ميسّرة لكبار السن وذوي الاحتياجات، وشرح صوتي لضعاف البصر، ووضع أطفال</span></div></div>
     <div class="row" style="cursor:default"><div class="ic">🏺</div><div class="tx"><b>تراث أقل شهرة ودخل لأهل المكان</b><span>جواز رقمي بأختام يشجعك تزور أماكن مهجورة، وترشيحات حرفيين ومطاعم محلية</span></div></div>
   </div>
-  <footer>Rahhal Team — جامعة بنها · نموذج أولي للعرض</footer>
 </section>
 
 <!-- ======= AUTH ======= -->
@@ -187,7 +186,6 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:30px 0 6px}
     <button class="btn btn-ghost" id="auth-toggle" onclick="toggleAuth()">عندي حساب بالفعل — تسجيل دخول</button>
     <p class="demo-note">الدخول بجوجل وApple تجريبي في النسخة الأولية، وبياناتك بتتحفظ على جهازك</p>
   </div>
-  <button class="guest-link" onclick="go('home')">تجربة سريعة كزائر ←</button>
 </section>
 
 <!-- ======= FINGERPRINT ======= -->
@@ -355,6 +353,36 @@ const CITIES_LIST=Object.keys(CITIES);
 
 /* ============ STATE & STORAGE ============ */
 const LS={get(k,d){try{const v=localStorage.getItem("rahhal_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("rahhal_"+k,JSON.stringify(v))}catch(e){}}};
+
+/* ============ BACKEND API (Apps Script) ============ */
+const API_URL=""; // هنحط لينك السكربت المنشور هنا
+function apiCall(payload){
+  if(!API_URL)return Promise.resolve(null);
+  return new Promise(resolve=>{
+    const cb="rahhalCb"+Date.now()+Math.floor(Math.random()*1e6);
+    const script=document.createElement("script");
+    const timer=setTimeout(()=>{cleanup();resolve(null)},12000);
+    function cleanup(){clearTimeout(timer);delete window[cb];script.remove()}
+    window[cb]=res=>{cleanup();resolve(res)};
+    script.onerror=()=>{cleanup();resolve(null)};
+    script.src=API_URL+"?callback="+cb+"&payload="+encodeURIComponent(JSON.stringify(payload));
+    document.head.appendChild(script);
+  });
+}
+function apiFire(payload){ if(API_URL) apiCall(payload); }
+async function syncFromBackend(){
+  if(!API_URL||!user)return;
+  const [t,st]=await Promise.all([
+    apiCall({action:"getTrips",email:user.email}),
+    apiCall({action:"getStamps",email:user.email})]);
+  if(t&&t.ok&&Array.isArray(t.data.trips)){trips=t.data.trips;LS.set("trips",trips)}
+  if(st&&st.ok&&Array.isArray(st.data.stamps)){
+    stamps=st.data.stamps.map(x=>x.place);LS.set("stamps",stamps);
+    stampDates={};st.data.stamps.forEach(x=>{if(x.stampedAt)stampDates[x.place]=x.stampedAt});
+    LS.set("stampDates",stampDates);
+  }
+  if(cur==="home")renderHome(); if(cur==="trips")renderTrips(); if(cur==="passport")renderPassport();
+}
 let user=LS.get("user",null);              // {name,email,pass}
 let settings=LS.get("settings",{lang:"ar",access:false,notify:true});
 let fingerprint=LS.get("fingerprint",null);
@@ -377,7 +405,7 @@ function fmtTimeEn(min){let h=Math.floor(min/60)%24,m=min%60;return (h<10?"0":""
 const NAV=[["home","🏠","الرئيسية"],["print","🧬","بصمتي"],["trips","🗺️","رحلاتي"],["passport","🏺","جوازي"],["profile","👤","حسابي"]];
 let cur="home";
 function go(scr){
-  if((scr==="trips"||scr==="passport"||scr==="profile")&&!user){authMode="signup";renderAuth();scr="auth";toast("سجّل حسابك الأول عشان رحلاتك وأختامك تتحفظ 👤")}
+  if(scr!=="auth"&&!user){renderAuth();scr="auth"}
   cur=scr;
   $("bottomnav").style.display=scr==="auth"?"none":"flex";
   $("aiFab").style.display=scr==="auth"?"none":"block";
@@ -409,7 +437,7 @@ function persistUser(){
 function renderHome(){
   $("home-cta").innerHTML = user
     ? '<button class="btn btn-gold" onclick="go(\'print\')">ابني رحلتي دلوقتي ✨</button><div class="center" style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px">'+avatarHTML("sm")+'<p class="mut">أهلًا بيك يا '+esc(user.name.split(" ")[0])+' 👋 رحلاتك المحفوظة: '+trips.length+' · أختامك: '+stamps.length+'</p></div>'
-    : '<button class="btn btn-gold" onclick="go(\'print\')">جرّب من غير حساب ✨</button><button class="btn btn-ghost" onclick="authMode=\'signup\';renderAuth();go(\'auth\')">إنشاء حساب مجاني 👤</button>';
+    : '<button class="btn btn-gold" onclick="authMode=\'signup\';renderAuth();go(\'auth\')">إنشاء حساب مجاني 👤</button>';
 }
 
 /* ============ AUTH ============ */
@@ -422,11 +450,24 @@ function renderAuth(){
   $("auth-err").style.display="none";
 }
 function toggleAuth(){authMode=authMode==="signup"?"login":"signup";renderAuth()}
-function submitAuth(){
+async function submitAuth(){
   const name=$("auth-name").value.trim(),email=$("auth-email").value.trim().toLowerCase(),pass=$("auth-pass").value;
   const err=m=>{const e=$("auth-err");e.textContent=m;e.style.display="block"};
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err("اكتب إيميل صحيح");
   if(pass.length<6)return err("كلمة المرور 6 أحرف على الأقل");
+  if(API_URL){
+    const res=await apiCall(authMode==="signup"
+      ?{action:"signup",name,email,pass}
+      :{action:"login",email,pass});
+    if(res){
+      if(!res.ok)return err(res.error||"حصلت مشكلة، حاول تاني");
+      user=res.data.user;LS.set("user",user);
+      if(user.fingerprint){fingerprint=user.fingerprint;LS.set("fingerprint",fingerprint)}
+      toast(authMode==="signup"?"أهلًا بيك في رحّال يا "+user.name.split(" ")[0]+" 🎉":"نوّرت يا "+user.name.split(" ")[0]+" 👋");
+      go("home");syncFromBackend();return;
+    }
+    // network fallback: local below
+  }
   const accounts=LS.get("accounts",{});
   if(authMode==="signup"){
     if(name.length<3)return err("اكتب اسمك بالكامل");
@@ -474,6 +515,10 @@ function socialLogin(name,email){
   if(!a){a={name,email,pass:null,provider:pickerProvider,bio:"",city:"",photo:null,createdAt:Date.now(),lastActiveAt:Date.now()};accounts[email]=a;LS.set("accounts",accounts)}
   user={name:a.name,email,bio:a.bio||"",city:a.city||"",photo:a.photo||null,provider:a.provider||pickerProvider,createdAt:a.createdAt||Date.now(),lastActiveAt:Date.now()};
   LS.set("user",user);persistUser();closePicker();
+  if(API_URL){apiCall({action:"signup",name,email,provider:pickerProvider}).then(r=>{
+    if(r&&!r.ok)apiCall({action:"login",email,provider:pickerProvider}).then(syncFromBackend);
+    else syncFromBackend();
+  })}
   toast("أهلًا بيك في رحّال يا "+user.name.split(" ")[0]+" 🎉");
   go("home");
 }
@@ -520,6 +565,7 @@ function readDraft(){
 }
 function saveFingerprint(notify){
   readDraft();fingerprint=Object.assign({},draft);LS.set("fingerprint",fingerprint);
+  if(user)apiFire({action:"saveFingerprint",email:user.email,fingerprint});
   if(notify)toast(user?"اتحفظت بصمتك في ملفك 💾":"اتحفظت بصمتك على الجهاز 💾");
 }
 
@@ -609,12 +655,14 @@ function generate(){
 function saveTrip(){
   if(!user){authMode="signup";renderAuth();go("auth");toast("اعمل حساب عشان رحلتك تتحفظ 👤");return}
   trips.unshift(JSON.parse(JSON.stringify(plan)));LS.set("trips",trips);
+  if(API_URL)apiCall({action:"saveTrip",email:user.email,trip:plan}).then(r=>{if(r&&r.ok&&r.data.id){trips[0].id=r.data.id;LS.set("trips",trips)}});
   toast("اتحفظت رحلتك في «رحلاتي» 🗺️");
 }
 function stampPlace(name){
   if(stamps.includes(name)){toast("الختم ده معاك بالفعل 🏺");return}
   stamps.push(name);LS.set("stamps",stamps);
   stampDates[name]=Date.now();LS.set("stampDates",stampDates);persistUser();
+  if(user)apiFire({action:"addStamp",email:user.email,place:name,stampedAt:stampDates[name]});
   toast("ختم جديد في جوازك: "+name+" 🏺");renderPlan();
 }
 
@@ -689,7 +737,7 @@ function renderTrips(){
   }).join("");
 }
 function openTrip(i){plan=JSON.parse(JSON.stringify(trips[i]));renderPlan();go("plan")}
-function deleteTrip(i){trips.splice(i,1);LS.set("trips",trips);renderTrips();toast("اتحذفت الرحلة")}
+function deleteTrip(i){const t=trips[i];trips.splice(i,1);LS.set("trips",trips);renderTrips();toast("اتحذفت الرحلة");if(user&&t&&t.id)apiFire({action:"deleteTrip",email:user.email,id:t.id})}
 function renderPassport(){
   const all=[];CITIES_LIST.forEach(c=>CITIES[c].forEach(p=>all.push({city:c,p})));
   const got=all.filter(x=>stamps.includes(x.p[0]));
@@ -736,7 +784,7 @@ function renderProfile(){
     '<div class="row"><div class="ic">🔔</div><div class="tx"><b>الإشعارات</b><span>تنبيهات الرحلات والأختام الجديدة</span></div><div class="switch'+(settings.notify?" on":"")+'" onclick="toggleSetting(\'notify\')"></div></div>'+
     '</div>'+
     '<button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>'+
-    '<p class="center mut" style="margin-top:14px;font-size:12px">بياناتك محفوظة على جهازك في النموذج الأولي</p>';
+    '<p class="center mut" style="margin-top:14px;font-size:12px">بياناتك محفوظة في حسابك وتتزامن مع الباك إند</p>';
 }
 /* ============ EDIT PROFILE ============ */
 function updateEditPreview(){
@@ -788,6 +836,7 @@ function saveProfile(){
     const accounts=LS.get("accounts",{});
     if(accounts[user.email]){Object.assign(accounts[user.email],user);localStorage.setItem("rahhal_accounts",JSON.stringify(accounts))}
   }catch(e){return err("الصورة كبيرة على مساحة الجهاز، جرّب صورة أصغر")}
+  apiFire({action:"updateProfile",email:user.email,name:user.name,bio:user.bio,city:user.city,photo:user.photo});
   closeEditProfile();renderProfile();renderHome();
   toast("اتحفظ بروفايلك يا "+name.split(" ")[0]+" ✓");
 }

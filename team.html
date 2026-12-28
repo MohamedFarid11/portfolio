@@ -388,6 +388,20 @@
           </div>
         </div>
 
+          <div class="field">
+            <label for="english">مستوى اللغة الإنجليزية</label>
+            <select id="english">
+              <option value="">اختر مستواك</option>
+              <option>مبتدئ</option>
+              <option>متوسط</option>
+              <option>جيد</option>
+              <option>جيد جدًا</option>
+              <option>ممتاز / بطلاقة</option>
+            </select>
+            <div class="err">اختر مستوى الإنجليزية</div>
+          </div>
+        </div>
+
         <div class="grid2">
           <div class="field">
             <label for="phone">رقم الموبايل (واتساب)</label>
@@ -437,7 +451,7 @@
   }
 
   // شيل علامة الخطأ أول ما المستخدم يعدّل
-  ["name","university","year","role","phone","email"].forEach(function (id) {
+  ["name","university","year","role","phone","email","english"].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener("input", function () { el.closest(".field").classList.remove("invalid"); });
     el.addEventListener("change", function () { el.closest(".field").classList.remove("invalid"); });
@@ -456,6 +470,7 @@
       mark("year", year !== ""),
       mark("role", role !== ""),
       mark("phone", /^01[0125][0-9]{8}$/.test(phone)),
+      mark("english", val("english") !== ""),
       mark("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     ];
 
@@ -470,7 +485,7 @@
     fetch("https://script.google.com/macros/s/AKfycbyrUkxngQ3ZSrrkcFTjB5gsE0dp-D9htKrMrdnKpc2MtPwD39U57CHFCYozu81AjX4/exec", {
       method: "POST", mode: "no-cors",
       headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ name: name, university: university, faculty: "", year: year, role: role, mobile: phone, email: email, portfolio: portfolio, message: message })
+      body: JSON.stringify({ name: name, university: university, faculty: "", year: year, role: role, mobile: phone, email: email, portfolio: portfolio, message: message, english: val("english") })
     }).then(function () {
       form.innerHTML = '<div style="text-align:center;padding:30px 10px"><div style="font-size:52px">🎉</div><h3 style="margin:12px 0 8px">تم التسجيل بنجاح!</h3><p>أهلًا بيك في رحلة رحّال، هنتواصل معاك قريب إن شاء الله.</p></div>';
     }).catch(function () {

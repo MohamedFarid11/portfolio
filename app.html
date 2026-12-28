@@ -39,14 +39,43 @@ h2{font-size:23px;font-weight:800;color:#fdf6df}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;color:var(--cream);background:rgba(6,13,34,.55);border:1px solid var(--line);border-radius:999px;padding:9px 17px;transition:all .15s}
 .chip.sel{background:linear-gradient(135deg,#f0d47a,#d4af37);color:#241a02;border-color:var(--gold);box-shadow:0 6px 18px rgba(212,175,55,.4)}
-input[type=text],input[type=email],input[type=password],input[type=tel]{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(6,13,34,.55);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;margin-top:6px}
-input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+input[type=text],input[type=email],input[type=password],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(6,13,34,.55);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;margin-top:6px}
+textarea{resize:vertical;min-height:76px}
+select option{color:#0a1a3f}
+input:focus,textarea:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
 label{font-size:14px;font-weight:800;color:#f0e3bb;display:block;margin-top:16px}
 .err{color:#ff9d8f;font-size:13px;margin-top:8px;display:none}
 .topbar{display:flex;align-items:center;gap:12px;padding:22px 0 4px}
 .topbar .back{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--gold2);width:42px;height:42px;border-radius:50%;font-size:19px;cursor:pointer;flex:0 0 42px}
 .topbar h2{flex:1}
-.avatar{width:86px;height:86px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#241a02;background:radial-gradient(circle at 35% 30%,#f6e19a,#d4af37 65%,#a67f1f);box-shadow:0 0 28px rgba(212,175,55,.5);border:3px solid rgba(232,201,106,.7)}
+.avatar{width:86px;height:86px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#241a02;background:radial-gradient(circle at 35% 30%,#f6e19a,#d4af37 65%,#a67f1f);box-shadow:0 0 28px rgba(212,175,55,.5);border:3px solid rgba(232,201,106,.7);overflow:hidden;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.sm{width:44px;height:44px;font-size:19px;margin:0;border-width:2px}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(3,7,20,.78);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal-box{width:min(680px,100%);max-height:92vh;overflow:auto;background:linear-gradient(165deg,#0a1a3f,#0d2b4a);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.55);animation:fade .3s ease}
+@media(min-width:700px){.modal{align-items:center}.modal-box{border-radius:26px}}
+.photo-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.orient{display:flex;gap:9px;margin-top:12px}.orient .chip{flex:1;text-align:center}
+#aiFab{position:fixed;bottom:104px;inset-inline-end:16px;z-index:55;width:60px;height:60px;border-radius:50%;border:2px solid rgba(232,201,106,.85);cursor:pointer;font-size:27px;background:radial-gradient(circle at 35% 30%,#f6e19a,#d4af37 65%,#a67f1f);box-shadow:0 14px 34px rgba(212,175,55,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px rgba(212,175,55,.45)}50%{box-shadow:0 14px 44px rgba(212,175,55,.8)}}
+#aiPanel{position:fixed;inset:auto 0 0 0;z-index:70;height:min(76vh,680px);display:none;flex-direction:column;background:linear-gradient(170deg,#081633,#0d2b4a 70%,#07231f);border-top:1px solid var(--gold);border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.6);overflow:hidden}
+#aiPanel.on{display:flex}
+@media(min-width:700px){#aiPanel{inset:auto 22px 96px auto;width:430px;border:1px solid var(--gold);border-radius:26px}}
+.ai-head{display:flex;align-items:center;gap:11px;padding:16px 18px;border-bottom:1px solid var(--line);background:rgba(6,13,34,.55)}
+.ai-head .avatar{width:46px;height:46px;font-size:22px;margin:0}
+.ai-head h3{color:#fdf6df;font-size:18px}.ai-head p{color:#5ee6b0;font-size:12px}
+.ai-close{margin-inline-start:auto;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--cream);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:17px}
+#aiMessages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:88%;padding:11px 15px;border-radius:18px;font-size:14.5px;line-height:1.7;white-space:pre-line}
+.ai-msg.bot{align-self:flex-start;background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-inline-start-radius:6px}
+.ai-msg.me{align-self:flex-end;background:linear-gradient(135deg,#f0d47a,#d4af37);color:#241a02;font-weight:700;border-bottom-inline-end-radius:6px}
+.ai-msg .mini{margin-top:9px}
+.ai-quick{display:flex;gap:8px;overflow:auto;padding:10px 14px 4px;scrollbar-width:none}
+.ai-quick .chip{white-space:nowrap;font-size:12.5px;padding:7px 13px}
+.ai-form{display:flex;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(6,13,34,.55)}
+.ai-form input{flex:1;margin:0}
+.ai-send{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:14px;padding:0 20px;background:linear-gradient(135deg,#f0d47a,#d4af37);color:#241a02}
 .center{text-align:center}.mut{color:var(--mut);font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .stat{background:rgba(6,13,34,.5);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center}
@@ -166,6 +195,54 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:30px 0 6px}
 </section>
 
 </main>
+
+<!-- ======= EDIT PROFILE ======= -->
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-label="تعديل البروفايل">
+  <div class="modal-box">
+    <div class="topbar" style="padding-top:0"><button class="back" onclick="closeEditProfile()">✕</button><h2 class="kufi">تعديل البروفايل ✏️</h2></div>
+    <div class="center">
+      <div class="avatar" id="edit-photo-preview">👤</div>
+      <div class="photo-actions">
+        <label class="mini gold" for="edit-photo-input" style="margin:0;cursor:pointer">📷 رفع صورة شخصية</label>
+        <button type="button" class="mini" id="edit-photo-remove" onclick="removeProfilePhoto()">🗑️ حذف الصورة</button>
+      </div>
+      <input type="file" id="edit-photo-input" accept="image/*" hidden onchange="onProfilePhoto(this)">
+      <p class="mut" style="font-size:12px;margin-top:8px">الصورة بتتصغر وتتحفظ على جهازك مع حسابك</p>
+    </div>
+    <label>الاسم بالكامل</label>
+    <input type="text" id="edit-name" placeholder="مثال: محمد فريد" autocomplete="name">
+    <label>نبذة قصيرة</label>
+    <textarea id="edit-bio" maxlength="160" placeholder="اكتب سطرين عنك وعن رحلاتك…"></textarea>
+    <label>المدينة</label>
+    <input type="text" id="edit-city" list="city-list" placeholder="مثال: القاهرة">
+    <datalist id="city-list"><option value="القاهرة"></option><option value="الجيزة"></option><option value="الأقصر"></option><option value="أسوان"></option><option value="الإسكندرية"></option></datalist>
+    <div class="err" id="edit-err"></div>
+    <button class="btn btn-gold" id="save-profile-btn" onclick="saveProfile()">حفظ التعديلات 💾</button>
+    <button class="btn btn-ghost" onclick="closeEditProfile()">إلغاء</button>
+  </div>
+</div>
+
+<!-- ======= AI ASSISTANT ======= -->
+<button id="aiFab" onclick="toggleAI()" aria-label="مساعد رحّال الذكي">🤖</button>
+<div id="aiPanel" role="dialog" aria-label="مساعد رحّال الذكي">
+  <div class="ai-head">
+    <div class="avatar">🤖</div>
+    <div><h3 class="kufi">مساعد رحّال الذكي</h3><p>● متصل الآن · مساعد مدمج بيرد على طول</p></div>
+    <button class="ai-close" onclick="toggleAI(false)">✕</button>
+  </div>
+  <div id="aiMessages"></div>
+  <div class="ai-quick">
+    <button class="chip" onclick="askAI('ابني لي برنامج في الأقصر بميزانية 600')">ابني برنامج في الأقصر</button>
+    <button class="chip" onclick="askAI('اقترح أماكن هادية وميسّرة في القاهرة')">أماكن ميسّرة وهادية</button>
+    <button class="chip" onclick="askAI('إيه أرخص أماكن في إسكندرية للأطفال؟')">إسكندرية للأطفال</button>
+    <button class="chip" onclick="askAI('عدّل البرنامج وخليه أرخص')">خلّي البرنامج أرخص</button>
+  </div>
+  <form class="ai-form" onsubmit="return sendAI(event)">
+    <input type="text" id="aiInput" placeholder="اسألني عن مكان أو اطلب برنامج…" autocomplete="off">
+    <button class="ai-send" type="submit">إرسال</button>
+  </form>
+</div>
+
 <div class="toast" id="toast"></div>
 <nav id="bottomnav"></nav>
 <script>
@@ -239,6 +316,9 @@ let settings=LS.get("settings",{lang:"ar",access:false,notify:true});
 let fingerprint=LS.get("fingerprint",null);
 let trips=LS.get("trips",[]);              // saved plans
 let stamps=LS.get("stamps",[]);            // place names stamped
+let stampDates=LS.get("stampDates",{});    // place name -> timestamp
+let editPhoto=null;                        // temp photo while editing profile
+let passportOrient="horizontal";
 let authMode="signup";
 let plan=null;                             // current generated plan
 let draft={city:"القاهرة",interests:["تاريخ","تصوير"],budget:600,hours:8,mobility:"normal",kids:false,lang:settings.lang||"ar"};
@@ -268,9 +348,21 @@ function go(scr){
 function renderNav(){
   $("bottomnav").innerHTML=NAV.map(n=>'<button class="'+(cur===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')"><span class="nic">'+n[1]+'</span>'+n[2]+"</button>").join("");
 }
+function avatarHTML(cls){
+  const initial=user?esc(user.name.trim().charAt(0)):"👤";
+  const inner=(user&&user.photo)?'<img src="'+esc(user.photo)+'" alt="صورة '+esc(user.name)+'">':initial;
+  return '<div class="avatar '+(cls||"")+'">'+inner+"</div>";
+}
+function persistUser(){
+  if(!user)return;
+  user.lastActiveAt=Date.now();
+  LS.set("user",user);
+  const accounts=LS.get("accounts",{});
+  if(accounts[user.email]){Object.assign(accounts[user.email],user);LS.set("accounts",accounts)}
+}
 function renderHome(){
   $("home-cta").innerHTML = user
-    ? '<button class="btn btn-gold" onclick="go(\'print\')">ابني رحلتي دلوقتي ✨</button><p class="center mut" style="margin-top:10px">أهلًا بيك يا '+esc(user.name.split(" ")[0])+' 👋 رحلاتك المحفوظة: '+trips.length+' · أختامك: '+stamps.length+'</p>'
+    ? '<button class="btn btn-gold" onclick="go(\'print\')">ابني رحلتي دلوقتي ✨</button><div class="center" style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px">'+avatarHTML("sm")+'<p class="mut">أهلًا بيك يا '+esc(user.name.split(" ")[0])+' 👋 رحلاتك المحفوظة: '+trips.length+' · أختامك: '+stamps.length+'</p></div>'
     : '<button class="btn btn-gold" onclick="go(\'print\')">جرّب من غير حساب ✨</button><button class="btn btn-ghost" onclick="authMode=\'signup\';renderAuth();go(\'auth\')">إنشاء حساب مجاني 👤</button>';
 }
 
@@ -293,14 +385,14 @@ function submitAuth(){
   if(authMode==="signup"){
     if(name.length<3)return err("اكتب اسمك بالكامل");
     if(accounts[email])return err("الإيميل ده مسجل قبل كده — سجّل دخول");
-    accounts[email]={name,email,pass};LS.set("accounts",accounts);
-    user={name,email};LS.set("user",user);
+    accounts[email]={name,email,pass,bio:"",city:"",photo:null,createdAt:Date.now(),lastActiveAt:Date.now()};LS.set("accounts",accounts);
+    user={name,email,bio:"",city:"",photo:null,createdAt:accounts[email].createdAt,lastActiveAt:Date.now()};LS.set("user",user);
     toast("أهلًا بيك في رحّال يا "+name.split(" ")[0]+" 🎉");
   }else{
     const a=accounts[email];
     if(!a)return err("مفيش حساب بالإيميل ده — أنشئ حساب جديد");
     if(a.pass!==pass)return err("كلمة المرور غلط، حاول تاني");
-    user={name:a.name,email};LS.set("user",user);
+    user={name:a.name,email,bio:a.bio||"",city:a.city||"",photo:a.photo||null,createdAt:a.createdAt||Date.now(),lastActiveAt:Date.now()};LS.set("user",user);persistUser();
     toast("نوّرت يا "+a.name.split(" ")[0]+" 👋");
   }
   go("home");
@@ -442,6 +534,7 @@ function saveTrip(){
 function stampPlace(name){
   if(stamps.includes(name)){toast("الختم ده معاك بالفعل 🏺");return}
   stamps.push(name);LS.set("stamps",stamps);
+  stampDates[name]=Date.now();LS.set("stampDates",stampDates);persistUser();
   toast("ختم جديد في جوازك: "+name+" 🏺");renderPlan();
 }
 
@@ -521,12 +614,16 @@ function renderPassport(){
   const all=[];CITIES_LIST.forEach(c=>CITIES[c].forEach(p=>all.push({city:c,p})));
   const got=all.filter(x=>stamps.includes(x.p[0]));
   const level=got.length>=10?"رحّالة أسطوري 🏆":got.length>=5?"مستكشف تراث 🌟":got.length>=1?"بداية الرحلة 🌱":"لسه ما بدأتش";
-  let html='<div class="card center"><div class="avatar">🏺</div><h2 class="kufi">جواز سفر التراث</h2>'+
+  let html='<div class="card center">'+((user&&user.photo)?avatarHTML():'<div class="avatar">🏺</div>')+'<h2 class="kufi">جواز سفر التراث</h2>'+
     '<p class="mut">'+esc(user?user.name:"")+' · '+level+'</p>'+
     '<div class="stats"><div class="stat"><b>'+got.length+'</b><span>ختم</span></div>'+
     '<div class="stat"><b>'+(got.length*50)+'</b><span>نقطة</span></div>'+
     '<div class="stat"><b>'+all.length+'</b><span>مكان للاكتشاف</span></div></div>'+
-    '<p class="mut" style="margin-top:12px">كل زيارة لمكان أقل شهرة بتقربك من لقب أعلى وبتوزع السياحة بعيد عن الزحمة</p></div>';
+    '<p class="mut" style="margin-top:12px">كل زيارة لمكان أقل شهرة بتقربك من لقب أعلى وبتوزع السياحة بعيد عن الزحمة</p>'+
+    '<div class="orient" role="group" aria-label="اتجاه صورة الجواز">'+
+      '<button type="button" class="chip'+(passportOrient==="horizontal"?" sel":"")+'" id="orient-horizontal" onclick="setPassportOrient(\'horizontal\')">↔️ أفقي</button>'+
+      '<button type="button" class="chip'+(passportOrient==="vertical"?" sel":"")+'" id="orient-vertical" onclick="setPassportOrient(\'vertical\')">↕️ رأسي</button></div>'+
+    '<button class="btn btn-gold" id="download-passport-btn" onclick="downloadPassport()">⬇️ تنزيل الجواز كصورة PNG</button></div>';
   CITIES_LIST.forEach(c=>{
     html+='<div class="card"><h2 class="kufi" style="font-size:19px">'+c+'</h2><div class="stamps">'+
       CITIES[c].map(p=>{
@@ -543,9 +640,11 @@ function fpSummary(){
 }
 function renderProfile(){
   if(!user){go("auth");return}
-  const initial=esc(user.name.trim().charAt(0));
   $("profile-body").innerHTML=
-    '<div class="card center"><div class="avatar">'+initial+'</div><h2 class="kufi">'+esc(user.name)+'</h2><p class="mut" dir="ltr">'+esc(user.email)+'</p>'+
+    '<div class="card center">'+avatarHTML()+'<h2 class="kufi">'+esc(user.name)+'</h2><p class="mut" dir="ltr">'+esc(user.email)+'</p>'+
+    (user.bio?'<p style="margin-top:8px">'+esc(user.bio)+'</p>':"")+
+    (user.city?'<p class="mut">📍 '+esc(user.city)+'</p>':"")+
+    '<button class="btn btn-ghost" id="edit-profile-btn" onclick="openEditProfile()">✏️ تعديل البروفايل</button>'+
     '<div class="stats"><div class="stat"><b>'+trips.length+'</b><span>رحلة محفوظة</span></div>'+
     '<div class="stat"><b>'+stamps.length+'</b><span>ختم تراثي</span></div>'+
     '<div class="stat"><b>'+(stamps.length*50)+'</b><span>نقطة</span></div></div></div>'+
@@ -559,12 +658,353 @@ function renderProfile(){
     '<button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>'+
     '<p class="center mut" style="margin-top:14px;font-size:12px">بياناتك محفوظة على جهازك في النموذج الأولي</p>';
 }
+/* ============ EDIT PROFILE ============ */
+function updateEditPreview(){
+  const name=($("edit-name").value||user.name||"").trim();
+  $("edit-photo-preview").innerHTML=editPhoto?'<img src="'+esc(editPhoto)+'" alt="معاينة الصورة الشخصية">':esc(name.charAt(0)||"👤");
+  $("edit-photo-remove").style.display=editPhoto?"":"none";
+}
+function openEditProfile(){
+  if(!user){go("auth");return}
+  editPhoto=user.photo||null;
+  $("edit-name").value=user.name||"";
+  $("edit-bio").value=user.bio||"";
+  $("edit-city").value=user.city||"";
+  $("edit-err").style.display="none";
+  updateEditPreview();
+  $("editModal").classList.add("on");
+}
+function closeEditProfile(){$("editModal").classList.remove("on")}
+function removeProfilePhoto(){editPhoto=null;$("edit-photo-input").value="";updateEditPreview();toast("اتشالت الصورة، احفظ عشان التعديل يثبت")}
+function onProfilePhoto(input){
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){toast("اختار ملف صورة صحيح");return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const size=256,side=Math.min(img.width,img.height);
+      const sx=(img.width-side)/2,sy=(img.height-side)/2;
+      const c=document.createElement("canvas");c.width=size;c.height=size;
+      c.getContext("2d").drawImage(img,sx,sy,side,side,0,0,size,size);
+      editPhoto=c.toDataURL("image/jpeg",0.82);
+      updateEditPreview();toast("الصورة جاهزة 📷 احفظ التعديلات");
+    };
+    img.onerror=()=>toast("مش قادر أقرأ الصورة دي، جرّب صورة تانية");
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function saveProfile(){
+  const name=$("edit-name").value.trim(),bio=$("edit-bio").value.trim(),city=$("edit-city").value.trim();
+  const err=m=>{const e=$("edit-err");e.textContent=m;e.style.display="block"};
+  if(name.length<3)return err("اكتب اسمك بالكامل");
+  if(bio.length>160)return err("النبذة طويلة، خليها 160 حرف أو أقل");
+  user.name=name;user.bio=bio;user.city=city;user.photo=editPhoto||null;
+  try{
+    user.lastActiveAt=Date.now();
+    localStorage.setItem("rahhal_user",JSON.stringify(user));
+    const accounts=LS.get("accounts",{});
+    if(accounts[user.email]){Object.assign(accounts[user.email],user);localStorage.setItem("rahhal_accounts",JSON.stringify(accounts))}
+  }catch(e){return err("الصورة كبيرة على مساحة الجهاز، جرّب صورة أصغر")}
+  closeEditProfile();renderProfile();renderHome();
+  toast("اتحفظ بروفايلك يا "+name.split(" ")[0]+" ✓");
+}
+$("edit-name").addEventListener("input",()=>{if(!editPhoto)updateEditPreview()});
+$("editModal").addEventListener("click",e=>{if(e.target.id==="editModal")closeEditProfile()});
+
 function toggleSetting(k){
   if(k==="lang"){settings.lang=settings.lang==="en"?"ar":"en";draft.lang=settings.lang}
   else settings[k]=!settings[k];
   if(k==="access"&&settings.access)draft.mobility="access";
   LS.set("settings",settings);renderProfile();
   toast("اتحفظ الإعداد ✓");
+}
+
+/* ============ PASSPORT DOWNLOAD (canvas PNG) ============ */
+function setPassportOrient(o){passportOrient=o;renderPassport()}
+function passportDates(){
+  const times=[];
+  if(user&&user.createdAt)times.push(user.createdAt);
+  Object.values(stampDates).forEach(t=>times.push(t));
+  trips.forEach(t=>{if(t.createdAt)times.push(t.createdAt)});
+  const start=times.length?Math.min(...times):Date.now();
+  const last=Math.max(Date.now(),...(times.length?times:[Date.now()]),(user&&user.lastActiveAt)||0);
+  return {start,last};
+}
+function fmtDate(ts){return new Date(ts).toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"})}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawPassportList(ctx,title,items,x,y,w,h,visited){
+  ctx.save();
+  rr(ctx,x,y,w,h,26);ctx.fillStyle="rgba(255,255,255,.06)";ctx.fill();
+  ctx.strokeStyle="rgba(212,175,55,.55)";ctx.lineWidth=2;ctx.stroke();
+  ctx.direction="rtl";ctx.textAlign="right";
+  ctx.fillStyle=visited?"#e8c96a":"#cdbd8f";
+  ctx.font="800 34px 'Noto Kufi Arabic','Noto Sans Arabic',sans-serif";
+  ctx.fillText(title+" ("+items.length+")",x+w-28,y+52);
+  const cols=3,gap=10,pad=22;
+  const cw=(w-pad*2-gap*(cols-1))/cols,ch=25;
+  ctx.font="700 15.5px 'Noto Sans Arabic',sans-serif";ctx.textAlign="center";
+  if(!items.length){
+    ctx.fillStyle="#cdbd8f";ctx.font="600 22px 'Noto Sans Arabic',sans-serif";
+    ctx.fillText(visited?"لسه مفيش أختام — ابدأ رحلتك الأولى 🏺":"زرت كل الأماكن! إنجاز أسطوري 🏆",x+w/2,y+130);
+  }
+  items.forEach((name,i)=>{
+    const col=i%cols,row=Math.floor(i/cols);
+    const cx=x+w-pad-cw-col*(cw+gap),cy=y+70+row*(ch+6);
+    if(cy+ch>y+h-14)return;
+    rr(ctx,cx,cy,cw,ch,17);
+    if(visited){const g=ctx.createLinearGradient(cx,cy,cx+cw,cy+ch);g.addColorStop(0,"#f6e19a");g.addColorStop(1,"#d4af37");ctx.fillStyle=g;ctx.fill()}
+    else{ctx.fillStyle="rgba(6,13,34,.45)";ctx.fill();ctx.strokeStyle="rgba(212,175,55,.35)";ctx.lineWidth=1.2;ctx.stroke()}
+    ctx.fillStyle=visited?"#241a02":"#cdbd8f";
+    let label=(visited?"✓ ":"○ ")+name;
+    while(ctx.measureText(label).width>cw-16&&label.length>4)label=label.slice(0,-2);
+    ctx.fillText(label,cx+cw/2,cy+18);
+  });
+  ctx.restore();
+}
+async function downloadPassport(){
+  if(!user){go("auth");return}
+  const horiz=passportOrient==="horizontal";
+  const W=horiz?1800:1125,H=horiz?1125:1800;
+  const c=document.createElement("canvas");c.width=W;c.height=H;
+  const ctx=c.getContext("2d");
+  // background
+  const bg=ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#060d22");bg.addColorStop(.5,"#0a1a3f");bg.addColorStop(1,"#07231f");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const glow=ctx.createRadialGradient(W*.85,0,50,W*.85,0,700);
+  glow.addColorStop(0,"rgba(212,175,55,.35)");glow.addColorStop(1,"rgba(212,175,55,0)");
+  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  // geometric pattern
+  ctx.strokeStyle="rgba(212,175,55,.10)";ctx.lineWidth=1.4;
+  for(let x=60;x<W;x+=120)for(let y=60;y<H;y+=120){
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.strokeRect(-26,-26,52,52);ctx.restore();
+    ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.stroke();
+  }
+  // double gold frame
+  ctx.strokeStyle="#d4af37";ctx.lineWidth=5;rr(ctx,26,26,W-52,H-52,34);ctx.stroke();
+  ctx.strokeStyle="rgba(232,201,106,.55)";ctx.lineWidth=2;rr(ctx,42,42,W-84,H-84,26);ctx.stroke();
+  // pyramids silhouette bottom
+  ctx.fillStyle="rgba(212,175,55,.14)";
+  ctx.beginPath();ctx.moveTo(W*.08,H-42);ctx.lineTo(W*.24,H-190);ctx.lineTo(W*.40,H-42);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(W*.32,H-42);ctx.lineTo(W*.44,H-150);ctx.lineTo(W*.56,H-42);ctx.closePath();ctx.fill();
+
+  const all=[];CITIES_LIST.forEach(city=>CITIES[city].forEach(p=>all.push(p[0])));
+  const visited=all.filter(n=>stamps.includes(n));
+  const notVisited=all.filter(n=>!stamps.includes(n));
+  const level=visited.length>=10?"رحّالة أسطوري 🏆":visited.length>=5?"مستكشف تراث 🌟":visited.length>=1?"بداية الرحلة 🌱":"لسه ما بدأتش";
+  const dates=passportDates();
+
+  ctx.direction="rtl";
+  // header: photo circle (right side in RTL)
+  const pr=horiz?92:104,pcx=W-70-pr,pcy=70+pr;
+  ctx.save();
+  ctx.beginPath();ctx.arc(pcx,pcy,pr,0,7);ctx.clip();
+  if(user.photo){
+    await new Promise(res=>{const img=new Image();img.onload=()=>{ctx.drawImage(img,pcx-pr,pcy-pr,pr*2,pr*2);res()};img.onerror=res;img.src=user.photo});
+  }else{
+    const g=ctx.createRadialGradient(pcx-pr*.4,pcy-pr*.4,10,pcx,pcy,pr);
+    g.addColorStop(0,"#f6e19a");g.addColorStop(1,"#a67f1f");ctx.fillStyle=g;ctx.fillRect(pcx-pr,pcy-pr,pr*2,pr*2);
+    ctx.fillStyle="#241a02";ctx.textAlign="center";ctx.font="800 "+pr+"px 'Noto Kufi Arabic',sans-serif";
+    ctx.fillText(user.name.trim().charAt(0),pcx,pcy+pr*.36);
+  }
+  ctx.restore();
+  ctx.beginPath();ctx.arc(pcx,pcy,pr,0,7);ctx.strokeStyle="#e8c96a";ctx.lineWidth=5;ctx.stroke();
+
+  const tx=W-70-pr*2-44;
+  ctx.textAlign="right";
+  ctx.fillStyle="#e8c96a";ctx.font="700 30px 'Noto Sans Arabic',sans-serif";
+  ctx.fillText("رحّال RAHHAL · جواز سفر التراث 🏺",tx,112);
+  ctx.fillStyle="#fdf6df";ctx.font="800 "+(horiz?62:58)+"px 'Noto Kufi Arabic','Noto Sans Arabic',sans-serif";
+  ctx.fillText(user.name,tx,182);
+  ctx.fillStyle="#cdbd8f";ctx.font="600 27px 'Noto Sans Arabic',sans-serif";
+  let line2=[user.city?("📍 "+user.city):"",level].filter(Boolean).join("  ·  ");
+  ctx.fillText(line2,tx,228);
+  if(user.bio){ctx.font="500 25px 'Noto Sans Arabic',sans-serif";ctx.fillText(user.bio.slice(0,64),tx,268)}
+  ctx.font="600 26px 'Noto Sans Arabic',sans-serif";ctx.fillStyle="#f0e3bb";
+  ctx.fillText("بدأت الرحلة: "+fmtDate(dates.start)+"   ·   آخر نشاط: "+fmtDate(dates.last),tx,horiz?316:312);
+
+  // stats row
+  const stats=[[visited.length,"ختم تراثي"],[visited.length*50,"نقطة"],[trips.length,"رحلة محفوظة"],[all.length-visited.length,"مكان لسه مستنيك"]];
+  const sy=horiz?348:352,sw=(W-140-30)/4;
+  stats.forEach((s,i)=>{
+    const x=W-70-sw-i*(sw+10);
+    rr(ctx,x,sy,sw,104,20);ctx.fillStyle="rgba(6,13,34,.55)";ctx.fill();
+    ctx.strokeStyle="rgba(212,175,55,.5)";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.textAlign="center";ctx.fillStyle="#e8c96a";ctx.font="800 44px 'Noto Sans Arabic',sans-serif";
+    ctx.fillText(String(s[0]),x+sw/2,sy+52);
+    ctx.fillStyle="#cdbd8f";ctx.font="600 22px 'Noto Sans Arabic',sans-serif";
+    ctx.fillText(s[1],x+sw/2,sy+86);
+  });
+
+  // visited / not visited panels
+  if(horiz){
+    const pw=(W-140-24)/2,py=486,ph=H-py-70;
+    drawPassportList(ctx,"🏺 زرتها وختمتها",visited,W-70-pw,py,pw,ph,true);
+    drawPassportList(ctx,"🔒 لسه ما زرتهاش",notVisited,70,py,pw,ph,false);
+  }else{
+    const pw=W-140,py=492,ph=(H-py-150)/2;
+    drawPassportList(ctx,"🏺 زرتها وختمتها",visited,70,py,pw,ph,true);
+    drawPassportList(ctx,"🔒 لسه ما زرتهاش",notVisited,70,py+ph+24,pw,ph,false);
+  }
+  ctx.textAlign="center";ctx.fillStyle="rgba(205,189,143,.9)";ctx.font="600 23px 'Noto Sans Arabic',sans-serif";
+  ctx.fillText("مصر على مقاسك… ومتاحة للجميع · rahhal-eg.vercel.app",W/2,H-58);
+
+  c.toBlob(blob=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="rahhal-passport-"+(horiz?"horizontal":"vertical")+".png";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast("نزّل جوازك الرقمي 🏺");
+  },"image/png");
+}
+
+/* ============ AI ASSISTANT (embedded) ============ */
+let aiOpened=false;
+function toggleAI(force){
+  const panel=$("aiPanel");
+  const open=typeof force==="boolean"?force:!panel.classList.contains("on");
+  panel.classList.toggle("on",open);
+  if(open&&!aiOpened){
+    aiOpened=true;
+    aiSay("أهلًا بيك في رحّال 👋 أنا مساعدك الذكي المدمج.\nاسألني عن أي مكان، أو قولي «ابني برنامج في الأقصر بميزانية 600»، أو اطلب تعديل برنامجك الحالي بالكلام.");
+  }
+  if(open)setTimeout(()=>$("aiInput").focus(),80);
+}
+function aiSay(text,action){
+  const box=$("aiMessages");
+  const d=document.createElement("div");d.className="ai-msg bot";d.textContent=text;
+  if(action){
+    const b=document.createElement("button");b.className="mini gold";b.textContent=action.label;
+    b.onclick=()=>{toggleAI(false);action.fn()};d.appendChild(document.createElement("br"));d.appendChild(b);
+  }
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function aiMe(text){
+  const box=$("aiMessages");
+  const d=document.createElement("div");d.className="ai-msg me";d.textContent=text;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function normAr(s){
+  return String(s).toLowerCase()
+    .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/[\u064B-\u0652]/g,"").trim();
+}
+const AI_CITY_ALIASES={"القاهره":"القاهرة","قاهره":"القاهرة","الجيزه":"الجيزة","جيزه":"الجيزة","الاقصر":"الأقصر","اقصر":"الأقصر","اسوان":"أسوان","الاسكندريه":"الإسكندرية","اسكندريه":"الإسكندرية","سكندريه":"الإسكندرية"};
+const AI_INTERESTS={"تاريخ":"تاريخ","اثار":"آثار","آثار":"آثار","تصوير":"تصوير","صور":"تصوير","طبيعه":"طبيعة","خضره":"طبيعة","تسوق":"تسوق","سوق":"تسوق","اكل":"أكل","مطاعم":"أكل","فن":"فن","هادي":"هدوء","هدوء":"هدوء","مغامره":"مغامرة","اطفال":"أطفال","عيال":"أطفال"};
+function aiParse(text){
+  const t=normAr(text),out={};
+  for(const k in AI_CITY_ALIASES)if(t.includes(k)){out.city=AI_CITY_ALIASES[k];break}
+  const nums=t.match(/\d+/g);
+  if(nums){
+    const n=parseInt(nums[0]);
+    if(/ميزانيه|جنيه|بـ|ب /.test(t)||n>=100)out.budget=n;
+    if(/ساع/.test(t)&&n<=12)out.hours=n;
+  }
+  const ints=[];
+  for(const k in AI_INTERESTS)if(t.includes(normAr(k))&&!ints.includes(AI_INTERESTS[k]))ints.push(AI_INTERESTS[k]);
+  if(ints.length)out.interests=ints;
+  if(/ميسر|اتاحه|كرسي|مسن|كبير في السن|ذوي|مشي قليل|راحات/.test(t))out.mobility=/مشي قليل/.test(t)?"easy":"access";
+  if(/اطفال|عيال|صغيرين/.test(t))out.kids=true;
+  if(/انجليزي|english/.test(t))out.lang="en";
+  if(/عربي/.test(t))out.lang="ar";
+  return out;
+}
+function aiFindPlace(text){
+  const t=normAr(text);let best=null,bestLen=0;
+  CITIES_LIST.forEach(city=>CITIES[city].forEach(p=>{
+    const name=normAr(p[0]);
+    // match full name or a distinctive word of it
+    if(t.includes(name)&&name.length>bestLen){best={city,p};bestLen=name.length}
+    else{
+      const words=name.split(" ").filter(w=>w.length>=4&&!["معبد","مسجد","متحف","قصر","حديقه","جزيره","القاهره","الجيزه","الاقصر","اسوان","الاسكندريه","النيل"].includes(w));
+      words.forEach(w=>{if(t.includes(w)&&w.length>bestLen){best={city,p};bestLen=w.length}});
+    }
+  }));
+  return best;
+}
+function aiPlaceInfo(city,p){
+  return "📍 "+p[0]+" — "+city+"\n"+p[13]+"\n🎟️ "+(p[3]===0?"الدخول مجانًا":"حوالي "+p[3]+" جنيه")+" · 🕐 "+p[4]+":00 – "+p[5]+":00 · ⏱️ زيارة حوالي "+p[6]+" دقيقة"+
+    "\n"+(p[8]===2?"♿ ميسّر بالكامل":p[8]===1?"♿ ميسّر جزئيًا":"⚠️ الإتاحة محدودة")+(p[9]?" · 👨‍👩‍👧 مناسب للأطفال":"")+(p[10]===1?" · 🏺 كنز أقل شهرة":"")+
+    "\n🤝 من أهل المكان: "+p[15];
+}
+function aiGenerate(parsed){
+  draft=Object.assign({},draft,parsed);
+  if(parsed.interests&&!parsed.interests.length)draft.interests=["تاريخ"];
+  saveFingerprint(false);
+  plan=buildPlan(draft);
+  const real=plan.stops.filter(s=>!s.break);
+  if(!real.length){aiSay("مش لاقي أماكن مناسبة للاختيارات دي 😅 جرّب تزود الميزانية أو الوقت، أو غيّر المدينة.");return}
+  renderPlan();
+  aiSay("جهزت لك برنامج يوم في "+plan.city+" ✨\n"+real.map((s,i)=>(i+1)+". "+s.p[0]+" ("+fmtTimeEn(s.arrive)+")").join("\n")+
+    "\n💰 تكلفة تقديرية "+plan.cost+" جنيه · 🚶 مشي حوالي "+plan.walk+" كم"+(plan.hidden?" · 🏺 "+plan.hidden+" أماكن أقل شهرة":"")+
+    "\nتحب أعدّل حاجة؟ قولي «خلّيه أرخص» أو «قلّل المشي» أو «بدّل أول محطة».",
+    {label:"افتح البرنامج كامل 🗺️",fn:()=>go("plan")});
+}
+function aiModify(text){
+  const t=normAr(text);
+  if(!plan||!plan.stops.some(s=>!s.break)){
+    aiSay("لسه مفيش برنامج حالي أعدّله 🙂 قولي الأول «ابني برنامج في القاهرة» وأنا أجهزه، وبعدها عدّل عليه بالكلام زي ما تحب.");
+    return;
+  }
+  const realIdx=plan.stops.map((s,i)=>s.break?-1:i).filter(i=>i>=0);
+  let idx=null,reason="";
+  const found=aiFindPlace(text);
+  if(found){const i=plan.stops.findIndex(s=>!s.break&&s.p[0]===found.p[0]);if(i>=0){idx=i;reason="بدّلت «"+found.p[0]+"»"}}
+  if(idx===null&&/ارخص|غالي|ميزانيه|وفّر|وفر/.test(t)){
+    idx=realIdx.reduce((a,i)=>plan.stops[i].p[3]>plan.stops[a].p[3]?i:a,realIdx[0]);reason="شلت أغلى محطة";
+  }
+  if(idx===null&&/مشي|تعب|راحه|ميسر/.test(t)){
+    idx=realIdx.reduce((a,i)=>plan.stops[i].p[7]>plan.stops[a].p[7]?i:a,realIdx[0]);reason="شلت أكتر محطة فيها مشي";
+  }
+  if(idx===null&&/اول/.test(t)){idx=realIdx[0];reason="بدّلت أول محطة"}
+  if(idx===null&&/اخر/.test(t)){idx=realIdx[realIdx.length-1];reason="بدّلت آخر محطة"}
+  if(idx===null){idx=realIdx[0];reason="بدّلت محطة"}
+  const before=plan.stops[idx].p[0];
+  alternativeFor(idx);
+  const after=plan.stops[idx].p[0];
+  if(after!==before){
+    aiSay("تمام ✅ "+reason+": «"+before+"» بقت «"+after+"».\n💰 التكلفة التقديرية دلوقتي "+plan.cost+" جنيه.",
+      {label:"شوف البرنامج بعد التعديل 🗺️",fn:()=>go("plan")});
+  }
+}
+function aiRecommend(parsed){
+  const d=Object.assign({},draft,parsed);
+  const cities=parsed.city?[parsed.city]:CITIES_LIST;
+  let cands=[];
+  cities.forEach(city=>CITIES[city].forEach(p=>cands.push({city,p,score:scorePlace(p,d)})));
+  cands=cands.filter(x=>!(d.mobility==="access"&&x.p[8]===0)).sort((a,b)=>b.score-a.score).slice(0,5);
+  aiSay("دي ترشيحاتي ليك 🌟\n"+cands.map((x,i)=>(i+1)+". "+x.p[0]+" ("+x.city+") — "+(x.p[3]===0?"مجانًا":x.p[3]+" ج")+(x.p[8]===2?" · ♿ ميسّر بالكامل":"")+(x.p[10]===1?" · 🏺 أقل شهرة":"")).join("\n")+
+    "\nقولي اسم أي مكان وأحكيلك حكايته، أو «ابني برنامج» وأنا أرتبهولك في يوم كامل.");
+}
+function aiReply(text){
+  const t=normAr(text),parsed=aiParse(text);
+  if(/^(اهلا|هلا|سلام|صباح|مساء|هاي)/.test(t)){aiSay("أهلًا أهلًا 👋 تحب أبني لك برنامج يوم، ولا أرشح لك أماكن، ولا أحكيلك عن مكان معين؟");return}
+  if(/شكرا|تسلم|حلو|جميل/.test(t)){aiSay("العفو، دي شغلتي 😄 لو حابب نكمل: جرّب «ابني برنامج في أسوان» أو اسألني عن أي مكان.");return}
+  if(/جواز|ختم|اختام|نقاط|مستوي/.test(t)){
+    aiSay(user?("جوازك فيه "+stamps.length+" ختم و"+(stamps.length*50)+" نقطة 🏺\nتقدر تنزّله كصورة فخمة أفقي أو رأسي من صفحة «جوازي».")
+      :"الجواز الرقمي بيجمع أختام الأماكن اللي تزورها 🏺 اعمل حساب وابدأ اجمع أختامك، وتقدر تنزّل الجواز كصورة بعد كده.",
+      {label:"افتح جوازي 🏺",fn:()=>go("passport")});return;
+  }
+  if(/عدل|بدل|غير|استبدل|شيل|ارخص|قلل|زود/.test(t)&&!/ابني|اعمل|جهز/.test(t)){aiModify(text);return}
+  if(/ابني|اعمل|جهز|برنامج|خطه|رحله|يوم في|زور/.test(t)&&(parsed.city||/برنامج|خطه|ابني|جهز/.test(t))){aiGenerate(parsed);return}
+  if(/اقترح|رشح|اماكن|اين|فين|اروح|ازور/.test(t)){aiRecommend(parsed);return}
+  const found=aiFindPlace(text);
+  if(found){aiSay(aiPlaceInfo(found.city,found.p),{label:"ابني برنامج في "+found.city+" ✨",fn:()=>{draft.city=found.city;generate()}});return}
+  if(parsed.interests||parsed.mobility||parsed.kids){aiRecommend(parsed);return}
+  if(/سعر|تكلفه|بكام|ميزانيه/.test(t)){aiSay("الأسعار عندي تقديرية وبتختلف حسب المكان 🎟️ قولي المدينة وميزانيتك، زي «برنامج في الجيزة بميزانية 400»، وأنا أظبطهولك على قدها.");return}
+  if(/مين|انت ايه|بتعمل ايه|مساعد/.test(t)){aiSay("أنا مساعد رحّال الذكي المدمج 🤖 أعرف 50 مكان في 5 مدن مصرية، أبني برامج يوم مخصصة، وأعدّلها بالكلام. جرّب تسألني عن «معبد فيلة» أو قولي «ابني برنامج في الأقصر».");return}
+  aiSay("فهمتك، بس خليني أساعدك بشكل أدق 🙂\nجرّب تقولي:\n• «ابني برنامج في الأقصر بميزانية 600»\n• «اقترح أماكن هادية وميسّرة»\n• اسم مكان زي «قلعة قايتباي»\n• أو «عدّل البرنامج وخليه أرخص»");
+}
+function askAI(text){aiMe(text);setTimeout(()=>aiReply(text),350)}
+function sendAI(e){
+  e.preventDefault();
+  const v=$("aiInput").value.trim();if(!v)return false;
+  $("aiInput").value="";askAI(v);return false;
 }
 
 /* init */

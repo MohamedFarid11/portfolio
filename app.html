@@ -111,7 +111,7 @@ label{font-size:14px;font-weight:800;color:#f0e3bb;display:block;margin-top:16px
 .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .summary .stat b{font-size:18px}
 .stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(212,175,55,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;color:var(--mut);font-size:11.5px;font-weight:700;background:rgba(6,13,34,.4)}
+.stamp{cursor:pointer}.stamp:active{transform:scale(.96)}.stamp-hint{display:block;font-size:10px;color:#c9a45c;margin-top:2px}.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(212,175,55,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;color:var(--mut);font-size:11.5px;font-weight:700;background:rgba(6,13,34,.4)}
 .stamp.got{border:2px solid var(--gold);color:#241a02;background:radial-gradient(circle at 35% 30%,#f6e19a,#d4af37 70%);transform:rotate(-6deg);box-shadow:0 8px 22px rgba(212,175,55,.4)}
 .stamp .big{font-size:24px}
 .trip{cursor:pointer}.trip h3{color:#fdf6df;font-size:17px}
@@ -747,6 +747,10 @@ function saveTrip(){
   if(API_URL)apiCall({action:"saveTrip",email:user.email,trip:plan}).then(r=>{if(r&&r.ok&&r.data.id){trips[0].id=r.data.id;LS.set("trips",trips)}});
   toast("تم حفظ رحلتك في «رحلاتي»");
 }
+function collectStamp(name){
+  if(stamps.includes(name)){toast("هذا الختم موجود في جوازك بالفعل ✓");return}
+  stampPlace(name);renderPassport();
+}
 function stampPlace(name){
   if(stamps.includes(name)){toast("هذا الختم موجود في جوازك بالفعل");return}
   stamps.push(name);LS.set("stamps",stamps);
@@ -836,7 +840,7 @@ function renderPassport(){
     '<div class="stats"><div class="stat"><b>'+got.length+'</b><span>ختم</span></div>'+
     '<div class="stat"><b>'+(got.length*50)+'</b><span>نقطة</span></div>'+
     '<div class="stat"><b>'+all.length+'</b><span>مكان للاكتشاف</span></div></div>'+
-    '<p class="mut" style="margin-top:12px">كل زيارة لمكان أقل شهرة تقرّبك من مستوى أعلى وتساهم في توزيع السياحة بعيدًا عن الازدحام</p>'+
+    '<p class="mut" style="margin-top:12px">اضغط على أي مكان زرته لجمع ختمه، أو اختم من برنامج رحلتك. كل زيارة لمكان أقل شهرة تقرّبك من مستوى أعلى</p>'+
     '<div class="orient" role="group" aria-label="اتجاه صورة الجواز">'+
       '<button type="button" class="chip'+(passportOrient==="horizontal"?" sel":"")+'" id="orient-horizontal" onclick="setPassportOrient(\'horizontal\')">أفقي</button>'+
       '<button type="button" class="chip'+(passportOrient==="vertical"?" sel":"")+'" id="orient-vertical" onclick="setPassportOrient(\'vertical\')">رأسي</button></div>'+
@@ -845,7 +849,7 @@ function renderPassport(){
     html+='<div class="card"><h2 class="kufi" style="font-size:19px">'+c+'</h2><div class="stamps">'+
       CITIES[c].map(p=>{
         const g=stamps.includes(p[0]);
-        return '<div class="stamp'+(g?" got":"")+'"><span class="big">'+(g?"✓":"·")+"</span>"+esc(p[0])+"</div>";
+        return '<div class="stamp'+(g?" got":"")+'" role="button" tabindex="0" title="'+(g?"تم جمع هذا الختم":"اضغط لجمع الختم")+'" onclick="collectStamp(\''+esc(p[0]).replace(/'/g,"\\'")+'\')"><span class="big">'+(g?"✓":"·")+"</span>"+esc(p[0])+(g?"":'<small class="stamp-hint">اضغط للختم</small>')+"</div>";
       }).join("")+"</div></div>";
   });
   $("passport-body").innerHTML=html;

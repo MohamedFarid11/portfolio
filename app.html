@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رحّال Rahhal — مرشدك السياحي الذكي</title>
 <meta name="description" content="رحّال: مرشد سياحي ذكي يصمم رحلتك في مصر على مقاسك ويجعلها متاحة للجميع.">
+<meta name="theme-color" content="#0a1a3f">
+<meta property="og:title" content="رحّال Rahhal — مرشدك السياحي الذكي">
+<meta property="og:description" content="برنامج يوم مصمم على مقاس اهتماماتك وميزانيتك وقدرتك على الحركة، مع مسارات ميسّرة وجواز رقمي لتراث مصر.">
+<meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--gold:#d4af37;--gold2:#e8c96a;--cream:#f5eedd;--mut:#cdbd8f;--card:rgba(255,255,255,.065);--line:rgba(212,175,55,.34);--green:#2ecc8f}
@@ -128,22 +132,45 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:30px 0 6px}
 .btn-social{display:flex;align-items:center;justify-content:center;gap:11px;font-size:16px}
 .btn-social svg{width:21px;height:21px;flex:0 0 21px}
 .btn-google{background:#fff;color:#1f1f1f;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.btn-apple{background:#000;color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;font-weight:700;margin:20px 0 2px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.guest-link{display:block;margin:18px auto 0;background:none;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--mut);text-decoration:underline;text-underline-offset:4px}
-.demo-note{text-align:center;color:var(--mut);font-size:11.5px;margin-top:14px;opacity:.85}
-.pick-row{display:flex;align-items:center;gap:12px;width:100%;text-align:right;cursor:pointer;font:inherit;color:var(--cream);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-top:11px}
-.pick-row:active{transform:scale(.99)}
-.pick-row .avatar{width:46px;height:46px;font-size:19px;margin:0;border-width:2px}
-.pick-row b{display:block;font-size:15.5px;color:#fdf6df}
-.pick-row span{font-size:12.5px;color:var(--mut);direction:ltr;display:block;text-align:right}
 .custom-row{display:flex;gap:10px;align-items:center;margin-top:12px}
 .custom-row .grow{flex:1}
 .custom-row input[type=number],.custom-row input[type=time]{margin-top:0;text-align:center;font-weight:800}
 .custom-row .unit{color:var(--gold2);font-weight:800;white-space:nowrap}
 input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28px;cursor:pointer}
 .custom-note{color:var(--mut);font-size:12.5px;margin-top:4px}
+
+/* ===== professional polish ===== */
+:root{--ink:#fdf6df;--danger:#ff9d8f}
+body{font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.btn{min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.1px}
+.btn:disabled{opacity:.65;cursor:wait;transform:none!important}
+.btn .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(36,26,2,.3);border-top-color:#241a02;animation:spin .7s linear infinite;flex:0 0 18px}
+.btn-ghost .spin,.btn-danger .spin{border-color:rgba(245,238,221,.3);border-top-color:var(--cream)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{border-radius:22px}
+.chip{min-height:42px}
+input,textarea,select{min-height:50px}
+input::placeholder,textarea::placeholder{color:rgba(205,189,143,.55)}
+.err{background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.45);border-radius:12px;padding:10px 14px;font-weight:700}
+.topbar h2{font-size:24px}
+.q h3{font-size:16px}
+.row .ic{color:var(--gold2)}
+.empty{padding:38px 22px}
+.empty .eic{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:rgba(212,175,55,.09);color:var(--gold2)}
+.empty h2{margin-bottom:6px}
+.auth-card{padding:26px 22px}
+.auth-sub{text-align:center;color:var(--mut);font-size:13.5px;margin-top:4px}
+.field{position:relative}
+.pass-toggle{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--gold2);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:8px}
+#aiFab{display:flex;align-items:center;justify-content:center;color:#241a02}
+#aiFab svg{width:28px;height:28px}
+nav button{min-width:58px;min-height:52px}
+nav button .nic{display:flex;align-items:center;justify-content:center;height:24px}
+nav button .nic svg{width:22px;height:22px}
+.toast{font-size:14px;line-height:1.6}
+@media(max-width:380px){.card{padding:18px}.btn{font-size:16px}}
 </style>
 </head>
 <body>
@@ -153,20 +180,20 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28p
 <!-- ======= HOME ======= -->
 <section class="screen" id="scr-home">
   <header>
-    <div class="eyebrow">هاكاثون السياحة الذكية والتراث الثقافي 2027</div>
+    <div class="eyebrow">مرشدك السياحي الذكي في مصر</div>
     <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="rgba(212,175,55,.08)" stroke="rgba(212,175,55,.4)"/><path d="M50 24 L78 72 L22 72 Z" fill="none" stroke="#e8c96a" stroke-width="3" stroke-linejoin="round"/><path d="M50 24 L50 72 L78 72" fill="rgba(212,175,55,.35)"/><circle cx="50" cy="17" r="4" fill="#e8c96a"/></svg>
     <h1 class="kufi">رحّال</h1>
     <div class="latin">RAHHAL</div>
     <div class="slogan">مصر على مقاسك… ومتاحة للجميع</div>
-    <p class="sub">مرشدك السياحي الذكي: جاوب أسئلة سريعة، وهنبني لك برنامج يوم كامل على مقاس اهتماماتك وميزانيتك وقدرتك على الحركة — في أقل من دقيقة.</p>
+    <p class="sub">أجب عن أسئلة سريعة، وسنصمم لك برنامج يوم كامل يناسب اهتماماتك وميزانيتك وقدرتك على الحركة — في أقل من دقيقة.</p>
     <svg class="pyramids" viewBox="0 0 430 90" aria-hidden="true"><circle cx="340" cy="26" r="17" fill="#e8c96a" opacity=".9"/><path d="M60 88 L150 18 L240 88 Z" fill="#12295c" stroke="#d4af37" stroke-width="1.5"/><path d="M150 18 L240 88 L150 88 Z" fill="rgba(212,175,55,.28)"/><path d="M190 88 L262 34 L334 88 Z" fill="#0d2049" stroke="#d4af37" stroke-width="1.5"/><path d="M262 34 L334 88 L262 88 Z" fill="rgba(212,175,55,.2)"/><path d="M0 88 H430" stroke="#d4af37" stroke-width="1.5"/></svg>
   </header>
   <div id="home-cta"></div>
   <div class="card">
-    <h2 class="kufi">ليه رحّال؟</h2>
-    <div class="row" style="cursor:default"><div class="ic">🧬</div><div class="tx"><b>بصمة رحلة شخصية</b><span>برنامجك بيتغير جذريًا حسب اهتماماتك وميزانيتك ووقتك وقدرتك على الحركة</span></div></div>
-    <div class="row" style="cursor:default"><div class="ic">♿</div><div class="tx"><b>متاح للجميع</b><span>مسارات ميسّرة لكبار السن وذوي الاحتياجات، وشرح صوتي لضعاف البصر، ووضع أطفال</span></div></div>
-    <div class="row" style="cursor:default"><div class="ic">🏺</div><div class="tx"><b>تراث أقل شهرة ودخل لأهل المكان</b><span>جواز رقمي بأختام يشجعك تزور أماكن مهجورة، وترشيحات حرفيين ومطاعم محلية</span></div></div>
+    <h2 class="kufi">لماذا رحّال؟</h2>
+    <div class="row" style="cursor:default"><div class="ic">◆</div><div class="tx"><b>بصمة رحلة شخصية</b><span>يتغير برنامجك بالكامل وفق اهتماماتك وميزانيتك ووقتك وقدرتك على الحركة</span></div></div>
+    <div class="row" style="cursor:default"><div class="ic">♿</div><div class="tx"><b>متاح للجميع</b><span>مسارات ميسّرة لكبار السن وذوي الإعاقة، وشرح صوتي لضعاف البصر، وخيارات مناسبة للأطفال</span></div></div>
+    <div class="row" style="cursor:default"><div class="ic">✦</div><div class="tx"><b>تراث أقل شهرة ودخل لأهل المكان</b><span>جواز رقمي بأختام يشجعك على زيارة أماكن أقل شهرة، مع ترشيحات لحرفيين ومطاعم محلية</span></div></div>
   </div>
 </section>
 
@@ -177,30 +204,31 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28p
     <h1 class="kufi">رحّال</h1>
     <div class="latin">RAHHAL</div>
     <div class="slogan">مصر على مقاسك… ومتاحة للجميع</div>
-    <p class="sub">سجّل دخولك عشان رحلاتك وأختام جوازك تفضل محفوظة معاك</p>
+    <p class="sub">سجّل دخولك لحفظ رحلاتك وأختام جوازك الرقمي والوصول إليها من أي جهاز</p>
   </div>
-  <div class="card">
+  <div class="card auth-card">
     <h2 class="kufi center" id="auth-title">إنشاء حساب</h2>
-    <button class="btn btn-social btn-google" onclick="openPicker('google')"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>الدخول بجوجل</button>
-    <button class="btn btn-social btn-apple" onclick="openPicker('apple')"><svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#fff" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.7-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.1z"/></svg>الدخول بـ iCloud / Apple</button>
+    <p class="auth-sub" id="auth-sub">أنشئ حسابك وابدأ رحلتك الأولى</p>
+    <button class="btn btn-social btn-google" id="google-btn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>الدخول بجوجل</button>
+    <div id="google-official" style="display:none;justify-content:center;margin-top:14px"></div>
     <div class="or">أو بالإيميل</div>
     <div id="auth-name-wrap"><label>الاسم بالكامل</label><input type="text" id="auth-name" placeholder="مثال: محمد فريد" autocomplete="name"></div>
     <label>الإيميل</label><input type="email" id="auth-email" placeholder="example@mail.com" autocomplete="email" dir="ltr" style="text-align:right">
-    <label>كلمة المرور</label><input type="password" id="auth-pass" placeholder="6 أحرف على الأقل" autocomplete="current-password">
+    <label>كلمة المرور</label><div class="field"><input type="password" id="auth-pass" placeholder="6 أحرف على الأقل" autocomplete="current-password"><button type="button" class="pass-toggle" onclick="togglePass(this)" aria-label="إظهار كلمة المرور">إظهار</button></div>
     <div class="err" id="auth-err"></div>
-    <button class="btn btn-gold" id="auth-submit" onclick="submitAuth()">إنشاء الحساب 🚀</button>
+    <button class="btn btn-gold" id="auth-submit" onclick="submitAuth()">إنشاء الحساب</button>
     <button class="btn btn-ghost" id="auth-toggle" onclick="toggleAuth()">عندي حساب بالفعل — تسجيل دخول</button>
-    <p class="demo-note">بياناتك محمية ومحفوظة في حسابك</p>
+    <p class="auth-sub">بياناتك محمية، ولا تُستخدم إلا لحفظ رحلاتك وأختامك</p>
   </div>
 </section>
 
 <!-- ======= FINGERPRINT ======= -->
 <section class="screen" id="scr-print">
-  <div class="topbar"><button class="back" onclick="go('home')">→</button><h2 class="kufi">بصمة رحلتك 🧬</h2></div>
-  <p class="mut">جاوب بسرعة، وسيب الباقي على رحّال. <span id="print-saved" style="color:#5ee6b0;font-weight:700"></span></p>
+  <div class="topbar"><button class="back" onclick="go('home')">→</button><h2 class="kufi">بصمة رحلتك</h2></div>
+  <p class="mut">أجب عن الأسئلة التالية، وسيتولى رحّال تصميم برنامجك. <span id="print-saved" style="color:#5ee6b0;font-weight:700"></span></p>
   <div class="card" id="print-card"></div>
-  <button class="btn btn-gold" onclick="generate()">ابني رحلتي ✨</button>
-  <button class="btn btn-ghost" onclick="saveFingerprint(true)">حفظ البصمة في ملفي 💾</button>
+  <button class="btn btn-gold" onclick="generate()">صمّم رحلتي</button>
+  <button class="btn btn-ghost" onclick="saveFingerprint(true)">حفظ البصمة في ملفي</button>
 </section>
 
 <!-- ======= PLAN ======= -->
@@ -211,51 +239,37 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28p
 
 <!-- ======= TRIPS ======= -->
 <section class="screen" id="scr-trips">
-  <div class="topbar"><h2 class="kufi">رحلاتي 🗺️</h2></div>
+  <div class="topbar"><h2 class="kufi">رحلاتي</h2></div>
   <div id="trips-body"></div>
 </section>
 
 <!-- ======= PASSPORT ======= -->
 <section class="screen" id="scr-passport">
-  <div class="topbar"><h2 class="kufi">جوازي الرقمي 🏺</h2></div>
+  <div class="topbar"><h2 class="kufi">جوازي الرقمي</h2></div>
   <div id="passport-body"></div>
 </section>
 
 <!-- ======= PROFILE ======= -->
 <section class="screen" id="scr-profile">
-  <div class="topbar"><h2 class="kufi">ملفي الشخصي 👤</h2></div>
+  <div class="topbar"><h2 class="kufi">ملفي الشخصي</h2></div>
   <div id="profile-body"></div>
 </section>
 
 </main>
 
-<!-- ======= ACCOUNT PICKER (demo) ======= -->
-<div class="modal" id="pickerModal" role="dialog" aria-modal="true" aria-label="اختيار حساب">
-  <div class="modal-box">
-    <div class="topbar" style="padding-top:0"><button class="back" onclick="closePicker()">✕</button><h2 class="kufi" id="picker-title">اختر حسابًا</h2></div>
-    <p class="mut" id="picker-sub">للدخول إلى رحّال</p>
-    <div id="picker-list"></div>
-    <div class="or">أو استخدم حساب آخر</div>
-    <label>الاسم</label><input type="text" id="picker-name" placeholder="مثال: محمد فريد" autocomplete="name">
-    <label>الإيميل</label><input type="email" id="picker-email" placeholder="example@mail.com" dir="ltr" style="text-align:right">
-    <div class="err" id="picker-err"></div>
-    <button class="btn btn-gold" onclick="submitPicker()">الدخول بهذا الحساب 👋</button>
-    
-  </div>
-</div>
 
 <!-- ======= EDIT PROFILE ======= -->
 <div class="modal" id="editModal" role="dialog" aria-modal="true" aria-label="تعديل البروفايل">
   <div class="modal-box">
-    <div class="topbar" style="padding-top:0"><button class="back" onclick="closeEditProfile()">✕</button><h2 class="kufi">تعديل البروفايل ✏️</h2></div>
+    <div class="topbar" style="padding-top:0"><button class="back" onclick="closeEditProfile()">✕</button><h2 class="kufi">تعديل الملف الشخصي</h2></div>
     <div class="center">
       <div class="avatar" id="edit-photo-preview">👤</div>
       <div class="photo-actions">
-        <label class="mini gold" for="edit-photo-input" style="margin:0;cursor:pointer">📷 رفع صورة شخصية</label>
-        <button type="button" class="mini" id="edit-photo-remove" onclick="removeProfilePhoto()">🗑️ حذف الصورة</button>
+        <label class="mini gold" for="edit-photo-input" style="margin:0;cursor:pointer">رفع صورة شخصية</label>
+        <button type="button" class="mini" id="edit-photo-remove" onclick="removeProfilePhoto()">حذف الصورة</button>
       </div>
       <input type="file" id="edit-photo-input" accept="image/*" hidden onchange="onProfilePhoto(this)">
-      <p class="mut" style="font-size:12px;margin-top:8px">الصورة بتتصغر وتتحفظ على جهازك مع حسابك</p>
+      <p class="mut" style="font-size:12px;margin-top:8px">ستُصغَّر الصورة وتُحفظ مع حسابك</p>
     </div>
     <label>الاسم بالكامل</label>
     <input type="text" id="edit-name" placeholder="مثال: محمد فريد" autocomplete="name">
@@ -265,17 +279,17 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28p
     <input type="text" id="edit-city" list="city-list" placeholder="مثال: القاهرة">
     <datalist id="city-list"><option value="القاهرة"></option><option value="الجيزة"></option><option value="الأقصر"></option><option value="أسوان"></option><option value="الإسكندرية"></option></datalist>
     <div class="err" id="edit-err"></div>
-    <button class="btn btn-gold" id="save-profile-btn" onclick="saveProfile()">حفظ التعديلات 💾</button>
+    <button class="btn btn-gold" id="save-profile-btn" onclick="saveProfile()">حفظ التعديلات</button>
     <button class="btn btn-ghost" onclick="closeEditProfile()">إلغاء</button>
   </div>
 </div>
 
 <!-- ======= AI ASSISTANT ======= -->
-<button id="aiFab" onclick="toggleAI()" aria-label="مساعد رحّال الذكي">🤖</button>
+<button id="aiFab" onclick="toggleAI()" aria-label="مساعد رحّال الذكي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
 <div id="aiPanel" role="dialog" aria-label="مساعد رحّال الذكي">
   <div class="ai-head">
-    <div class="avatar">🤖</div>
-    <div><h3 class="kufi">مساعد رحّال الذكي</h3><p>● متصل الآن · بيرد على طول</p></div>
+    <div class="avatar">ر</div>
+    <div><h3 class="kufi">مساعد رحّال الذكي</h3><p>● متاح الآن · يرد فورًا</p></div>
     <button class="ai-close" onclick="toggleAI(false)">✕</button>
   </div>
   <div id="aiMessages"></div>
@@ -283,10 +297,10 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28p
     <button class="chip" onclick="askAI('ابني لي برنامج في الأقصر بميزانية 600')">ابني برنامج في الأقصر</button>
     <button class="chip" onclick="askAI('اقترح أماكن هادية وميسّرة في القاهرة')">أماكن ميسّرة وهادية</button>
     <button class="chip" onclick="askAI('إيه أرخص أماكن في إسكندرية للأطفال؟')">إسكندرية للأطفال</button>
-    <button class="chip" onclick="askAI('عدّل البرنامج وخليه أرخص')">خلّي البرنامج أرخص</button>
+    <button class="chip" onclick="askAI('عدّل البرنامج وخليه أرخص')">اجعل البرنامج أقل تكلفة</button>
   </div>
   <form class="ai-form" onsubmit="return sendAI(event)">
-    <input type="text" id="aiInput" placeholder="اسألني عن مكان أو اطلب برنامج…" autocomplete="off">
+    <input type="text" id="aiInput" placeholder="اسأل عن مكان، أو اطلب تصميم برنامج…" autocomplete="off">
     <button class="ai-send" type="submit">إرسال</button>
   </form>
 </div>
@@ -360,8 +374,13 @@ const CITIES_LIST=Object.keys(CITIES);
 /* ============ STATE & STORAGE ============ */
 const LS={get(k,d){try{const v=localStorage.getItem("rahhal_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("rahhal_"+k,JSON.stringify(v))}catch(e){}}};
 
+/* ============ GOOGLE SIGN-IN (Google Identity Services) ============ */
+// ضع هنا Client ID من Google Cloud Console (OAuth 2.0 Client ID لنوع Web application)
+// وأضف نطاق الموقع في Authorized JavaScript origins لتفعيل الدخول بجوجل.
+const GOOGLE_CLIENT_ID="";
+
 /* ============ BACKEND API (Apps Script) ============ */
-const API_URL="https://script.google.com/macros/s/AKfycbwcxyaUcra5sIRJDhWEhazdd1PZaQ9EL1fnGJoFOlktzgLkSHHCVl-KtWGV7T8G5_9n/exec"; // هنحط لينك السكربت المنشور هنا
+const API_URL="https://script.google.com/macros/s/AKfycbwcxyaUcra5sIRJDhWEhazdd1PZaQ9EL1fnGJoFOlktzgLkSHHCVl-KtWGV7T8G5_9n/exec";
 function apiCall(payload){
   if(!API_URL)return Promise.resolve(null);
   return new Promise(resolve=>{
@@ -403,12 +422,21 @@ let draft={city:"القاهرة",interests:["تاريخ","تصوير"],budget:60
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+let toastTimer=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3000)}
+function setLoading(btn,on,label){if(!btn)return;if(on){btn.dataset.label=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spin"></span>'+(label||"جارٍ التنفيذ…")}else{btn.disabled=false;if(btn.dataset.label)btn.innerHTML=btn.dataset.label}}
+function togglePass(btn){const i=$("auth-pass");const show=i.type==="password";i.type=show?"text":"password";btn.textContent=show?"إخفاء":"إظهار";btn.setAttribute("aria-label",show?"إخفاء كلمة المرور":"إظهار كلمة المرور")}
 function fmtTime(min){let h=Math.floor(min/60)%24,m=min%60;const ap=h<12?"صباحًا":"مساءً";let h12=h%12;if(h12===0)h12=12;return h12+":"+(m<10?"0":"")+m+" "+ap}
 function fmtTimeEn(min){let h=Math.floor(min/60)%24,m=min%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m}
 
 /* ============ NAVIGATION ============ */
-const NAV=[["home","🏠","الرئيسية"],["print","🧬","بصمتي"],["trips","🗺️","رحلاتي"],["passport","🏺","جوازي"],["profile","👤","حسابي"]];
+const NAV_ICONS={
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>',
+trips:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>',
+passport:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 20H3L12 3Z"/><path d="M12 3v17"/></svg>',
+profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>'};
+const NAV=[["home","الرئيسية"],["print","بصمتي"],["trips","رحلاتي"],["passport","جوازي"],["profile","حسابي"]];
 let cur="home";
 function go(scr){
   if(scr!=="auth"&&!user){renderAuth();scr="auth"}
@@ -426,10 +454,10 @@ function go(scr){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderNav(){
-  $("bottomnav").innerHTML=NAV.map(n=>'<button class="'+(cur===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')"><span class="nic">'+n[1]+'</span>'+n[2]+"</button>").join("");
+  $("bottomnav").innerHTML=NAV.map(n=>'<button class="'+(cur===n[0]?"on":"")+'" aria-label="'+n[1]+'" onclick="go(\''+n[0]+'\')"><span class="nic">'+NAV_ICONS[n[0]]+'</span>'+n[1]+"</button>").join("");
 }
 function avatarHTML(cls){
-  const initial=user?esc(user.name.trim().charAt(0)):"👤";
+  const initial=user?esc(user.name.trim().charAt(0)):"ر";
   const inner=(user&&user.photo)?'<img src="'+esc(user.photo)+'" alt="صورة '+esc(user.name)+'">':initial;
   return '<div class="avatar '+(cls||"")+'">'+inner+"</div>";
 }
@@ -442,8 +470,8 @@ function persistUser(){
 }
 function renderHome(){
   $("home-cta").innerHTML = user
-    ? '<button class="btn btn-gold" onclick="go(\'print\')">ابني رحلتي دلوقتي ✨</button><div class="center" style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px">'+avatarHTML("sm")+'<p class="mut">أهلًا بيك يا '+esc(user.name.split(" ")[0])+' 👋 رحلاتك المحفوظة: '+trips.length+' · أختامك: '+stamps.length+'</p></div>'
-    : '<button class="btn btn-gold" onclick="authMode=\'signup\';renderAuth();go(\'auth\')">إنشاء حساب مجاني 👤</button>';
+    ? '<button class="btn btn-gold" onclick="go(\'print\')">صمّم رحلتي الآن</button><div class="center" style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px">'+avatarHTML("sm")+'<p class="mut">مرحبًا بك، '+esc(user.name.split(" ")[0])+' · رحلاتك المحفوظة: '+trips.length+' · أختامك: '+stamps.length+'</p></div>'
+    : '<button class="btn btn-gold" onclick="authMode=\'signup\';renderAuth();go(\'auth\')">إنشاء حساب مجاني</button>';
 }
 
 /* ============ AUTH ============ */
@@ -451,84 +479,120 @@ function renderAuth(){
   const su=authMode==="signup";
   $("auth-title").textContent=su?"إنشاء حساب":"تسجيل دخول";
   $("auth-name-wrap").style.display=su?"block":"none";
-  $("auth-submit").textContent=su?"إنشاء الحساب 🚀":"دخول 👋";
-  $("auth-toggle").textContent=su?"عندي حساب بالفعل — تسجيل دخول":"لسه معنديش حساب — إنشاء حساب";
+  $("auth-submit").textContent=su?"إنشاء الحساب":"تسجيل الدخول";
+  $("auth-sub").textContent=su?"أنشئ حسابك وابدأ رحلتك الأولى":"مرحبًا بعودتك، تابع رحلاتك من حيث توقفت";
+  $("auth-toggle").textContent=su?"لدي حساب بالفعل — تسجيل الدخول":"ليس لدي حساب بعد — إنشاء حساب";
   $("auth-err").style.display="none";
 }
 function toggleAuth(){authMode=authMode==="signup"?"login":"signup";renderAuth()}
 async function submitAuth(){
   const name=$("auth-name").value.trim(),email=$("auth-email").value.trim().toLowerCase(),pass=$("auth-pass").value;
-  const err=m=>{const e=$("auth-err");e.textContent=m;e.style.display="block"};
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err("اكتب إيميل صحيح");
-  if(pass.length<6)return err("كلمة المرور 6 أحرف على الأقل");
+  const err=m=>{setLoading($("auth-submit"),false);const e=$("auth-err");e.textContent=m;e.style.display="block"};
+  if(authMode==="signup"&&name.length<3)return err("من فضلك أدخل اسمك بالكامل");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err("من فضلك أدخل بريدًا إلكترونيًا صحيحًا");
+  if(pass.length<6)return err("يجب ألا تقل كلمة المرور عن 6 أحرف");
+  const btn=$("auth-submit");setLoading(btn,true,authMode==="signup"?"جارٍ إنشاء الحساب…":"جارٍ تسجيل الدخول…");
   if(API_URL){
     const res=await apiCall(authMode==="signup"
       ?{action:"signup",name,email,pass}
       :{action:"login",email,pass});
     if(res){
-      if(!res.ok)return err(res.error||"حصلت مشكلة، حاول تاني");
+      if(!res.ok)return err(res.error||"حدث خطأ غير متوقع، حاول مرة أخرى");
       user=res.data.user;LS.set("user",user);
       if(user.fingerprint){fingerprint=user.fingerprint;LS.set("fingerprint",fingerprint)}
-      toast(authMode==="signup"?"أهلًا بيك في رحّال يا "+user.name.split(" ")[0]+" 🎉":"نوّرت يا "+user.name.split(" ")[0]+" 👋");
+      setLoading(btn,false);toast(authMode==="signup"?"مرحبًا بك في رحّال، "+user.name.split(" ")[0]:"مرحبًا بعودتك، "+user.name.split(" ")[0]);
       go("home");syncFromBackend();return;
     }
     // network fallback: local below
   }
   const accounts=LS.get("accounts",{});
   if(authMode==="signup"){
-    if(name.length<3)return err("اكتب اسمك بالكامل");
-    if(accounts[email])return err("الإيميل ده مسجل قبل كده — سجّل دخول");
+    if(accounts[email])return err("هذا البريد مسجل بالفعل — سجّل الدخول");
     accounts[email]={name,email,pass,bio:"",city:"",photo:null,createdAt:Date.now(),lastActiveAt:Date.now()};LS.set("accounts",accounts);
     user={name,email,bio:"",city:"",photo:null,createdAt:accounts[email].createdAt,lastActiveAt:Date.now()};LS.set("user",user);
-    toast("أهلًا بيك في رحّال يا "+name.split(" ")[0]+" 🎉");
+    toast("مرحبًا بك في رحّال، "+name.split(" ")[0]);
   }else{
     const a=accounts[email];
-    if(!a)return err("مفيش حساب بالإيميل ده — أنشئ حساب جديد");
-    if(!a.pass)return err("الحساب ده بيدخل بـ"+(a.provider==="apple"?"Apple":"جوجل")+" — استخدم زرار الدخول اللي فوق");
-    if(a.pass!==pass)return err("كلمة المرور غلط، حاول تاني");
+    if(!a)return err("لا يوجد حساب بهذا البريد — أنشئ حسابًا جديدًا");
+    if(!a.pass)return err("هذا الحساب مرتبط بجوجل — استخدم زر الدخول بجوجل بالأعلى");
+    if(a.pass!==pass)return err("كلمة المرور غير صحيحة، حاول مرة أخرى");
     user={name:a.name,email,bio:a.bio||"",city:a.city||"",photo:a.photo||null,createdAt:a.createdAt||Date.now(),lastActiveAt:Date.now()};LS.set("user",user);persistUser();
-    toast("نوّرت يا "+a.name.split(" ")[0]+" 👋");
+    toast("مرحبًا بعودتك، "+a.name.split(" ")[0]);
   }
-  go("home");
+  setLoading(btn,false);go("home");
 }
-/* social login (demo, local only) */
-let pickerProvider="google";
-const DEMO_ACCOUNTS={
-  google:[["محمد فريد","mohamed.farid@gmail.com"],["سارة أحمد","sara.ahmed@gmail.com"]],
-  apple:[["محمد فريد","mohamed.farid@icloud.com"],["سارة أحمد","sara.ahmed@icloud.com"]]
-};
-function openPicker(provider){
-  pickerProvider=provider;
-  $("picker-title").textContent=provider==="google"?"اختر حساب جوجل":"اختر حساب Apple";
-  $("picker-sub").textContent=provider==="google"?"للدخول إلى رحّال بحساب جوجل":"للدخول إلى رحّال بحساب iCloud / Apple";
-  $("picker-email").placeholder=provider==="google"?"example@gmail.com":"example@icloud.com";
-  $("picker-err").style.display="none";
-  $("picker-list").innerHTML=DEMO_ACCOUNTS[provider].map(a=>
-    '<button class="pick-row" onclick="socialLogin(\''+a[0]+'\',\''+a[1]+'\')"><div class="avatar">'+esc(a[0].charAt(0))+'</div><div><b>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></div></button>').join("");
-  $("pickerModal").classList.add("on");
+/* ============ GOOGLE SIGN-IN: real flow via Google Identity Services ============ */
+let gisLoaded=false,gisInit=false;
+function loadGIS(){
+  return new Promise((resolve,reject)=>{
+    if(window.google&&google.accounts&&google.accounts.id)return resolve();
+    if(gisLoaded){const t=setInterval(()=>{if(window.google&&google.accounts){clearInterval(t);resolve()}},100);setTimeout(()=>{clearInterval(t);reject(new Error("gis-timeout"))},8000);return}
+    gisLoaded=true;
+    const sc=document.createElement("script");
+    sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.defer=true;
+    sc.onload=()=>resolve();sc.onerror=()=>{gisLoaded=false;reject(new Error("gis-load"))};
+    document.head.appendChild(sc);
+  });
 }
-function closePicker(){$("pickerModal").classList.remove("on")}
-function submitPicker(){
-  const name=$("picker-name").value.trim(),email=$("picker-email").value.trim().toLowerCase();
-  const err=m=>{const e=$("picker-err");e.textContent=m;e.style.display="block"};
-  if(name.length<3)return err("اكتب اسمك بالكامل");
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err("اكتب إيميل صحيح");
-  socialLogin(name,email);
+function decodeJWT(token){
+  const part=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+  const json=decodeURIComponent(atob(part).split("").map(c=>"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)).join(""));
+  return JSON.parse(json);
 }
-function socialLogin(name,email){
-  const accounts=LS.get("accounts",{});
-  let a=accounts[email];
-  if(!a){a={name,email,pass:null,provider:pickerProvider,bio:"",city:"",photo:null,createdAt:Date.now(),lastActiveAt:Date.now()};accounts[email]=a;LS.set("accounts",accounts)}
-  user={name:a.name,email,bio:a.bio||"",city:a.city||"",photo:a.photo||null,provider:a.provider||pickerProvider,createdAt:a.createdAt||Date.now(),lastActiveAt:Date.now()};
-  LS.set("user",user);persistUser();closePicker();
-  if(API_URL){apiCall({action:"signup",name,email,provider:pickerProvider}).then(r=>{
-    if(r&&!r.ok)apiCall({action:"login",email,provider:pickerProvider}).then(syncFromBackend);
-    else syncFromBackend();
-  })}
-  toast("أهلًا بيك في رحّال يا "+user.name.split(" ")[0]+" 🎉");
-  go("home");
+async function googleSignIn(){
+  const btn=$("google-btn");
+  if(!GOOGLE_CLIENT_ID){
+    toast("الدخول بجوجل سيُفعَّل قريبًا، يمكنك الدخول بالبريد الإلكتروني الآن");
+    return;
+  }
+  setLoading(btn,true,"جارٍ الاتصال بجوجل…");
+  try{
+    await loadGIS();
+    if(!gisInit){
+      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogleCredential,auto_select:false,cancel_on_tap_outside:true});
+      gisInit=true;
+    }
+    setLoading(btn,false);
+    google.accounts.id.prompt(notification=>{
+      if(notification.isNotDisplayed()||notification.isSkippedMoment()){
+        // One Tap غير متاح: اعرض زر جوجل الرسمي
+        const box=$("google-official");
+        box.style.display="flex";box.innerHTML="";
+        google.accounts.id.renderButton(box,{theme:"outline",size:"large",shape:"pill",text:"continue_with",locale:"ar",width:320});
+        toast("اضغط زر جوجل الرسمي الظاهر لإكمال الدخول");
+      }
+    });
+  }catch(e){
+    setLoading(btn,false);
+    toast("تعذّر الاتصال بجوجل، تحقق من اتصالك وحاول مرة أخرى");
+  }
 }
-function logout(){user=null;LS.set("user",null);toast("تم تسجيل الخروج، نشوفك قريب 👋");authMode="login";renderAuth();go("auth")}
+async function onGoogleCredential(response){
+  let profile;
+  try{profile=decodeJWT(response.credential)}catch(e){toast("تعذّر التحقق من حساب جوجل، حاول مرة أخرى");return}
+  const name=(profile.name||"").trim(),email=(profile.email||"").trim().toLowerCase(),picture=profile.picture||null;
+  if(!email){toast("لم يصلنا بريد حساب جوجل، حاول مرة أخرى");return}
+  const btn=$("google-btn");setLoading(btn,true,"جارٍ تسجيل الدخول…");
+  // إنشاء حساب أو دخول في الباك إند بمزود جوجل
+  let res=await apiCall({action:"signup",name,email,provider:"google"});
+  if(res&&!res.ok)res=await apiCall({action:"login",email,provider:"google"});
+  setLoading(btn,false);
+  if(res&&res.ok&&res.data.user){
+    user=res.data.user;
+    if(picture&&!user.photo){user.photo=picture;apiFire({action:"updateProfile",email,name:user.name,bio:user.bio||"",city:user.city||"",photo:picture})}
+    if(user.fingerprint){fingerprint=user.fingerprint;LS.set("fingerprint",fingerprint)}
+  }else{
+    // تعذّر الوصول للخادم: احفظ الحساب محليًا ببيانات جوجل الحقيقية
+    const accounts=LS.get("accounts",{});
+    let a=accounts[email];
+    if(!a){a={name,email,pass:null,provider:"google",bio:"",city:"",photo:picture,createdAt:Date.now(),lastActiveAt:Date.now()};accounts[email]=a;LS.set("accounts",accounts)}
+    user={name:a.name||name,email,bio:a.bio||"",city:a.city||"",photo:a.photo||picture,provider:"google",createdAt:a.createdAt||Date.now(),lastActiveAt:Date.now()};
+  }
+  LS.set("user",user);persistUser();
+  toast("مرحبًا بك في رحّال، "+user.name.split(" ")[0]);
+  go("home");syncFromBackend();
+}
+function logout(){user=null;LS.set("user",null);toast("تم تسجيل الخروج بنجاح");authMode="login";renderAuth();go("auth")}
 
 /* ============ FINGERPRINT ============ */
 function chipGroup(id,options,selected,multi){
@@ -566,21 +630,21 @@ function customInput(kind,el){
 }
 function renderPrint(){
   if(fingerprint)draft=Object.assign({},draft,fingerprint);
-  $("print-saved").textContent=fingerprint?"(بصمتك المحفوظة محمّلة ✓)":"";
+  $("print-saved").textContent=fingerprint?"(تم تحميل بصمتك المحفوظة)":"";
   $("print-card").innerHTML=
-    '<div class="q" style="margin-top:0"><h3>📍 هتزور مدينة إيه؟</h3>'+chipGroup("q-city",CITIES_LIST,draft.city,false)+"</div>"+
-    '<div class="q"><h3>❤️ اهتماماتك <span class="hint">(اختار اللي يعجبك)</span></h3>'+chipGroup("q-int",INTERESTS,draft.interests,true)+"</div>"+
-    '<div class="q"><h3>💰 ميزانيتك لليوم</h3>'+chipGroup("q-budget",[["300","اقتصادية · 300 ج"],["600","متوسطة · 600 ج"],["1200","مريحة · 1200 ج"],["3000","فاخرة · 3000 ج"]],String(draft.budget),false)+
-    '<div class="custom-row"><span class="unit">أو حددها بنفسك:</span><input class="grow" type="number" id="q-budget-num" min="50" max="20000" step="10" inputmode="numeric" value="'+draft.budget+'" oninput="customInput(\'budget\',this)" aria-label="الميزانية بالجنيه"><span class="unit">جنيه</span></div>'+
+    '<div class="q" style="margin-top:0"><h3>ما المدينة التي ستزورها؟</h3>'+chipGroup("q-city",CITIES_LIST,draft.city,false)+"</div>"+
+    '<div class="q"><h3>اهتماماتك <span class="hint">(اختر ما يناسبك)</span></h3>'+chipGroup("q-int",INTERESTS,draft.interests,true)+"</div>"+
+    '<div class="q"><h3>ميزانيتك لليوم</h3>'+chipGroup("q-budget",[["300","اقتصادية · 300 ج"],["600","متوسطة · 600 ج"],["1200","مريحة · 1200 ج"],["3000","فاخرة · 3000 ج"]],String(draft.budget),false)+
+    '<div class="custom-row"><span class="unit">أو حدّدها بدقة:</span><input class="grow" type="number" id="q-budget-num" min="50" max="20000" step="10" inputmode="numeric" value="'+draft.budget+'" oninput="customInput(\'budget\',this)" aria-label="الميزانية بالجنيه"><span class="unit">جنيه</span></div>'+
     '<input type="range" id="q-budget-range" min="100" max="5000" step="50" value="'+Math.min(5000,Math.max(100,draft.budget))+'" oninput="customInput(\'budget\',this)" aria-label="سلايدر الميزانية"></div>'+
-    '<div class="q"><h3>⏰ وقتك المتاح</h3>'+chipGroup("q-hours",[["4","4 ساعات"],["6","6 ساعات"],["8","يوم كامل · 8 ساعات"],["10","10 ساعات"]],String(draft.hours),false)+
-    '<div class="custom-row"><span class="unit">أو حدده بنفسك:</span><input class="grow" type="number" id="q-hours-num" min="1" max="12" step="0.5" inputmode="decimal" value="'+draft.hours+'" oninput="customInput(\'hours\',this)" aria-label="عدد الساعات"><span class="unit">ساعة</span></div>'+
+    '<div class="q"><h3>وقتك المتاح</h3>'+chipGroup("q-hours",[["4","4 ساعات"],["6","6 ساعات"],["8","يوم كامل · 8 ساعات"],["10","10 ساعات"]],String(draft.hours),false)+
+    '<div class="custom-row"><span class="unit">أو حدّده بدقة:</span><input class="grow" type="number" id="q-hours-num" min="1" max="12" step="0.5" inputmode="decimal" value="'+draft.hours+'" oninput="customInput(\'hours\',this)" aria-label="عدد الساعات"><span class="unit">ساعة</span></div>'+
     '<input type="range" id="q-hours-range" min="1" max="12" step="0.5" value="'+draft.hours+'" oninput="customInput(\'hours\',this)" aria-label="سلايدر عدد الساعات">'+
-    '<div class="custom-row"><span class="unit">🌅 بداية اليوم:</span><input class="grow" type="time" id="q-start" value="'+(draft.startTime||"09:00")+'" onchange="readDraft()" aria-label="وقت بداية اليوم"></div>'+
-    '<p class="custom-note">البرنامج هيبدأ من الوقت ده ويلتزم بعدد الساعات والميزانية اللي حددتهم.</p></div>'+
-    '<div class="q"><h3>🚶 قدرة الحركة</h3>'+chipGroup("q-mob",[["normal","حركة طبيعية"],["easy","مشي قليل وراحات أكتر"],["access","مسار ميسّر ♿"]],draft.mobility,false)+"</div>"+
-    '<div class="q"><h3>👨‍👩‍👧 معاك أطفال؟</h3>'+chipGroup("q-kids",[["no","لأ"],["yes","أيوه، معايا أطفال"]],draft.kids?"yes":"no",false)+"</div>"+
-    '<div class="q"><h3>🌐 لغة الشرح</h3>'+chipGroup("q-lang",[["ar","العربية"],["en","English"]],draft.lang,false)+"</div>";
+    '<div class="custom-row"><span class="unit">بداية اليوم:</span><input class="grow" type="time" id="q-start" value="'+(draft.startTime||"09:00")+'" onchange="readDraft()" aria-label="وقت بداية اليوم"></div>'+
+    '<p class="custom-note">سيبدأ البرنامج من هذا الوقت ويلتزم بعدد الساعات والميزانية المحددة.</p></div>'+
+    '<div class="q"><h3>قدرة الحركة</h3>'+chipGroup("q-mob",[["normal","حركة طبيعية"],["easy","مشي أقل واستراحات أطول"],["access","مسار ميسّر"]],draft.mobility,false)+"</div>"+
+    '<div class="q"><h3>هل يرافقك أطفال؟</h3>'+chipGroup("q-kids",[["no","لا"],["yes","نعم، يرافقني أطفال"]],draft.kids?"yes":"no",false)+"</div>"+
+    '<div class="q"><h3>لغة الشرح</h3>'+chipGroup("q-lang",[["ar","العربية"],["en","English"]],draft.lang,false)+"</div>";
 }
 function readDraft(){
   draft.city=picked("q-city")||draft.city;
@@ -596,7 +660,7 @@ function readDraft(){
 function saveFingerprint(notify){
   readDraft();fingerprint=Object.assign({},draft);LS.set("fingerprint",fingerprint);
   if(user)apiFire({action:"saveFingerprint",email:user.email,fingerprint});
-  if(notify)toast(user?"اتحفظت بصمتك في ملفك 💾":"اتحفظت بصمتك على الجهاز 💾");
+  if(notify)toast("تم حفظ بصمة رحلتك في ملفك");
 }
 
 /* ============ SCHEDULER ============ */
@@ -660,13 +724,13 @@ function alternativeFor(stopIdx){
   const cur=plan.stops[stopIdx].p;
   const cands=CITIES[plan.city].filter(p=>!used.includes(p[0]))
     .sort((a,b)=>scorePlace(b,plan.fp)-scorePlace(a,plan.fp));
-  if(!cands.length){toast("مفيش بدائل تانية في المدينة دي دلوقتي");return}
+  if(!cands.length){toast("لا توجد بدائل أخرى متاحة في هذه المدينة حاليًا");return}
   const alt=cands[0];
   const dur=plan.fp.kids?Math.round(alt[6]*0.85):alt[6];
   plan.stops[stopIdx]={p:alt,arrive:plan.stops[stopIdx].arrive,leave:plan.stops[stopIdx].arrive+dur,travel:plan.stops[stopIdx].travel};
   plan.cost=plan.stops.filter(s=>!s.break).reduce((a,s)=>a+s.p[3],0);
   plan.hidden=plan.stops.filter(s=>!s.break&&s.p[10]===1).length;
-  renderPlan();toast("بدّلنا «"+cur[0]+"» بـ«"+alt[0]+"» 🔄");
+  renderPlan();toast("تم استبدال «"+cur[0]+"» بـ«"+alt[0]+"»");
 }
 function speak(text,lang){
   try{
@@ -674,26 +738,26 @@ function speak(text,lang){
     const u=new SpeechSynthesisUtterance(text);
     u.lang=lang==="en"?"en-US":"ar-EG";u.rate=0.95;
     speechSynthesis.speak(u);
-  }catch(e){toast("الشرح الصوتي مش متاح على الجهاز ده")}
+  }catch(e){toast("الشرح الصوتي غير متاح على هذا الجهاز")}
 }
 function generate(){
   readDraft();saveFingerprint(false);
   plan=buildPlan(draft);
-  if(!plan.stops.some(s=>!s.break)){toast("مفيش أماكن مناسبة للاختيارات دي، جرّب تزود الوقت أو الميزانية");return}
+  if(!plan.stops.some(s=>!s.break)){toast("لا توجد أماكن مناسبة لهذه الاختيارات، جرّب زيادة الوقت أو الميزانية");return}
   renderPlan();go("plan");
 }
 function saveTrip(){
-  if(!user){authMode="signup";renderAuth();go("auth");toast("اعمل حساب عشان رحلتك تتحفظ 👤");return}
+  if(!user){authMode="signup";renderAuth();go("auth");toast("أنشئ حسابًا لحفظ رحلتك");return}
   trips.unshift(JSON.parse(JSON.stringify(plan)));LS.set("trips",trips);
   if(API_URL)apiCall({action:"saveTrip",email:user.email,trip:plan}).then(r=>{if(r&&r.ok&&r.data.id){trips[0].id=r.data.id;LS.set("trips",trips)}});
-  toast("اتحفظت رحلتك في «رحلاتي» 🗺️");
+  toast("تم حفظ رحلتك في «رحلاتي»");
 }
 function stampPlace(name){
-  if(stamps.includes(name)){toast("الختم ده معاك بالفعل 🏺");return}
+  if(stamps.includes(name)){toast("هذا الختم موجود في جوازك بالفعل");return}
   stamps.push(name);LS.set("stamps",stamps);
   stampDates[name]=Date.now();LS.set("stampDates",stampDates);persistUser();
   if(user)apiFire({action:"addStamp",email:user.email,place:name,stampedAt:stampDates[name]});
-  toast("ختم جديد في جوازك: "+name+" 🏺");renderPlan();
+  toast("ختم جديد في جوازك: "+name);renderPlan();
 }
 
 /* ============ RENDER PLAN ============ */
@@ -708,40 +772,40 @@ function mapSVG(stops){
 function renderPlan(){
   if(!plan)return;
   const d=plan.fp, en=d.lang==="en";
-  $("plan-title").textContent="برنامج يومك في "+plan.city+" 🗺️";
+  $("plan-title").textContent="برنامج يومك في "+plan.city;
   const real=plan.stops.filter(s=>!s.break);
   let html='<div class="summary">'+
     '<div class="stat"><b>'+real.length+'</b><span>محطة</span></div>'+
     '<div class="stat"><b>'+plan.cost+' ج</b><span>تكلفة تقديرية</span></div>'+
     '<div class="stat"><b>'+plan.walk+' كم</b><span>مشي تقريبي</span></div>'+
-    '<div class="stat"><b>'+plan.hidden+' 🏺</b><span>أماكن أقل شهرة</span></div></div>';
-  if(d.mobility==="access")html+='<div class="break">♿ وضع الإتاحة مفعّل: محطات ميسّرة ('+plan.accessible+' ميسّرة بالكامل)، مشي أقل، وراحات أطول بين المحطات</div>';
-  if(d.kids)html+='<div class="break">👨‍👩‍👧 وضع الأطفال: محطات مناسبة للصغار ومدد زيارة أقصر</div>';
+    '<div class="stat"><b>'+plan.hidden+'</b><span>أماكن أقل شهرة</span></div></div>';
+  if(d.mobility==="access")html+='<div class="break">وضع الإتاحة مفعّل: محطات ميسّرة ('+plan.accessible+' ميسّرة بالكامل)، مشي أقل، وراحات أطول بين المحطات</div>';
+  if(d.kids)html+='<div class="break">وضع الأطفال مفعّل: محطات مناسبة للصغار ومدد زيارة أقصر</div>';
   html+='<div class="mapbox">'+mapSVG(plan.stops)+'<p class="center mut" style="font-size:12px">خريطة المسار التوضيحية — الأرقام بترتيب الزيارة</p></div>';
   html+='<div class="tl">';
   plan.stops.forEach((s,i)=>{
-    if(s.break){html+='<div class="break">🍽️ استراحة غداء وراحة · '+fmtTime(s.from)+' – '+fmtTime(s.to)+'<br><span style="font-weight:400;font-size:13px">جرّب مطعم محلي قريب وادعم أهل المكان</span></div>';return}
+    if(s.break){html+='<div class="break">استراحة غداء وراحة · '+fmtTime(s.from)+' – '+fmtTime(s.to)+'<br><span style="font-weight:400;font-size:13px">جرّب مطعمًا محليًا قريبًا وادعم أهل المكان</span></div>';return}
     const p=s.p, got=stamps.includes(p[0]);
-    html+='<div class="travel">🚕 تنقّل حوالي '+s.travel+' دقيقة</div>'+
+    html+='<div class="travel">تنقّل تقريبي '+s.travel+' دقيقة</div>'+
     '<div class="stop"><div class="card">'+
       '<div class="time">'+fmtTimeEn(s.arrive)+" – "+fmtTimeEn(s.leave)+'</div>'+
       '<h3 class="kufi">'+esc(en?p[1]:p[0])+(en?' <span style="font-size:13px;color:var(--mut)">'+esc(p[0])+"</span>":"")+"</h3>"+
       '<div class="tags">'+p[2].map(t=>'<span class="tag">'+esc(t)+"</span>").join("")+
         (p[8]===2?'<span class="tag acc">♿ ميسّر بالكامل</span>':p[8]===1?'<span class="tag acc">♿ ميسّر جزئيًا</span>':"")+
-        (p[10]===1?'<span class="tag hidden">🏺 كنز أقل شهرة</span>':"")+
-        '<span class="tag">🎟️ '+(p[3]===0?"مجانًا":p[3]+" ج تقريبًا")+"</span>"+
-        '<span class="tag">🕐 '+p[4]+":00 – "+p[5]+":00</span></div>"+
+        (p[10]===1?'<span class="tag hidden">كنز أقل شهرة</span>':"")+
+        '<span class="tag">'+(p[3]===0?"مجانًا":p[3]+" ج تقريبًا")+"</span>"+
+        '<span class="tag">'+p[4]+":00 – "+p[5]+":00</span></div>"+
       '<p class="story">'+esc(en?p[14]:p[13])+"</p>"+
-      '<div class="local">🤝 <b>من أهل المكان:</b> '+esc(p[15])+"</div>"+
+      '<div class="local"><b>من أهل المكان:</b> '+esc(p[15])+"</div>"+
       '<div class="actions">'+
-        '<button class="mini gold" onclick="speakStop('+i+')">🔊 اسمع الحكاية</button>'+
-        '<button class="mini" onclick="alternativeFor('+i+')">🔄 بديل فوري</button>'+
-        '<button class="mini" onclick="stampPlace(\''+esc(p[0]).replace(/'/g,"\\'")+'\')">'+(got?"🏺 الختم معاك ✓":"🏺 اختم جوازك")+"</button>"+
+        '<button class="mini gold" onclick="speakStop('+i+')">الشرح الصوتي</button>'+
+        '<button class="mini" onclick="alternativeFor('+i+')">بديل فوري</button>'+
+        '<button class="mini" onclick="stampPlace(\''+esc(p[0]).replace(/'/g,"\\'")+'\')">'+(got?"تم الختم ✓":"اختم جوازك")+"</button>"+
       "</div></div></div>";
   });
   html+="</div>";
-  html+='<button class="btn btn-green" onclick="saveTrip()">حفظ الرحلة في رحلاتي 💾</button>'+
-        '<button class="btn btn-ghost" onclick="go(\'print\')">عدّل بصمتي وولّد من جديد 🧬</button>'+
+  html+='<button class="btn btn-green" onclick="saveTrip()">حفظ الرحلة في رحلاتي</button>'+
+        '<button class="btn btn-ghost" onclick="go(\'print\')">تعديل البصمة وإعادة التصميم</button>'+
         '<p class="center mut" style="margin-top:12px;font-size:12px">الأسعار والمواعيد قابلة للتغيير، تأكد منها قبل زيارتك</p>';
   $("plan-body").innerHTML=html;
 }
@@ -754,71 +818,71 @@ function speakStop(i){
 /* ============ TRIPS / PASSPORT / PROFILE ============ */
 function renderTrips(){
   if(!trips.length){
-    $("trips-body").innerHTML='<div class="card center"><div style="font-size:52px">🗺️</div><h2 class="kufi">لسه مفيش رحلات محفوظة</h2><p class="mut">ابني أول رحلة واحفظها هنا عشان ترجعلها في أي وقت</p><button class="btn btn-gold" onclick="go(\'print\')">ابني رحلتي ✨</button></div>';
+    $("trips-body").innerHTML='<div class="card center empty"><div class="eic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></div><h2 class="kufi">لا توجد رحلات محفوظة بعد</h2><p class="mut">صمّم رحلتك الأولى واحفظها هنا للعودة إليها في أي وقت</p><button class="btn btn-gold" onclick="go(\'print\')">صمّم رحلتي</button></div>';
     return;
   }
   $("trips-body").innerHTML=trips.map((t,i)=>{
     const real=t.stops.filter(s=>!s.break);
     return '<div class="card trip" onclick="openTrip('+i+')"><h3 class="kufi">رحلة '+esc(t.city)+' · '+real.length+' محطات</h3>'+
       '<p class="mut">'+real.map(s=>esc(s.p[0])).join(" ← ")+'</p>'+
-      '<p class="mut">💰 '+t.cost+' ج تقديريًا · '+new Date(t.createdAt).toLocaleDateString("ar-EG")+'</p>'+
+      '<p class="mut">التكلفة التقديرية '+t.cost+' ج · '+new Date(t.createdAt).toLocaleDateString("ar-EG")+'</p>'+
       '<div class="actions"><button class="mini gold" onclick="event.stopPropagation();openTrip('+i+')">افتح الرحلة</button>'+
-      '<button class="mini" onclick="event.stopPropagation();deleteTrip('+i+')">🗑️ حذف</button></div></div>';
+      '<button class="mini" onclick="event.stopPropagation();deleteTrip('+i+')">حذف</button></div></div>';
   }).join("");
 }
 function openTrip(i){plan=JSON.parse(JSON.stringify(trips[i]));renderPlan();go("plan")}
-function deleteTrip(i){const t=trips[i];trips.splice(i,1);LS.set("trips",trips);renderTrips();toast("اتحذفت الرحلة");if(user&&t&&t.id)apiFire({action:"deleteTrip",email:user.email,id:t.id})}
+function deleteTrip(i){const t=trips[i];trips.splice(i,1);LS.set("trips",trips);renderTrips();toast("تم حذف الرحلة");if(user&&t&&t.id)apiFire({action:"deleteTrip",email:user.email,id:t.id})}
 function renderPassport(){
   const all=[];CITIES_LIST.forEach(c=>CITIES[c].forEach(p=>all.push({city:c,p})));
   const got=all.filter(x=>stamps.includes(x.p[0]));
-  const level=got.length>=10?"رحّالة أسطوري 🏆":got.length>=5?"مستكشف تراث 🌟":got.length>=1?"بداية الرحلة 🌱":"لسه ما بدأتش";
-  let html='<div class="card center">'+((user&&user.photo)?avatarHTML():'<div class="avatar">🏺</div>')+'<h2 class="kufi">جواز سفر التراث</h2>'+
+  const level=got.length>=10?"رحّالة أسطوري":got.length>=5?"مستكشف تراث":got.length>=1?"بداية الرحلة":"لم تبدأ بعد";
+  let html='<div class="card center">'+((user&&user.photo)?avatarHTML():'<div class="avatar">ر</div>')+'<h2 class="kufi">جواز سفر التراث</h2>'+
     '<p class="mut">'+esc(user?user.name:"")+' · '+level+'</p>'+
     '<div class="stats"><div class="stat"><b>'+got.length+'</b><span>ختم</span></div>'+
     '<div class="stat"><b>'+(got.length*50)+'</b><span>نقطة</span></div>'+
     '<div class="stat"><b>'+all.length+'</b><span>مكان للاكتشاف</span></div></div>'+
-    '<p class="mut" style="margin-top:12px">كل زيارة لمكان أقل شهرة بتقربك من لقب أعلى وبتوزع السياحة بعيد عن الزحمة</p>'+
+    '<p class="mut" style="margin-top:12px">كل زيارة لمكان أقل شهرة تقرّبك من مستوى أعلى وتساهم في توزيع السياحة بعيدًا عن الازدحام</p>'+
     '<div class="orient" role="group" aria-label="اتجاه صورة الجواز">'+
-      '<button type="button" class="chip'+(passportOrient==="horizontal"?" sel":"")+'" id="orient-horizontal" onclick="setPassportOrient(\'horizontal\')">↔️ أفقي</button>'+
-      '<button type="button" class="chip'+(passportOrient==="vertical"?" sel":"")+'" id="orient-vertical" onclick="setPassportOrient(\'vertical\')">↕️ رأسي</button></div>'+
-    '<button class="btn btn-gold" id="download-passport-btn" onclick="downloadPassport()">⬇️ تنزيل الجواز كصورة PNG</button></div>';
+      '<button type="button" class="chip'+(passportOrient==="horizontal"?" sel":"")+'" id="orient-horizontal" onclick="setPassportOrient(\'horizontal\')">أفقي</button>'+
+      '<button type="button" class="chip'+(passportOrient==="vertical"?" sel":"")+'" id="orient-vertical" onclick="setPassportOrient(\'vertical\')">رأسي</button></div>'+
+    '<button class="btn btn-gold" id="download-passport-btn" onclick="downloadPassport()">تنزيل الجواز كصورة</button></div>';
   CITIES_LIST.forEach(c=>{
     html+='<div class="card"><h2 class="kufi" style="font-size:19px">'+c+'</h2><div class="stamps">'+
       CITIES[c].map(p=>{
         const g=stamps.includes(p[0]);
-        return '<div class="stamp'+(g?" got":"")+'"><span class="big">'+(g?"🏺":"🔒")+"</span>"+esc(p[0])+"</div>";
+        return '<div class="stamp'+(g?" got":"")+'"><span class="big">'+(g?"✓":"·")+"</span>"+esc(p[0])+"</div>";
       }).join("")+"</div></div>";
   });
   $("passport-body").innerHTML=html;
 }
 function fpSummary(){
-  if(!fingerprint)return "لسه ما حفظتش بصمة رحلة";
-  const mob={normal:"حركة طبيعية",easy:"مشي قليل",access:"مسار ميسّر ♿"}[fingerprint.mobility];
-  return fingerprint.city+" · "+(fingerprint.interests.join("، ")||"من غير اهتمامات محددة")+" · "+fingerprint.budget+" ج · "+fingerprint.hours+" ساعات من "+(fingerprint.startTime||"09:00")+" · "+mob+(fingerprint.kids?" · مع أطفال":"")+" · "+(fingerprint.lang==="en"?"English":"العربية");
+  if(!fingerprint)return "لم تحفظ بصمة رحلة بعد";
+  const mob={normal:"حركة طبيعية",easy:"مشي قليل",access:"مسار ميسّر"}[fingerprint.mobility];
+  return fingerprint.city+" · "+(fingerprint.interests.join("، ")||"دون اهتمامات محددة")+" · "+fingerprint.budget+" ج · "+fingerprint.hours+" ساعات من "+(fingerprint.startTime||"09:00")+" · "+mob+(fingerprint.kids?" · مع أطفال":"")+" · "+(fingerprint.lang==="en"?"English":"العربية");
 }
 function renderProfile(){
   if(!user){go("auth");return}
   $("profile-body").innerHTML=
     '<div class="card center">'+avatarHTML()+'<h2 class="kufi">'+esc(user.name)+'</h2><p class="mut" dir="ltr">'+esc(user.email)+'</p>'+
     (user.bio?'<p style="margin-top:8px">'+esc(user.bio)+'</p>':"")+
-    (user.city?'<p class="mut">📍 '+esc(user.city)+'</p>':"")+
-    '<button class="btn btn-ghost" id="edit-profile-btn" onclick="openEditProfile()">✏️ تعديل البروفايل</button>'+
+    (user.city?'<p class="mut">'+esc(user.city)+'</p>':"")+
+    '<button class="btn btn-ghost" id="edit-profile-btn" onclick="openEditProfile()">تعديل الملف الشخصي</button>'+
     '<div class="stats"><div class="stat"><b>'+trips.length+'</b><span>رحلة محفوظة</span></div>'+
     '<div class="stat"><b>'+stamps.length+'</b><span>ختم تراثي</span></div>'+
     '<div class="stat"><b>'+(stamps.length*50)+'</b><span>نقطة</span></div></div></div>'+
-    '<div class="card"><h2 class="kufi" style="font-size:19px">🧬 بصمة رحلتي</h2><p class="mut" style="margin-top:6px">'+esc(fpSummary())+'</p>'+
+    '<div class="card"><h2 class="kufi" style="font-size:19px">بصمة رحلتي</h2><p class="mut" style="margin-top:6px">'+esc(fpSummary())+'</p>'+
     '<button class="btn btn-ghost" onclick="go(\'print\')">تعديل البصمة</button></div>'+
-    '<div class="card"><h2 class="kufi" style="font-size:19px">⚙️ الإعدادات</h2>'+
-    '<div class="row" onclick="toggleSetting(\'lang\')"><div class="ic">🌐</div><div class="tx"><b>لغة الشرح الافتراضية</b><span>'+(settings.lang==="en"?"English":"العربية")+'</span></div><span style="color:var(--gold2);font-weight:800">تغيير</span></div>'+
-    '<div class="row"><div class="ic">♿</div><div class="tx"><b>وضع الإتاحة دايمًا</b><span>مسارات ميسّرة ومشي أقل في كل رحلة</span></div><div class="switch'+(settings.access?" on":"")+'" onclick="toggleSetting(\'access\')"></div></div>'+
-    '<div class="row"><div class="ic">🔔</div><div class="tx"><b>الإشعارات</b><span>تنبيهات الرحلات والأختام الجديدة</span></div><div class="switch'+(settings.notify?" on":"")+'" onclick="toggleSetting(\'notify\')"></div></div>'+
+    '<div class="card"><h2 class="kufi" style="font-size:19px">الإعدادات</h2>'+
+    '<div class="row" onclick="toggleSetting(\'lang\')"><div class="ic">◐</div><div class="tx"><b>لغة الشرح الافتراضية</b><span>'+(settings.lang==="en"?"English":"العربية")+'</span></div><span style="color:var(--gold2);font-weight:800">تغيير</span></div>'+
+    '<div class="row"><div class="ic">♿</div><div class="tx"><b>وضع الإتاحة دائمًا</b><span>مسارات ميسّرة ومشي أقل في كل رحلة</span></div><div class="switch'+(settings.access?" on":"")+'" onclick="toggleSetting(\'access\')"></div></div>'+
+    '<div class="row"><div class="ic">◔</div><div class="tx"><b>الإشعارات</b><span>تنبيهات الرحلات والأختام الجديدة</span></div><div class="switch'+(settings.notify?" on":"")+'" onclick="toggleSetting(\'notify\')"></div></div>'+
     '</div>'+
     '<button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>'
 }
 /* ============ EDIT PROFILE ============ */
 function updateEditPreview(){
   const name=($("edit-name").value||user.name||"").trim();
-  $("edit-photo-preview").innerHTML=editPhoto?'<img src="'+esc(editPhoto)+'" alt="معاينة الصورة الشخصية">':esc(name.charAt(0)||"👤");
+  $("edit-photo-preview").innerHTML=editPhoto?'<img src="'+esc(editPhoto)+'" alt="معاينة الصورة الشخصية">':esc(name.charAt(0)||"ر");
   $("edit-photo-remove").style.display=editPhoto?"":"none";
 }
 function openEditProfile(){
@@ -832,11 +896,11 @@ function openEditProfile(){
   $("editModal").classList.add("on");
 }
 function closeEditProfile(){$("editModal").classList.remove("on")}
-function removeProfilePhoto(){editPhoto=null;$("edit-photo-input").value="";updateEditPreview();toast("اتشالت الصورة، احفظ عشان التعديل يثبت")}
+function removeProfilePhoto(){editPhoto=null;$("edit-photo-input").value="";updateEditPreview();toast("تمت إزالة الصورة، احفظ التعديلات للتأكيد")}
 function onProfilePhoto(input){
   const file=input.files&&input.files[0];
   if(!file)return;
-  if(!file.type.startsWith("image/")){toast("اختار ملف صورة صحيح");return}
+  if(!file.type.startsWith("image/")){toast("من فضلك اختر ملف صورة صحيحًا");return}
   const reader=new FileReader();
   reader.onload=()=>{
     const img=new Image();
@@ -846,28 +910,29 @@ function onProfilePhoto(input){
       const c=document.createElement("canvas");c.width=size;c.height=size;
       c.getContext("2d").drawImage(img,sx,sy,side,side,0,0,size,size);
       editPhoto=c.toDataURL("image/jpeg",0.82);
-      updateEditPreview();toast("الصورة جاهزة 📷 احفظ التعديلات");
+      updateEditPreview();toast("الصورة جاهزة، احفظ التعديلات للتأكيد");
     };
-    img.onerror=()=>toast("مش قادر أقرأ الصورة دي، جرّب صورة تانية");
+    img.onerror=()=>toast("تعذّرت قراءة هذه الصورة، جرّب صورة أخرى");
     img.src=reader.result;
   };
   reader.readAsDataURL(file);
 }
 function saveProfile(){
+  const btn=$("save-profile-btn");setLoading(btn,true,"جارٍ الحفظ…");
   const name=$("edit-name").value.trim(),bio=$("edit-bio").value.trim(),city=$("edit-city").value.trim();
-  const err=m=>{const e=$("edit-err");e.textContent=m;e.style.display="block"};
-  if(name.length<3)return err("اكتب اسمك بالكامل");
-  if(bio.length>160)return err("النبذة طويلة، خليها 160 حرف أو أقل");
+  const err=m=>{setLoading(btn,false);const e=$("edit-err");e.textContent=m;e.style.display="block"};
+  if(name.length<3)return err("من فضلك أدخل اسمك بالكامل");
+  if(bio.length>160)return err("النبذة طويلة، اجعلها 160 حرفًا أو أقل");
   user.name=name;user.bio=bio;user.city=city;user.photo=editPhoto||null;
   try{
     user.lastActiveAt=Date.now();
     localStorage.setItem("rahhal_user",JSON.stringify(user));
     const accounts=LS.get("accounts",{});
     if(accounts[user.email]){Object.assign(accounts[user.email],user);localStorage.setItem("rahhal_accounts",JSON.stringify(accounts))}
-  }catch(e){return err("الصورة كبيرة على مساحة الجهاز، جرّب صورة أصغر")}
+  }catch(e){return err("الصورة أكبر من المساحة المتاحة، جرّب صورة أصغر")}
   apiFire({action:"updateProfile",email:user.email,name:user.name,bio:user.bio,city:user.city,photo:user.photo});
-  closeEditProfile();renderProfile();renderHome();
-  toast("اتحفظ بروفايلك يا "+name.split(" ")[0]+" ✓");
+  setLoading(btn,false);closeEditProfile();renderProfile();renderHome();
+  toast("تم حفظ ملفك الشخصي بنجاح");
 }
 $("edit-name").addEventListener("input",()=>{if(!editPhoto)updateEditPreview()});
 $("editModal").addEventListener("click",e=>{if(e.target.id==="editModal")closeEditProfile()});
@@ -877,7 +942,7 @@ function toggleSetting(k){
   else settings[k]=!settings[k];
   if(k==="access"&&settings.access)draft.mobility="access";
   LS.set("settings",settings);renderProfile();
-  toast("اتحفظ الإعداد ✓");
+  toast("تم حفظ الإعداد");
 }
 
 /* ============ PASSPORT DOWNLOAD (canvas PNG) ============ */
@@ -906,7 +971,7 @@ function drawPassportList(ctx,title,items,x,y,w,h,visited){
   ctx.font="700 15.5px 'Noto Sans Arabic',sans-serif";ctx.textAlign="center";
   if(!items.length){
     ctx.fillStyle="#cdbd8f";ctx.font="600 22px 'Noto Sans Arabic',sans-serif";
-    ctx.fillText(visited?"لسه مفيش أختام — ابدأ رحلتك الأولى 🏺":"زرت كل الأماكن! إنجاز أسطوري 🏆",x+w/2,y+130);
+    ctx.fillText(visited?"لا توجد أختام بعد — ابدأ رحلتك الأولى":"زرت جميع الأماكن، إنجاز استثنائي",x+w/2,y+130);
   }
   items.forEach((name,i)=>{
     const col=i%cols,row=Math.floor(i/cols);
@@ -924,6 +989,7 @@ function drawPassportList(ctx,title,items,x,y,w,h,visited){
 }
 async function downloadPassport(){
   if(!user){go("auth");return}
+  const dlBtn=$("download-passport-btn");setLoading(dlBtn,true,"جارٍ تجهيز الجواز…");
   const horiz=passportOrient==="horizontal";
   const W=horiz?1800:1125,H=horiz?1125:1800;
   const c=document.createElement("canvas");c.width=W;c.height=H;
@@ -952,7 +1018,7 @@ async function downloadPassport(){
   const all=[];CITIES_LIST.forEach(city=>CITIES[city].forEach(p=>all.push(p[0])));
   const visited=all.filter(n=>stamps.includes(n));
   const notVisited=all.filter(n=>!stamps.includes(n));
-  const level=visited.length>=10?"رحّالة أسطوري 🏆":visited.length>=5?"مستكشف تراث 🌟":visited.length>=1?"بداية الرحلة 🌱":"لسه ما بدأتش";
+  const level=visited.length>=10?"رحّالة أسطوري":visited.length>=5?"مستكشف تراث":visited.length>=1?"بداية الرحلة":"لم تبدأ بعد";
   const dates=passportDates();
 
   ctx.direction="rtl";
@@ -974,18 +1040,18 @@ async function downloadPassport(){
   const tx=W-70-pr*2-44;
   ctx.textAlign="right";
   ctx.fillStyle="#e8c96a";ctx.font="700 30px 'Noto Sans Arabic',sans-serif";
-  ctx.fillText("رحّال RAHHAL · جواز سفر التراث 🏺",tx,112);
+  ctx.fillText("رحّال RAHHAL · جواز سفر التراث",tx,112);
   ctx.fillStyle="#fdf6df";ctx.font="800 "+(horiz?62:58)+"px 'Noto Kufi Arabic','Noto Sans Arabic',sans-serif";
   ctx.fillText(user.name,tx,182);
   ctx.fillStyle="#cdbd8f";ctx.font="600 27px 'Noto Sans Arabic',sans-serif";
-  let line2=[user.city?("📍 "+user.city):"",level].filter(Boolean).join("  ·  ");
+  let line2=[user.city||"",level].filter(Boolean).join("  ·  ");
   ctx.fillText(line2,tx,228);
   if(user.bio){ctx.font="500 25px 'Noto Sans Arabic',sans-serif";ctx.fillText(user.bio.slice(0,64),tx,268)}
   ctx.font="600 26px 'Noto Sans Arabic',sans-serif";ctx.fillStyle="#f0e3bb";
   ctx.fillText("بدأت الرحلة: "+fmtDate(dates.start)+"   ·   آخر نشاط: "+fmtDate(dates.last),tx,horiz?316:312);
 
   // stats row
-  const stats=[[visited.length,"ختم تراثي"],[visited.length*50,"نقطة"],[trips.length,"رحلة محفوظة"],[all.length-visited.length,"مكان لسه مستنيك"]];
+  const stats=[[visited.length,"ختم تراثي"],[visited.length*50,"نقطة"],[trips.length,"رحلة محفوظة"],[all.length-visited.length,"مكان بانتظارك"]];
   const sy=horiz?348:352,sw=(W-140-30)/4;
   stats.forEach((s,i)=>{
     const x=W-70-sw-i*(sw+10);
@@ -1000,12 +1066,12 @@ async function downloadPassport(){
   // visited / not visited panels
   if(horiz){
     const pw=(W-140-24)/2,py=486,ph=H-py-70;
-    drawPassportList(ctx,"🏺 زرتها وختمتها",visited,W-70-pw,py,pw,ph,true);
-    drawPassportList(ctx,"🔒 لسه ما زرتهاش",notVisited,70,py,pw,ph,false);
+    drawPassportList(ctx,"زرتها وختمتها",visited,W-70-pw,py,pw,ph,true);
+    drawPassportList(ctx,"لم تزرها بعد",notVisited,70,py,pw,ph,false);
   }else{
     const pw=W-140,py=492,ph=(H-py-150)/2;
-    drawPassportList(ctx,"🏺 زرتها وختمتها",visited,70,py,pw,ph,true);
-    drawPassportList(ctx,"🔒 لسه ما زرتهاش",notVisited,70,py+ph+24,pw,ph,false);
+    drawPassportList(ctx,"زرتها وختمتها",visited,70,py,pw,ph,true);
+    drawPassportList(ctx,"لم تزرها بعد",notVisited,70,py+ph+24,pw,ph,false);
   }
   ctx.textAlign="center";ctx.fillStyle="rgba(205,189,143,.9)";ctx.font="600 23px 'Noto Sans Arabic',sans-serif";
   ctx.fillText("مصر على مقاسك… ومتاحة للجميع · rahhal-eg.vercel.app",W/2,H-58);
@@ -1016,11 +1082,11 @@ async function downloadPassport(){
     a.download="rahhal-passport-"+(horiz?"horizontal":"vertical")+".png";
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    toast("نزّل جوازك الرقمي 🏺");
+    setLoading(dlBtn,false);toast("تم تنزيل جوازك الرقمي");
   },"image/png");
 }
 
-/* ============ AI ASSISTANT (embedded) ============ */
+/* ============ AI ASSISTANT ============ */
 let aiOpened=false;
 function toggleAI(force){
   const panel=$("aiPanel");
@@ -1028,7 +1094,7 @@ function toggleAI(force){
   panel.classList.toggle("on",open);
   if(open&&!aiOpened){
     aiOpened=true;
-    aiSay("أهلًا بيك في رحّال 👋 أنا مساعدك الذكي.\nاسألني عن أي مكان، أو قولي «ابني برنامج في الأقصر بميزانية 600»، أو اطلب تعديل برنامجك الحالي بالكلام.");
+    aiSay("مرحبًا بك في رحّال، أنا مساعدك الذكي.\nاسألني عن أي مكان، أو اطلب «صمّم برنامجًا في الأقصر بميزانية 600»، أو اطلب تعديل برنامجك الحالي.");
   }
   if(open)setTimeout(()=>$("aiInput").focus(),80);
 }
@@ -1086,9 +1152,9 @@ function aiFindPlace(text){
   return best;
 }
 function aiPlaceInfo(city,p){
-  return "📍 "+p[0]+" — "+city+"\n"+p[13]+"\n🎟️ "+(p[3]===0?"الدخول مجانًا":"حوالي "+p[3]+" جنيه")+" · 🕐 "+p[4]+":00 – "+p[5]+":00 · ⏱️ زيارة حوالي "+p[6]+" دقيقة"+
-    "\n"+(p[8]===2?"♿ ميسّر بالكامل":p[8]===1?"♿ ميسّر جزئيًا":"⚠️ الإتاحة محدودة")+(p[9]?" · 👨‍👩‍👧 مناسب للأطفال":"")+(p[10]===1?" · 🏺 كنز أقل شهرة":"")+
-    "\n🤝 من أهل المكان: "+p[15];
+  return p[0]+" — "+city+"\n"+p[13]+"\n"+(p[3]===0?"الدخول مجانًا":"التذكرة حوالي "+p[3]+" جنيه")+" · مواعيد العمل "+p[4]+":00 – "+p[5]+":00 · مدة الزيارة حوالي "+p[6]+" دقيقة"+
+    "\n"+(p[8]===2?"♿ ميسّر بالكامل":p[8]===1?"♿ ميسّر جزئيًا":"الإتاحة محدودة")+(p[9]?" · مناسب للأطفال":"")+(p[10]===1?" · كنز أقل شهرة":"")+
+    "\nمن أهل المكان: "+p[15];
 }
 function aiGenerate(parsed){
   draft=Object.assign({},draft,parsed);
@@ -1096,17 +1162,17 @@ function aiGenerate(parsed){
   saveFingerprint(false);
   plan=buildPlan(draft);
   const real=plan.stops.filter(s=>!s.break);
-  if(!real.length){aiSay("مش لاقي أماكن مناسبة للاختيارات دي 😅 جرّب تزود الميزانية أو الوقت، أو غيّر المدينة.");return}
+  if(!real.length){aiSay("لا توجد أماكن مناسبة لهذه الاختيارات. جرّب زيادة الميزانية أو الوقت، أو تغيير المدينة.");return}
   renderPlan();
-  aiSay("جهزت لك برنامج يوم في "+plan.city+" ✨\n"+real.map((s,i)=>(i+1)+". "+s.p[0]+" ("+fmtTimeEn(s.arrive)+")").join("\n")+
-    "\n💰 تكلفة تقديرية "+plan.cost+" جنيه · 🚶 مشي حوالي "+plan.walk+" كم"+(plan.hidden?" · 🏺 "+plan.hidden+" أماكن أقل شهرة":"")+
-    "\nتحب أعدّل حاجة؟ قولي «خلّيه أرخص» أو «قلّل المشي» أو «بدّل أول محطة».",
-    {label:"افتح البرنامج كامل 🗺️",fn:()=>go("plan")});
+  aiSay("صممت لك برنامج يوم في "+plan.city+":\n"+real.map((s,i)=>(i+1)+". "+s.p[0]+" ("+fmtTimeEn(s.arrive)+")").join("\n")+
+    "\nالتكلفة التقديرية "+plan.cost+" جنيه · المشي حوالي "+plan.walk+" كم"+(plan.hidden?" · "+plan.hidden+" أماكن أقل شهرة":"")+
+    "\nهل تريد تعديلًا؟ اطلب «اجعله أقل تكلفة» أو «قلّل المشي» أو «بدّل أول محطة».",
+    {label:"فتح البرنامج كاملًا",fn:()=>go("plan")});
 }
 function aiModify(text){
   const t=normAr(text);
   if(!plan||!plan.stops.some(s=>!s.break)){
-    aiSay("لسه مفيش برنامج حالي أعدّله 🙂 قولي الأول «ابني برنامج في القاهرة» وأنا أجهزه، وبعدها عدّل عليه بالكلام زي ما تحب.");
+    aiSay("لا يوجد برنامج حالي لتعديله بعد. اطلب أولًا «صمّم برنامجًا في القاهرة» وسأجهّزه، ثم عدّله كما تريد.");
     return;
   }
   const realIdx=plan.stops.map((s,i)=>s.break?-1:i).filter(i=>i>=0);
@@ -1114,10 +1180,10 @@ function aiModify(text){
   const found=aiFindPlace(text);
   if(found){const i=plan.stops.findIndex(s=>!s.break&&s.p[0]===found.p[0]);if(i>=0){idx=i;reason="بدّلت «"+found.p[0]+"»"}}
   if(idx===null&&/ارخص|غالي|ميزانيه|وفّر|وفر/.test(t)){
-    idx=realIdx.reduce((a,i)=>plan.stops[i].p[3]>plan.stops[a].p[3]?i:a,realIdx[0]);reason="شلت أغلى محطة";
+    idx=realIdx.reduce((a,i)=>plan.stops[i].p[3]>plan.stops[a].p[3]?i:a,realIdx[0]);reason="استبدلت المحطة الأعلى تكلفة";
   }
   if(idx===null&&/مشي|تعب|راحه|ميسر/.test(t)){
-    idx=realIdx.reduce((a,i)=>plan.stops[i].p[7]>plan.stops[a].p[7]?i:a,realIdx[0]);reason="شلت أكتر محطة فيها مشي";
+    idx=realIdx.reduce((a,i)=>plan.stops[i].p[7]>plan.stops[a].p[7]?i:a,realIdx[0]);reason="استبدلت المحطة الأطول مشيًا";
   }
   if(idx===null&&/اول/.test(t)){idx=realIdx[0];reason="بدّلت أول محطة"}
   if(idx===null&&/اخر/.test(t)){idx=realIdx[realIdx.length-1];reason="بدّلت آخر محطة"}
@@ -1126,8 +1192,8 @@ function aiModify(text){
   alternativeFor(idx);
   const after=plan.stops[idx].p[0];
   if(after!==before){
-    aiSay("تمام ✅ "+reason+": «"+before+"» بقت «"+after+"».\n💰 التكلفة التقديرية دلوقتي "+plan.cost+" جنيه.",
-      {label:"شوف البرنامج بعد التعديل 🗺️",fn:()=>go("plan")});
+    aiSay("تم التعديل: "+reason+"، فأصبحت «"+after+"» بدل «"+before+"».\nالتكلفة التقديرية الآن "+plan.cost+" جنيه.",
+      {label:"عرض البرنامج بعد التعديل",fn:()=>go("plan")});
   }
 }
 function aiRecommend(parsed){
@@ -1136,27 +1202,27 @@ function aiRecommend(parsed){
   let cands=[];
   cities.forEach(city=>CITIES[city].forEach(p=>cands.push({city,p,score:scorePlace(p,d)})));
   cands=cands.filter(x=>!(d.mobility==="access"&&x.p[8]===0)).sort((a,b)=>b.score-a.score).slice(0,5);
-  aiSay("دي ترشيحاتي ليك 🌟\n"+cands.map((x,i)=>(i+1)+". "+x.p[0]+" ("+x.city+") — "+(x.p[3]===0?"مجانًا":x.p[3]+" ج")+(x.p[8]===2?" · ♿ ميسّر بالكامل":"")+(x.p[10]===1?" · 🏺 أقل شهرة":"")).join("\n")+
-    "\nقولي اسم أي مكان وأحكيلك حكايته، أو «ابني برنامج» وأنا أرتبهولك في يوم كامل.");
+  aiSay("إليك ترشيحاتي:\n"+cands.map((x,i)=>(i+1)+". "+x.p[0]+" ("+x.city+") — "+(x.p[3]===0?"مجانًا":x.p[3]+" ج")+(x.p[8]===2?" · ♿ ميسّر بالكامل":"")+(x.p[10]===1?" · أقل شهرة":"")).join("\n")+
+    "\nاذكر اسم أي مكان لأحكي لك قصته، أو اطلب «صمّم برنامجًا» وسأرتبه لك في يوم كامل.");
 }
 function aiReply(text){
   const t=normAr(text),parsed=aiParse(text);
-  if(/^(اهلا|هلا|سلام|صباح|مساء|هاي)/.test(t)){aiSay("أهلًا أهلًا 👋 تحب أبني لك برنامج يوم، ولا أرشح لك أماكن، ولا أحكيلك عن مكان معين؟");return}
-  if(/شكرا|تسلم|حلو|جميل/.test(t)){aiSay("العفو، دي شغلتي 😄 لو حابب نكمل: جرّب «ابني برنامج في أسوان» أو اسألني عن أي مكان.");return}
+  if(/^(اهلا|هلا|سلام|صباح|مساء|هاي)/.test(t)){aiSay("مرحبًا بك. هل أصمم لك برنامج يوم، أم أرشح لك أماكن، أم أحكي لك عن مكان معين؟");return}
+  if(/شكرا|تسلم|حلو|جميل/.test(t)){aiSay("على الرحب والسعة. جرّب «صمّم برنامجًا في أسوان» أو اسألني عن أي مكان.");return}
   if(/جواز|ختم|اختام|نقاط|مستوي/.test(t)){
-    aiSay(user?("جوازك فيه "+stamps.length+" ختم و"+(stamps.length*50)+" نقطة 🏺\nتقدر تنزّله كصورة فخمة أفقي أو رأسي من صفحة «جوازي».")
-      :"الجواز الرقمي بيجمع أختام الأماكن اللي تزورها 🏺 اعمل حساب وابدأ اجمع أختامك، وتقدر تنزّل الجواز كصورة بعد كده.",
-      {label:"افتح جوازي 🏺",fn:()=>go("passport")});return;
+    aiSay(user?("جوازك يضم "+stamps.length+" ختمًا و"+(stamps.length*50)+" نقطة.\nيمكنك تنزيله كصورة أنيقة، أفقية أو رأسية، من صفحة «جوازي».")
+      :"الجواز الرقمي يجمع أختام الأماكن التي تزورها. أنشئ حسابًا وابدأ جمع أختامك، ويمكنك تنزيل الجواز كصورة لاحقًا.",
+      {label:"فتح جوازي",fn:()=>go("passport")});return;
   }
   if(/عدل|بدل|غير|استبدل|شيل|ارخص|قلل|زود/.test(t)&&!/ابني|اعمل|جهز/.test(t)){aiModify(text);return}
   if(/ابني|اعمل|جهز|برنامج|خطه|رحله|يوم في|زور/.test(t)&&(parsed.city||/برنامج|خطه|ابني|جهز/.test(t))){aiGenerate(parsed);return}
   if(/اقترح|رشح|اماكن|اين|فين|اروح|ازور/.test(t)){aiRecommend(parsed);return}
   const found=aiFindPlace(text);
-  if(found){aiSay(aiPlaceInfo(found.city,found.p),{label:"ابني برنامج في "+found.city+" ✨",fn:()=>{draft.city=found.city;generate()}});return}
+  if(found){aiSay(aiPlaceInfo(found.city,found.p),{label:"تصميم برنامج في "+found.city,fn:()=>{draft.city=found.city;generate()}});return}
   if(parsed.interests||parsed.mobility||parsed.kids){aiRecommend(parsed);return}
-  if(/سعر|تكلفه|بكام|ميزانيه/.test(t)){aiSay("الأسعار عندي تقديرية وبتختلف حسب المكان 🎟️ قولي المدينة وميزانيتك، زي «برنامج في الجيزة بميزانية 400»، وأنا أظبطهولك على قدها.");return}
-  if(/مين|انت ايه|بتعمل ايه|مساعد/.test(t)){aiSay("أنا مساعد رحّال الذكي 🤖 أعرف 50 مكان في 5 مدن مصرية، أبني برامج يوم مخصصة، وأعدّلها بالكلام. جرّب تسألني عن «معبد فيلة» أو قولي «ابني برنامج في الأقصر».");return}
-  aiSay("فهمتك، بس خليني أساعدك بشكل أدق 🙂\nجرّب تقولي:\n• «ابني برنامج في الأقصر بميزانية 600»\n• «اقترح أماكن هادية وميسّرة»\n• اسم مكان زي «قلعة قايتباي»\n• أو «عدّل البرنامج وخليه أرخص»");
+  if(/سعر|تكلفه|بكام|ميزانيه/.test(t)){aiSay("الأسعار تقديرية وتختلف بحسب المكان. اذكر المدينة وميزانيتك، مثل «برنامج في الجيزة بميزانية 400»، وسأصممه بما يناسبها.");return}
+  if(/مين|انت ايه|بتعمل ايه|مساعد/.test(t)){aiSay("أنا مساعد رحّال الذكي. أعرف 50 مكانًا في 5 مدن مصرية، وأصمم برامج يوم مخصصة وأعدّلها بناءً على طلبك. اسألني عن «معبد فيلة» أو اطلب «صمّم برنامجًا في الأقصر».");return}
+  aiSay("دعني أساعدك بشكل أدق. جرّب أن تطلب:\n• «صمّم برنامجًا في الأقصر بميزانية 600»\n• «اقترح أماكن هادئة وميسّرة»\n• اسم مكان مثل «قلعة قايتباي»\n• أو «عدّل البرنامج واجعله أقل تكلفة»");
 }
 function askAI(text){aiMe(text);setTimeout(()=>aiReply(text),350)}
 function sendAI(e){

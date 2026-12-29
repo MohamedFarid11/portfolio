@@ -546,36 +546,21 @@ async function initGoogleButton(){
     await loadGIS();
     if(!gisInit){google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogleCredential,auto_select:false,cancel_on_tap_outside:true});gisInit=true}
     const box=$("google-official");
-    if(box&&!box.dataset.done){box.innerHTML="";google.accounts.id.renderButton(box,{theme:"outline",size:"large",shape:"pill",text:"continue_with",locale:"ar",width:320});box.dataset.done="1";const b=$("google-btn");if(b)b.style.display="none"}
+    if(box&&!box.dataset.done){box.style.display="none";box.dataset.done="1"}
   }catch(e){}
 }
-async function googleSignIn(){
-  const btn=$("google-btn");
-  if(!GOOGLE_CLIENT_ID){
-    toast("الدخول بجوجل سيُفعَّل قريبًا، يمكنك الدخول بالبريد الإلكتروني الآن");
-    return;
-  }
-  setLoading(btn,true,"جارٍ الاتصال بجوجل…");
-  try{
-    await loadGIS();
-    if(!gisInit){
-      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogleCredential,auto_select:false,cancel_on_tap_outside:true});
-      gisInit=true;
-    }
-    setLoading(btn,false);
-    google.accounts.id.prompt(notification=>{
-      if(notification.isNotDisplayed()||notification.isSkippedMoment()){
-        // One Tap غير متاح: اعرض زر جوجل الرسمي
-        const box=$("google-official");
-        box.style.display="flex";box.innerHTML="";
-        google.accounts.id.renderButton(box,{theme:"outline",size:"large",shape:"pill",text:"continue_with",locale:"ar",width:320});
-        toast("اضغط زر جوجل الرسمي الظاهر لإكمال الدخول");
-      }
-    });
-  }catch(e){
-    setLoading(btn,false);
-    toast("تعذّر الاتصال بجوجل، تحقق من اتصالك وحاول مرة أخرى");
-  }
+function googleSignIn(){
+  const nonce=Math.random().toString(36).slice(2)+Date.now();
+  sessionStorage.setItem("rahhal_nonce",nonce);
+  const params=new URLSearchParams({client_id:GOOGLE_CLIENT_ID,redirect_uri:location.origin+location.pathname,response_type:"id_token",scope:"openid email profile",nonce:nonce,prompt:"select_account"});
+  location.href="https://accounts.google.com/o/oauth2/v2/auth?"+params.toString();
+}
+async function handleGoogleRedirect(){
+  if(!location.hash.includes("id_token="))return;
+  const hash=new URLSearchParams(location.hash.slice(1));
+  const token=hash.get("id_token");
+  history.replaceState(null,"",location.pathname);
+  if(token)await onGoogleCredential({credential:token});
 }
 async function onGoogleCredential(response){
   let profile;
@@ -1243,7 +1228,7 @@ function sendAI(e){
 
 /* init */
 if(settings.access)draft.mobility="access";
-authMode="login";renderAuth();go(user?"home":"auth");initGoogleButton();
+authMode="login";renderAuth();go(user?"home":"auth");handleGoogleRedirect();
 </script>
 </body>
 </html>

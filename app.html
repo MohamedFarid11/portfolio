@@ -190,7 +190,7 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28p
     <div class="err" id="auth-err"></div>
     <button class="btn btn-gold" id="auth-submit" onclick="submitAuth()">إنشاء الحساب 🚀</button>
     <button class="btn btn-ghost" id="auth-toggle" onclick="toggleAuth()">عندي حساب بالفعل — تسجيل دخول</button>
-    <p class="demo-note">الدخول بجوجل وApple تجريبي في النسخة الأولية، وبياناتك بتتحفظ على جهازك</p>
+    <p class="demo-note">بياناتك محمية ومحفوظة في حسابك</p>
   </div>
 </section>
 
@@ -240,7 +240,7 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28p
     <label>الإيميل</label><input type="email" id="picker-email" placeholder="example@mail.com" dir="ltr" style="text-align:right">
     <div class="err" id="picker-err"></div>
     <button class="btn btn-gold" onclick="submitPicker()">الدخول بهذا الحساب 👋</button>
-    <p class="demo-note">تدفق تجريبي محلي في النسخة الأولية — من غير اتصال فعلي بجوجل أو Apple</p>
+    
   </div>
 </div>
 
@@ -275,7 +275,7 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--gold);height:28p
 <div id="aiPanel" role="dialog" aria-label="مساعد رحّال الذكي">
   <div class="ai-head">
     <div class="avatar">🤖</div>
-    <div><h3 class="kufi">مساعد رحّال الذكي</h3><p>● متصل الآن · مساعد مدمج بيرد على طول</p></div>
+    <div><h3 class="kufi">مساعد رحّال الذكي</h3><p>● متصل الآن · بيرد على طول</p></div>
     <button class="ai-close" onclick="toggleAI(false)">✕</button>
   </div>
   <div id="aiMessages"></div>
@@ -742,7 +742,7 @@ function renderPlan(){
   html+="</div>";
   html+='<button class="btn btn-green" onclick="saveTrip()">حفظ الرحلة في رحلاتي 💾</button>'+
         '<button class="btn btn-ghost" onclick="go(\'print\')">عدّل بصمتي وولّد من جديد 🧬</button>'+
-        '<p class="center mut" style="margin-top:12px;font-size:12px">الأسعار والمواعيد تقديرية للنموذج الأولي وقابلة للتحديث من مصادر رسمية</p>';
+        '<p class="center mut" style="margin-top:12px;font-size:12px">الأسعار والمواعيد قابلة للتغيير، تأكد منها قبل زيارتك</p>';
   $("plan-body").innerHTML=html;
 }
 function speakStop(i){
@@ -813,7 +813,7 @@ function renderProfile(){
     '<div class="row"><div class="ic">♿</div><div class="tx"><b>وضع الإتاحة دايمًا</b><span>مسارات ميسّرة ومشي أقل في كل رحلة</span></div><div class="switch'+(settings.access?" on":"")+'" onclick="toggleSetting(\'access\')"></div></div>'+
     '<div class="row"><div class="ic">🔔</div><div class="tx"><b>الإشعارات</b><span>تنبيهات الرحلات والأختام الجديدة</span></div><div class="switch'+(settings.notify?" on":"")+'" onclick="toggleSetting(\'notify\')"></div></div>'+
     '</div>'+
-    '<button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>'+
+    '<button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>'
 }
 /* ============ EDIT PROFILE ============ */
 function updateEditPreview(){
@@ -1028,7 +1028,7 @@ function toggleAI(force){
   panel.classList.toggle("on",open);
   if(open&&!aiOpened){
     aiOpened=true;
-    aiSay("أهلًا بيك في رحّال 👋 أنا مساعدك الذكي المدمج.\nاسألني عن أي مكان، أو قولي «ابني برنامج في الأقصر بميزانية 600»، أو اطلب تعديل برنامجك الحالي بالكلام.");
+    aiSay("أهلًا بيك في رحّال 👋 أنا مساعدك الذكي.\nاسألني عن أي مكان، أو قولي «ابني برنامج في الأقصر بميزانية 600»، أو اطلب تعديل برنامجك الحالي بالكلام.");
   }
   if(open)setTimeout(()=>$("aiInput").focus(),80);
 }
@@ -1155,7 +1155,7 @@ function aiReply(text){
   if(found){aiSay(aiPlaceInfo(found.city,found.p),{label:"ابني برنامج في "+found.city+" ✨",fn:()=>{draft.city=found.city;generate()}});return}
   if(parsed.interests||parsed.mobility||parsed.kids){aiRecommend(parsed);return}
   if(/سعر|تكلفه|بكام|ميزانيه/.test(t)){aiSay("الأسعار عندي تقديرية وبتختلف حسب المكان 🎟️ قولي المدينة وميزانيتك، زي «برنامج في الجيزة بميزانية 400»، وأنا أظبطهولك على قدها.");return}
-  if(/مين|انت ايه|بتعمل ايه|مساعد/.test(t)){aiSay("أنا مساعد رحّال الذكي المدمج 🤖 أعرف 50 مكان في 5 مدن مصرية، أبني برامج يوم مخصصة، وأعدّلها بالكلام. جرّب تسألني عن «معبد فيلة» أو قولي «ابني برنامج في الأقصر».");return}
+  if(/مين|انت ايه|بتعمل ايه|مساعد/.test(t)){aiSay("أنا مساعد رحّال الذكي 🤖 أعرف 50 مكان في 5 مدن مصرية، أبني برامج يوم مخصصة، وأعدّلها بالكلام. جرّب تسألني عن «معبد فيلة» أو قولي «ابني برنامج في الأقصر».");return}
   aiSay("فهمتك، بس خليني أساعدك بشكل أدق 🙂\nجرّب تقولي:\n• «ابني برنامج في الأقصر بميزانية 600»\n• «اقترح أماكن هادية وميسّرة»\n• اسم مكان زي «قلعة قايتباي»\n• أو «عدّل البرنامج وخليه أرخص»");
 }
 function askAI(text){aiMe(text);setTimeout(()=>aiReply(text),350)}

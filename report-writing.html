@@ -31,15 +31,8 @@ h1{font-size:26px;text-align:center;margin:26px 0 6px}
 .opt{direction:ltr;text-align:left;width:100%;padding:16px;font-size:18px;line-height:1.5;background:var(--card2);overflow-wrap:break-word}
 .opt .letter{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border:1px solid var(--line);border-radius:50%;margin-right:10px;font-weight:700;color:var(--muted);vertical-align:middle}
 .opt .otr{display:block;direction:rtl;text-align:right;color:#c9d4e4;font-size:16px;margin-top:8px}
-.opt.correct{background:var(--ok-bg);border-color:var(--ok)}
-.opt.correct .letter{border-color:var(--ok);color:var(--ok)}
-.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
-.opt.wrong .letter{border-color:var(--bad);color:var(--bad)}
-.opt:disabled{opacity:1;cursor:default}
-.feedback{margin-top:18px;border-radius:12px;padding:16px;font-size:17px}
-.feedback.ok{background:var(--ok-bg);border:1px solid var(--ok)}
-.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
-.feedback .verdict{font-weight:700;font-size:19px;margin-bottom:6px}
+.opt.selected{background:var(--accent-d);border-color:var(--accent)}
+.opt.selected .letter{border-color:var(--accent);color:#cfeeea}
 .bottombar{position:fixed;bottom:0;left:0;right:0;background:rgba(18,22,29,.97);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
 .bottombar .inner{max-width:640px;margin:0 auto;display:flex;gap:10px}
 .bottombar button{flex:1;padding:16px;font-size:18px;font-weight:700}
@@ -49,16 +42,23 @@ h1{font-size:26px;text-align:center;margin:26px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .grid button{padding:11px 0;font-size:16px}
 .grid button.cur{border-color:var(--accent);color:var(--accent);font-weight:700}
-.grid button.ok{background:var(--ok-bg);border-color:var(--ok)}
-.grid button.bad{background:var(--bad-bg);border-color:var(--bad)}
+.grid button.answered{background:var(--accent-d);border-color:var(--accent)}
 .legend{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
 .result-score{text-align:center;font-size:32px;font-weight:800;margin:30px 0 6px}
 .result-sub{text-align:center;color:var(--muted);margin-bottom:24px}
-.wrong-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.wrong-item .wq{direction:ltr;text-align:left;font-weight:600;margin-bottom:10px;overflow-wrap:break-word}
-.wrong-item .line{font-size:16px;margin-top:4px;overflow-wrap:break-word}
-.wrong-item .line b{color:var(--muted);font-weight:600}
-.wrong-item .expl{margin-top:10px;color:#c9d4e4;font-size:16px}
+.review-tabs{display:flex;gap:8px;margin:0 0 18px}
+.review-tabs button{flex:1;padding:13px 6px;font-size:16px;font-weight:700}
+.review-tabs button.on{background:var(--accent-d);border-color:var(--accent);color:#e6f4f2}
+.review-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.review-item.is-ok{border-color:var(--ok)}
+.review-item.is-bad{border-color:var(--bad)}
+.review-item .badge{display:inline-block;padding:2px 14px;border-radius:99px;font-size:15px;font-weight:700;margin-bottom:10px}
+.review-item.is-ok .badge{background:var(--ok-bg);color:var(--ok)}
+.review-item.is-bad .badge{background:var(--bad-bg);color:var(--bad)}
+.review-item .wq{direction:ltr;text-align:left;font-weight:600;margin-bottom:10px;overflow-wrap:break-word}
+.review-item .line{font-size:16px;margin-top:4px;overflow-wrap:break-word}
+.review-item .line b{color:var(--muted);font-weight:600}
+.review-item .expl{margin-top:10px;color:#c9d4e4;font-size:16px}
 .big-btn{display:block;width:100%;padding:17px;font-size:19px;font-weight:700;margin-bottom:12px;background:var(--accent-d);border-color:var(--accent);color:#e6f4f2}
 .plain-btn{display:block;width:100%;padding:15px;font-size:17px;margin-bottom:12px}
 </style>
@@ -90,13 +90,12 @@ h1{font-size:26px;text-align:center;margin:26px 0 6px}
   <div class="meta"><span id="qcount"></span><span id="qtype"></span><span id="answered"></span></div>
   <div class="grid-panel hidden" id="gridPanel">
     <div class="grid" id="grid"></div>
-    <div class="legend">الأخضر صح، والأحمر غلط، والرمادي لسه ما اتجاوبش</div>
+    <div class="legend">المميز اتجاوب، والرمادي لسه ما اتجاوبش. النتيجة والمراجعة في الآخر خالص</div>
   </div>
   <div class="qcard">
     <div class="qtext" id="qtext"></div>
     <div class="qtr hidden" id="qtr"></div>
     <div class="opts" id="opts"></div>
-    <div class="feedback hidden" id="feedback"></div>
   </div>
   <div class="bottombar"><div class="inner">
     <button id="prevBtn" onclick="move(-1)">السابق</button>
@@ -111,7 +110,12 @@ h1{font-size:26px;text-align:center;margin:26px 0 6px}
   <button class="big-btn hidden" id="retryWrongBtn" onclick="retryWrong()">إعادة الغلط بس</button>
   <button class="plain-btn" onclick="restartCurrent()">إعادة الاختبار من الأول</button>
   <button class="plain-btn" onclick="goHome()">الرئيسية</button>
-  <div id="wrongList"></div>
+  <div class="review-tabs">
+    <button id="tabAll" onclick="setReview('all')">الكل</button>
+    <button id="tabOk" onclick="setReview('ok')">الصح بس</button>
+    <button id="tabBad" onclick="setReview('bad')">الغلط بس</button>
+  </div>
+  <div id="reviewList"></div>
 </div>
 
 <script>
@@ -120,6 +124,7 @@ var TITLES = {p1:'امتحان سابق', p2:'أسئلة إضافية'};
 var KEY = 'rw-interactive-v1';
 var state = load();
 var queue = null;
+var reviewFilter = 'all';
 function load(){
   try{ var s = JSON.parse(localStorage.getItem(KEY)); if(s && s.answers) return s; }catch(e){}
   return {test:null, idx:0, showTr:false, answers:{p1:{}, p2:{}}};
@@ -136,8 +141,8 @@ function correctCount(t){
 function refreshHome(){
   ['p1','p2'].forEach(function(t){
     var a = answeredCount(t);
-    $(t+'info').textContent = a===0 ? '60 سؤال' :
-      'اتجاوب ' + a + ' من 60، والصح ' + correctCount(t);
+    $(t+'info').textContent = a===0 ? '60 سؤال، النتيجة في الآخر' :
+      (a===60 ? 'خلصت الـ60 سؤال، ادخل شوف النتيجة' : 'اتجاوب ' + a + ' من 60');
   });
 }
 function show(id){
@@ -165,9 +170,15 @@ function retryWrong(){
   queue = wrong; state.idx=0; save(); render(); show('quiz');
 }
 function wrongIndices(){
-  var out=[]; qs().forEach(function(q,i){
-    if(state.answers[state.test][i]!==undefined && state.answers[state.test][i]!==q.ans) out.push(i);
-  }); return out;
+  return order().filter(function(i){
+    var a=state.answers[state.test][i];
+    return a!==undefined && a!==qs()[i].ans;
+  });
+}
+function correctIndices(){
+  return order().filter(function(i){
+    return state.answers[state.test][i]===qs()[i].ans;
+  });
 }
 function toggleTr(){ state.showTr=!state.showTr; save(); render(); }
 function toggleList(){ $('gridPanel').classList.toggle('hidden'); renderGrid(); }
@@ -179,7 +190,6 @@ function move(d){
 function jump(pos){ state.idx=pos; save(); render(); }
 function answer(choice){
   var qi = order()[state.idx];
-  if(state.answers[state.test][qi]!==undefined) return;
   state.answers[state.test][qi]=choice;
   save(); render();
 }
@@ -201,24 +211,13 @@ function render(){
   $('qtr').classList.toggle('hidden', !state.showTr);
   var letters=['A','B','C','D'], optsHtml='';
   q.opts.forEach(function(opt,i){
-    var cls='opt';
-    if(chosen!==undefined){
-      if(i===q.ans) cls+=' correct';
-      else if(i===chosen) cls+=' wrong';
-    }
-    optsHtml += '<button class="'+cls+'" '+(chosen!==undefined?'disabled':'')+' onclick="answer('+i+')">'
+    var cls='opt' + (i===chosen ? ' selected' : '');
+    optsHtml += '<button class="'+cls+'" onclick="answer('+i+')">'
       + '<span class="letter">'+letters[i]+'</span>' + esc(opt)
       + (state.showTr ? '<span class="otr">'+esc(q.optsa[i])+'</span>' : '')
       + '</button>';
   });
   $('opts').innerHTML = optsHtml;
-  var fb = $('feedback');
-  if(chosen===undefined){ fb.className='feedback hidden'; fb.innerHTML=''; }
-  else{
-    var ok = chosen===q.ans;
-    fb.className = 'feedback ' + (ok?'ok':'bad');
-    fb.innerHTML = '<div class="verdict">' + (ok?'صح':'غلط') + '</div>' + esc(q.expl);
-  }
   $('prevBtn').disabled = state.idx===0;
   $('nextBtn').disabled = state.idx===total-1;
   $('resultBtn').classList.toggle('hidden', doneInQueue!==total);
@@ -228,29 +227,45 @@ function renderGrid(){
   var html='';
   order().forEach(function(qi,pos){
     var chosen = state.answers[state.test][qi], cls='';
-    if(chosen!==undefined) cls = chosen===qs()[qi].ans ? 'ok' : 'bad';
+    if(chosen!==undefined) cls = 'answered';
     if(pos===state.idx) cls += ' cur';
     html += '<button class="'+cls+'" onclick="jump('+pos+')">'+(qi+1)+'</button>';
   });
   $('grid').innerHTML = html;
 }
-function showResult(){
-  var total = order().length;
-  var correct = order().filter(function(i){ return state.answers[state.test][i]===qs()[i].ans; }).length;
-  $('score').textContent = correct + ' من ' + total;
-  $('scoreSub').textContent = TITLES[state.test] + (queue ? ' — إعادة الغلط' : '');
-  var wrong = wrongIndices();
-  $('retryWrongBtn').classList.toggle('hidden', wrong.length===0);
+function setReview(f){ reviewFilter=f; renderReview(); }
+function renderReview(){
+  var okList = correctIndices(), badList = wrongIndices();
+  $('tabAll').textContent = 'الكل (' + order().length + ')';
+  $('tabOk').textContent = 'الصح بس (' + okList.length + ')';
+  $('tabBad').textContent = 'الغلط بس (' + badList.length + ')';
+  $('tabAll').classList.toggle('on', reviewFilter==='all');
+  $('tabOk').classList.toggle('on', reviewFilter==='ok');
+  $('tabBad').classList.toggle('on', reviewFilter==='bad');
+  var list = reviewFilter==='ok' ? okList : (reviewFilter==='bad' ? badList : order());
   var letters=['A','B','C','D'], html='';
-  if(wrong.length===0) html = '<div class="result-sub">مفيش أسئلة غلط</div>';
-  wrong.forEach(function(i){
-    var q=qs()[i], chosen=state.answers[state.test][i];
-    html += '<div class="wrong-item"><div class="wq">'+(i+1)+'. '+esc(q.q)+'</div>'
+  if(list.length===0){
+    html = '<div class="result-sub">' + (reviewFilter==='bad' ? 'مفيش أسئلة غلط' : 'مفيش أسئلة صح') + '</div>';
+  }
+  list.forEach(function(i){
+    var q=qs()[i], chosen=state.answers[state.test][i], ok = chosen===q.ans;
+    html += '<div class="review-item '+(ok?'is-ok':'is-bad')+'">'
+      + '<span class="badge">'+(ok?'صح':'غلط')+'</span>'
+      + '<div class="wq">'+(i+1)+'. '+esc(q.q)+'</div>'
       + '<div class="line"><b>إجابتك:</b> '+letters[chosen]+'. '+esc(q.opts[chosen])+'</div>'
-      + '<div class="line"><b>الصح:</b> '+letters[q.ans]+'. '+esc(q.opts[q.ans])+'</div>'
+      + (ok ? '' : '<div class="line"><b>الصح:</b> '+letters[q.ans]+'. '+esc(q.opts[q.ans])+'</div>')
       + '<div class="expl">'+esc(q.expl)+'</div></div>';
   });
-  $('wrongList').innerHTML = html;
+  $('reviewList').innerHTML = html;
+}
+function showResult(){
+  var total = order().length;
+  var correct = correctIndices().length;
+  $('score').textContent = correct + ' من ' + total;
+  $('scoreSub').textContent = TITLES[state.test] + (queue ? ' — إعادة الغلط' : '');
+  $('retryWrongBtn').classList.toggle('hidden', wrongIndices().length===0);
+  reviewFilter = 'all';
+  renderReview();
   show('result');
 }
 refreshHome();
